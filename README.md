@@ -2,7 +2,7 @@
 
 You get 37 real bugs and 40 planted ones, each as a small patch on [frugl](https://github.com/ambujone/frugl), a compiler that trains language models. Put one back and see which check notices.
 
-This is the data of the paper "Loss Zero, Wrong Model: Compiler Bugs That Tests Miss".
+This is the data of the paper [Loss Zero, Wrong Model: Compiler Bugs That Tests Miss](https://www.alphaxiv.org/abs/2612.loss-zero-wrong-model).
 
 - `TABLE.md`: every bug against every check. The checks have letters here. The paper calls a and b C1a and C1b. It calls d, e, f, g, h, i and j C2 to C8 in that order. In `TABLE.tsv` a column that starts with c is a or b with a small difference allowed.
 - `COUNTS.md`: how many bugs each check caught
