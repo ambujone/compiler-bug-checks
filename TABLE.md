@@ -12,7 +12,7 @@
 | R10 sizes that add up to 2^64 bytes give C with an arena of 0 by | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | R11 an output that is also the new value of a param reads anothe | error | error | error | error | error | error | - | - | - | **caught** | error | - | error |
 | R12 the gradient of x^z at x = 0, z = 0 is NaN instead of 0 | - | - | - | - | - | - | **caught** | **caught** | - | - | - | - | - |
-| R13 the gradient through sqrt at 0 is NaN instead of 0 | - | - | - | - | - | - | - | **caught** | **caught** | - | - | - | **caught** |
+| R13 the gradient through sqrt at 0 is NaN instead of 0 | - | - | - | - | - | - | - | **caught** | **caught** | - | - | - | - |
 | R14 the gradient of x^z in z is 0 for x < 0 where it is NaN | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | R15 at a tie of max or min the first operand gets the whole grad | - | - | - | - | - | - | - | - | **caught** | - | - | - | **caught** |
 | R16 at a tie of reduce_max the first value gets the whole gradie | - | - | - | - | - | - | - | - | - | - | - | - | - |

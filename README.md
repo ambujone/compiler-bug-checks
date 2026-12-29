@@ -15,7 +15,7 @@ This is the data of the paper "What Finds Bugs in a Compiler That Trains LLMs?".
 
 ## Try one bug
 
-You need Linux, GCC 13.3, Rust, cargo-nextest 0.9.154, ccache, OpenBLAS and a Python with torch, z3-solver and safetensors. R18 also needs a processor with AVX-512.
+You need Linux, GCC 13.3, Rust, cargo-nextest 0.9.154, ccache, clang, clippy, rustfmt, pkg-config, OpenBLAS and a Python with torch, z3-solver and safetensors. R18 also needs a processor with AVX-512.
 
     git clone https://github.com/ambujone/frugl clone
     python3 scripts/run.py setup clone work
@@ -23,11 +23,16 @@ You need Linux, GCC 13.3, Rust, cargo-nextest 0.9.154, ccache, OpenBLAS and a Py
 
 `R15` is the bug and `j` is the check. The result is in `out/cells/R15.tsv`.
 
+## Good to know
+
+The small programs for R31 and R36 say "not shown" in the second run. The script now skips tests that `scripts/reach.tsv` does not list for a bug, and it does not list these two. Both bugs were shown in the first run. R06 has no small program, check i shows it.
+
 ## What was corrected
 
 - The first round skipped one test of check g and one of check h. Both ran again.
 - Test cases that came with a fix were not left out for R14 and R16. This is corrected in `scripts/run.py`, and checks d to j ran again for all real bugs.
 - 256 of these 259 results are the same as in the first run. R14 and R16 are no longer caught by e.
+- Two tests that came with the fix of R13 were not left out. This is corrected in `scripts/left_out.tsv`, and e, i and j ran again for R13. It is no longer caught by j.
 - Two first results are kept. R18 shows only with AVX-512, which its second machine did not have. R03 in j ended at `the_kill_test_grader_finds_each_shortcut`, a test that needs PyTorch in the plain `python3` and runs no frugl code.
 
 The code is under the MIT license, like frugl.

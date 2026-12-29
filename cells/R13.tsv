@@ -25,10 +25,10 @@ g	missed
 d	missed	
 d-a	missed	
 d-b	missed	
-e	caught	1 tests: hvp gradient_through_the_first_adamw_step
+e	caught	1 tests: to_torch every_builtin_agrees_with_pytorch
 f	caught	prove.py: error: d-sqrt: by x: refuted: c = -1, x = 0
 f-guard	changed	only says that proved code changed
 g	missed	
 h	missed	
 i	missed	
-j	caught	1 tests: c_vs_interp second_derivatives_have_the_interpreters_bits
+j	missed	

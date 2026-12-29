@@ -54,7 +54,7 @@ No paper was found that puts the same bugs through all these kinds of checks.
   from the same change (79b8da82). It is not a test of R36, but it would not exist without that work.
 - R13 f, R15 f: the proofs came three days after the fixes, in one commit for all rules (38b6a89d). The
   rule that they prove (a tie is split evenly, the slope of sqrt at 0 is 0) is what the fixes decided.
-- R12, R14, R16 e: the stored PyTorch values came on 23 December for all rules at once (15eb9403). The
+- R12 e: the stored PyTorch values came on 23 December for all rules at once (15eb9403). The
   cases that a fix added or changed are left out (left_out.tsv).
 
 ## Found on clean main (not planted, not fixed)
@@ -73,10 +73,10 @@ No paper was found that puts the same bugs through all these kinds of checks.
 - The window has data from 4 December only, because the public history starts there. The report says so.
 - S5 was not shown. A new seed of b shows it now (1000094).
 - Related bugs count one by one: R21 to R24 (accumulate), R25 R26 (KV cache), R15 R16 (ties), R36 R37 (GRPO). As one bug for
-  each group there are 31 and 11 of them have a catch.
+  each group there are 31 and 10 of them have a catch.
 - C1 a and C1-old a differ because the check itself changed on 24 December: the programs got the flags with OpenBLAS.
 - d has the new seeds too. Its one real catch, R12, is at seed 1000068: with 60 seeds d catches no real bug.
-- Many checks can not reach some bugs. REACHED.tsv counts it: 11 of the 19 missed real bugs with a probe are reached by no
+- Many checks can not reach some bugs. REACHED.tsv counts it: 11 of the 21 missed real bugs with a probe are reached by no
   test of e, i, j that is left and by no seed of 2000. A better oracle would not help there, another input would.
 - Kept as they are, because the lists were frozen: R03, R09, R41 at the edge of the rule and R27, R32, R40 that change
   the rounding.

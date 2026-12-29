@@ -15,7 +15,7 @@
 | g checks of plan and schedule in each build | 1 of 37 | 1 R11 | 5 of 40 | 0  |
 | h loads and stores of the C | 0 of 37 | 0  | 3 of 40 | 0  |
 | i CUDA code run as C | 3 of 37 | 2 R05 R06 | 18 of 40 | 0  |
-| j hand-written tests that are left | 6 of 37 | 3 R04 R21 R36 | 37 of 40 | 5 C3 M2 O3 P3 P5 |
+| j hand-written tests that are left | 5 of 37 | 3 R04 R21 R36 | 37 of 40 | 5 C3 M2 O3 P3 P5 |
 
 real: 10 of 37 by any check, by none: R02 R03 R08 R09 R10 R14 R16 R17 R18 R19 R20 R22 R23 R24 R25 R26 R27 R29 R30 R31 R32 R35 R37 R38 R39 R40 R41
 
@@ -37,7 +37,7 @@ planted: 40 of 40 by any check, by none: no bug
 | g checks of plan and schedule in each build | 1 of 37 | 0  | 6 of 40 | 0  |
 | h loads and stores of the C | 1 of 37 | 0  | 8 of 40 | 0  |
 | i CUDA code run as C | 3 of 37 | 2 R05 R06 | 21 of 40 | 0  |
-| j hand-written tests that are left | 7 of 37 | 3 R04 R21 R36 | 39 of 40 | 4 C3 M2 O3 P3 |
+| j hand-written tests that are left | 6 of 37 | 3 R04 R21 R36 | 39 of 40 | 4 C3 M2 O3 P3 |
 
 real: 10 of 37 by any check, by none: R02 R03 R08 R09 R10 R14 R16 R17 R18 R19 R20 R22 R23 R24 R25 R26 R27 R29 R30 R31 R32 R35 R37 R38 R39 R40 R41
 

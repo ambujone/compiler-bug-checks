@@ -9,7 +9,7 @@ R09	huge_shapes_get_an_error_with_the_line|a_built_graph_with_a_huge_shape_is_in
 R10	sizes_add_up_to_what_a_computer_can_address|buffers_that_no_computer_can_address_are_an_error|a_step_that_no_computer_can_address_is_an_error|a_gradient_too_large_for_a_tensor_is_an_error|flops_that_do_not_fit_in_64_bits_are_the_most_that_do|a_matmul_of_2_pow_66_multiply_adds_is_emitted		came with the fix or for the same overflow on the same day
 R11	an_updated_param_is_an_output_too		came with the fix
 R12	pow_of_zero_to_the_zero_is_flat		came with the fix
-R13	sqrt_at_zero|adamw_at_a_zero_gradient		came with the fix, the second a day later for the same slope
+R13	sqrt_at_zero|adamw_at_a_zero_gradient|gradient_through_the_first_adamw_step|second_derivatives_have_the_interpreters_bits		came with the fix or in the two commits pushed with it, for the same slope
 R14	pow_in_its_exponent	pow	came with the fix, the stored cases of pow too
 R15	binary_ops|max_and_min_of_a_constant	max|min	the fix changed the expected ties in them and in the stored cases of max and min
 R16	reductions|reduce_max_shares_the_gradient_of_a_tie|a_tie_of_many_bf16_values_is_counted_exactly	reduce_max	the fix changed the expected ties in them and in the stored cases of reduce_max

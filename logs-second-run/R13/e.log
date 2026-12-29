@@ -1,20 +1,20 @@
-    Starting 3 tests across 2 binaries (5 tests and 1 binary skipped)
-       SETUP [      1/1] ccache: scripts/test-ccache.sh
-  SETUP PASS [   0.066s] ccache: scripts/test-ccache.sh
-        FAIL [   0.060s] frugl-autodiff::hvp gradient_through_the_first_adamw_step
-  stdout ───
-    running 1 test
-    test gradient_through_the_first_adamw_step ... FAILED
-    failures:
-    failures:
-        gradient_through_the_first_adamw_step
-    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.03s
-  stderr ───
-    thread 'gradient_through_the_first_adamw_step' (927) panicked at crates/frugl-autodiff/tests/hvp.rs:299:5:
-    assertion failed: meta.iter().flatten().all(|v| v.is_finite())
+    every: want gradient of mix 1.8e-07
+    every: other logits 2.1e-07
+    every: other loss 0.0e+00
+    every: other gradient of wte nan TOO FAR
+    every: other gradient of w nan TOO FAR
+    every: other gradient of half_ nan TOO FAR
+    every: other gradient of loss nan TOO FAR
+    every: other gradient of in_ nan TOO FAR
+    every: other gradient of class_ nan TOO FAR
+    every: other gradient of filter 1.8e-07
+    every: other gradient of scale nan TOO FAR
+    every: other gradient of p1 6.2e-08
+    every: other gradient of wpe nan TOO FAR
+    every: other gradient of mix 2.0e-07
     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-        PASS [   0.063s] frugl-autodiff::hvp gradient_through_an_adamw_step
-        PASS [   0.067s] frugl-autodiff::torch against_stored_values
+        PASS [   8.466s] frugl-train::qwen4_moe few_experts_on_the_gpu_give_the_logits_of_c
+ended at the first wrong number
 ────────────
-     Summary [   0.134s] 3 tests run: 2 passed, 1 failed, 5 skipped
+     Summary [   8.516s] 6 tests run: 5 passed, 1 failed, 9 skipped
 error: test run failed

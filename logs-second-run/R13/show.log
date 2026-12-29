@@ -1,6 +1,6 @@
     Starting 1 test across 3 binaries (29 tests skipped)
        SETUP [      1/1] ccache: scripts/test-ccache.sh
-  SETUP PASS [   0.062s] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.059s] ccache: scripts/test-ccache.sh
         FAIL [   0.015s] frugl-autodiff::rules sqrt_at_zero
   stdout ───
     running 1 test
@@ -16,5 +16,5 @@
      right: [-1.0, 0.0, 1.0]
     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ────────────
-     Summary [   0.080s] 1 test run: 0 passed, 1 failed, 29 skipped
+     Summary [   0.075s] 1 test run: 0 passed, 1 failed, 29 skipped
 error: test run failed
