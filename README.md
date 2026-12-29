@@ -4,7 +4,7 @@ You get 37 real bugs and 40 planted ones, each as a small patch on [frugl](https
 
 This is the data of the paper "Loss Zero, Wrong Model: Compiler Bugs That Tests Miss".
 
-- `TABLE.md`: every bug against every check
+- `TABLE.md`: every bug against every check. The checks have letters here. The paper calls a and b C1a and C1b. It calls d, e, f, g, h, i and j C2 to C8 in that order. In `TABLE.tsv` a column that starts with c is a or b with a small difference allowed.
 - `COUNTS.md`: how many bugs each check caught
 - `lists/`: what each bug is, which commit fixed it and the rule that chose it
 - `bugs/`: one patch for each bug on commit `0fb76316`
