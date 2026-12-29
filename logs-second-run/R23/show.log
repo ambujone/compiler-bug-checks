@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID aab2cfad-a25b-4922-9e9f-ffb31db8e49d with nextest profile: ci
+    Starting 1 test across 2 binaries (33 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.042s] ccache: scripts/test-ccache.sh
+        FAIL [   0.025s] frugl-train::columns accumulated_batches_divide_by_a_constant_or_a_count
+  stdout ───
+    running 1 test
+    test accumulated_batches_divide_by_a_constant_or_a_count ... FAILED
+    failures:
+    failures:
+        accumulated_batches_divide_by_a_constant_or_a_count
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.01s
+  stderr ───
+    thread 'accumulated_batches_divide_by_a_constant_or_a_count' (24345) panicked at crates/frugl-train/tests/columns.rs:309:26:
+    called `Result::unwrap_err()` on an `Ok` value: ()
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.069s] 1 test run: 0 passed, 1 failed, 33 skipped
+error: test run failed

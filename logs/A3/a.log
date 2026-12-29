@@ -1,0 +1,8 @@
+running 1 test
+4 panic stopped 0.000e0 0.000e0 autodiff built an ill-typed matmul: matmul contracting dims differ: K=13 in f32[4,5,13,5], K=5 in f32[4,5,5,
+9 panic stopped 0.000e0 0.000e0 autodiff built an ill-typed matmul: matmul contracting dims differ: K=6 in f32[6,8], K=8 in f32[8,6]
+25 panic stopped 0.000e0 0.000e0 autodiff built an ill-typed reshape: cannot reshape f32[8,2,3,1] to f32[16,1]
+59 panic stopped 0.000e0 0.000e0 autodiff built an ill-typed matmul: matmul contracting dims differ: K=3 in f32[3,2], K=2 in f32[2,3]
+measured 60 of 60 programs from seed 0, 4 differences, 9 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 8.57s

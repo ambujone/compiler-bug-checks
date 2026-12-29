@@ -1,0 +1,11 @@
+--- a/crates/frugl-autodiff/src/gather.rs
++++ b/crates/frugl-autodiff/src/gather.rs
+@@ -127,7 +127,7 @@
+         let out = e.g.outputs.iter().position(|x| x.name == loss);
+         let out = out.expect("the loss has a gradient");
+         let mut weights = None;
+-        if let Some(t) = divisor(e.g, e.g.outputs[out].node)? {
++        if let Some(t) = divisor(e.g, e.g.outputs[out].node)?.filter(|_| false) {
+             let value = e.g.outputs[out].node;
+             let ty = e.ty(value);
+             let d = e.reshape(t.count, &TensorType::scalar(e.ty(t.count).dtype));

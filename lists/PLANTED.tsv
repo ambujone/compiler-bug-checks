@@ -1,0 +1,41 @@
+id	name in the first list	meaning planted here (chosen by an AI agent, the simplest reading of the name)
+A1	tanh slope sign	the gradient of tanh is dy * (1 + y^2) and not dy * (1 - y^2)
+A2	permute not inverted	the gradient of permute uses the permutation itself and not its inverse
+A3	matmul B slope ignores ta	the gradient of the second operand of a matmul is computed as if ta were false
+A4	max tie not shared	at a tie of the elementwise max and min the first operand gets the whole gradient
+A5	second reader's slope lost	a value read twice keeps only the first gradient that reaches it instead of the sum
+A6	decay scan off by one	the gradient of the decay factor of decay_mul reads the state of the same position and not the one before
+A7	dropout step and run swapped	the gradient of dropout draws its mask with the step and the run number swapped
+A8	window ignored in mask slope	the gradient of a causal mask is masked without its window
+O1	beta1 in second moment	AdamW uses beta1 where the second moment needs beta2
+O2	eps under the root	AdamW divides by sqrt(v + eps) and not by sqrt(v) + eps
+O3	decay sign	AdamW adds the weight decay instead of taking it away
+O4	clip scales up	clipping multiplies by max(1, c / norm) and not by min(1, c / norm)
+O5	sums not reset	the sums of accumulated gradients are not set to 0 after an update
+O6	sums not averaged	the sums of accumulated gradients are not divided by the number of batches
+O7	target weights unused	with accumulate and a masked loss each batch counts the same and not by its targets
+P1	in place one kernel early	an update is written in place although the kernel right after it still reads the old value
+P2	freed one step early	the planner ends the life of a buffer one kernel before its last use
+P3	later loop's read ignored	the check for an update in place ignores a read in a later pass of the same kernel
+P4	recompute sorts operands	a recomputed elementwise node with two operands gets them in sorted order
+P5	in place under a transpose	an update may be written in place where the same kernel reads the param with other strides
+P6	head slope of first piece only	the loss in pieces keeps the gradient of the head from the first piece only
+P7	gap too small	the packer puts a buffer into a gap that is one alignment step too small
+S1	fused pad offset	a pad that is fused into its reader loads one element too far along the padded axis
+S2	slice of slice offset	the view of a slice of a slice drops the offset of the inner slice
+S3	window one too long	a causal mask with a window keeps one position more
+S4	KV cache overwritten	a put along an axis stores one position too early
+S5	scatter over live value	a put is written over its base although the base is still read later
+S6	grouped rows misread	kernels that join the rows of several picks read the first index for all rows
+S7	ta batch folded	a batch of products with a transposed A is folded into one product as if A were not transposed
+C1	chunk reads past end	the vector loop of a reduction in chunks runs one chunk too many when the length is no multiple
+C2	stride of outer loop	a load whose innermost stride is hoisted uses the stride of the next loop outside
+C3	restrict on shared memory	two pointers of a kernel that share memory are marked restrict
+C4	GEMM keeps last block	the portable GEMM starts the last block of k from 0 and loses the blocks before
+C5	wide sum in f32	a sum that the Kernel IR marks as wide is added in float
+C6	strided conv last column	a convolution with a stride above 1 leaves out the last column of the output
+M1	narrow rounding lost	a value stored in bf16 or f16 is not rounded in the C
+M2	forward reads rounded	with activations in fewer bits the forward pass reads the rounded value too
+M3	bf16 ties up	rounding to bf16 sends ties up and not to even
+M4	int8 state truncated	codes of int8 states are cut to a whole number and not rounded
+M5	q4 halves swapped	the two 4-bit codes of a byte are swapped when C loads them

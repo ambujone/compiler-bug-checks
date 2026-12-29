@@ -1,0 +1,11 @@
+--- a/crates/frugl-codegen-c/src/emit.rs
++++ b/crates/frugl-codegen-c/src/emit.rs
+@@ -1920,7 +1920,7 @@
+ fn reduce(red: &Reduction, value: &str) -> String {
+     let a = red.acc.0;
+     match red.op {
+-        ReduceOp::Sum if red.wide => format!("w{a} = w{a} + (double){value};"),
++        ReduceOp::Sum if red.wide => format!("w{a} = (float)w{a} + {value};"),
+         ReduceOp::Sum => format!("r{a} = r{a} + {value};"),
+         ReduceOp::Max => format!("r{a} = frugl_topf(r{a}, {value});"),
+     }

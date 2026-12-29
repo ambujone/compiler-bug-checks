@@ -1,0 +1,20 @@
+    running 1 test
+    test a_value_is_not_written_over_while_a_slice_of_it_is_read ... FAILED
+    failures:
+    failures:
+        a_value_is_not_written_over_while_a_slice_of_it_is_read
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.81s
+  stderr ───
+    thread 'a_value_is_not_written_over_while_a_slice_of_it_is_read' (18574) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    over_slice: tensor 2[8]: own kernels 0.40184515714645386 vs C 0.3735954165458679
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.020s] frugl-codegen-c::c_vs_interp a_value_is_not_written_over_while_it_is_read_transposed
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.006s] frugl-codegen-c::c_vs_interp updates_of_moved_elements
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.848s] 4 tests run: 0 passed, 4 failed, 87 skipped
+error: test run failed

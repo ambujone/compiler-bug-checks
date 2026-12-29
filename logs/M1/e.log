@@ -1,0 +1,20 @@
+        trains_like_autoresearch
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 6.95s
+  stderr ───
+    thread 'trains_like_autoresearch' (5984) panicked at crates/frugl-train/tests/autoresearch.rs:118:9:
+    C: 0.0003634119014246373
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.003s] frugl-train::families smollm3
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   4.714s] frugl-train::families qwen2_5_vl_text
+  stdout ───
+    running 1 test
+    qwen2_5_vl: logits within 6.8e-6
+    qwen2_5_vl: a token at a time within 4.7e-6
+    qwen2_5_vl: loss off by 1.7e-7, gradients by 5.9e-7 of the norm
+    qwen2_5_vl Bf16: CUDA losses within 1.1e-4
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   6.989s] 4 tests run: 0 passed, 4 failed, 147 skipped
+error: test run failed

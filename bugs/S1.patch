@@ -1,0 +1,11 @@
+--- a/crates/frugl-sched/src/schedule.rs
++++ b/crates/frugl-sched/src/schedule.rs
+@@ -3350,7 +3350,7 @@
+                         .any(|k| at[k] + shape[k] <= start[k] || end[k] <= at[k]);
+                     debug_assert!(inside != outside, "a box lies across the edge of a pad");
+                     if inside {
+-                        let inner: Vec<usize> = at.iter().zip(start).map(|(a, s)| a - s).collect();
++                        let inner: Vec<usize> = at.iter().zip(start).map(|(a, s)| a - s + (*s > 0) as usize).collect();
+                         boxed(&f.args[0].0, &inner, shape, done)
+                     } else {
+                         Val::Const(0.0)

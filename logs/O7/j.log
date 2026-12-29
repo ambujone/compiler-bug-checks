@@ -1,0 +1,20 @@
+    test grpo::tests::the_batches_of_runs_give_the_step_of_all_their_rows ... FAILED
+    failures:
+    failures:
+        grpo::tests::the_batches_of_runs_give_the_step_of_all_their_rows
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 428 filtered out; finished in 0.29s
+  stderr ───
+    thread 'grpo::tests::the_batches_of_runs_give_the_step_of_all_their_rows' (1618) panicked at crates/frugl-train/src/grpo.rs:894:13:
+    0.9931227657426 3.7835790807423577
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.005s] frugl-train selfcheck::tests::the_check_finds_wrong_updates
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.901s] frugl-train grpo::tests::replies_drawn_a_few_at_a_time_train_the_same
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.921s] 5/27 tests run: 1 passed, 4 failed, 509 skipped
+warning: 22/27 tests were not run due to signal
+error: test run failed

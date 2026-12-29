@@ -1,0 +1,20 @@
+  stderr ───
+    no budget: 5 fewer GEMMs
+    no budget: 30 steps, largest loss error 1.3e-6 against C
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   5.192s] frugl-train::cuda gpt_3m_is_close_to_c
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [  10.433s] frugl-train::cuda f16_matmuls_on_two_devices_train_as_on_one
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   6.805s] frugl-train::cuda fitted_steps_run_as_planned_and_give_the_same_bits
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  23.847s] 25/41 tests run: 16 passed, 9 failed, 918 skipped
+warning: 16/41 tests were not run due to signal
+error: test run failed

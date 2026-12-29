@@ -1,0 +1,23 @@
+--- a/crates/frugl-autodiff/src/rules.rs
++++ b/crates/frugl-autodiff/src/rules.rs
+@@ -654,7 +654,7 @@
+         out[0] = Some(sum_batch(e, d, &at, batch));
+     }
+     if want[1] {
+-        out[1] = Some(if bt.rank() == 2 && batch > 0 && !ta {
++        out[1] = Some(if bt.rank() == 2 && batch > 0 {
+             // Shared b with row-major a: fold the batch into the rows of one
+             // product instead of summing per-batch products.
+             let rows = ct.elems() / ct.shape[batch + 1];
+@@ -669,9 +669,9 @@
+         } else {
+             check(&bt)?;
+             let d = if tb {
+-                e.op(mm(true, ta), &[dc, a])
++                e.op(mm(true, false), &[dc, a])
+             } else {
+-                e.op(mm(!ta, false), &[a, dc])
++                e.op(mm(true, false), &[a, dc])
+             };
+             sum_batch(e, d, &bt, batch)
+         });

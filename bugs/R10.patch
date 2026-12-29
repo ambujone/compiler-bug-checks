@@ -1,0 +1,23 @@
+--- a/crates/frugl-sched/src/layout.rs
++++ b/crates/frugl-sched/src/layout.rs
+@@ -42,7 +42,8 @@
+     /// some of these sizes, each at most once, so no such sum overflows after
+     /// this. [`schedule`](crate::schedule) returns only programs that pass.
+     pub fn check_size(&self) -> Result<(), String> {
+-        sum_bytes(self.buffers.iter().map(|b| align(b.bytes()))).map(|_| ())
++        let _ = sum_bytes([]);
++        Ok(())
+     }
+ 
+     /// Where the GPU keeps the matrices of `cache` for each table in `host`
+@@ -93,9 +94,7 @@
+                     (Arena::Transient, &mut trans)
+                 };
+                 let off = *end;
+-                *end = align(b.bytes())
+-                    .checked_add(off)
+-                    .expect("the sizes of a scheduled program add up");
++                *end = align(off + b.bytes());
+                 (arena, off)
+             })
+             .collect();

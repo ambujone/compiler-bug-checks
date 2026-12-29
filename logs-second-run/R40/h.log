@@ -1,0 +1,14 @@
+running 1 test
+measured 60 of 60 programs from seed 0, 0 differences, 3 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 3.39s
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+ Nextest run ID f6ae8e0d-40a4-4d54-9e3f-f4e4c3e52b78 with nextest profile: ci
+    Starting 1 test across 1 binary (6 tests and 4 binaries skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.043s] ccache: scripts/test-ccache.sh
+        PASS [   5.340s] frugl-codegen-c::differential touches::every_graph_touches_what_its_kernels_say
+────────────
+     Summary [   5.384s] 1 test run: 1 passed, 6 skipped

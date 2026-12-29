@@ -1,0 +1,20 @@
+        weights_in_host_memory_train_on_several_devices
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 8.33s
+  stderr ───
+    note: a step on 2 GPUs took 39.1 ms: 32.9 running the batches, 5.3 more adding up their gradients and 0.8 updating
+    thread 'weights_in_host_memory_train_on_several_devices' (19988) panicked at crates/frugl-train/tests/devices.rs:117:5:
+    assertion `left == right` failed: host memory: losses
+      left: [4614910534649643008, 4614889979473035264, 4614869335981162496, 4614871304418361344]
+     right: [4614910534649643008, 4614889979473035264, 4614869334638985216, 4614871301197135872]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   0.448s] frugl-train::pieces a_cuda_budget_counts_the_memory_outside_the_arena
+ended at the first wrong number
+  Cancelling due to signal: 1 test still running
+     SIGTERM [  11.123s] frugl-train::cuda the_models_that_write_text_fit_beside_each_step
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  39.291s] 11/13 tests run: 9 passed, 2 failed, 213 skipped
+warning: 2/13 tests were not run due to signal
+error: test run failed

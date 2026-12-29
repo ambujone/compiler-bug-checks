@@ -1,0 +1,20 @@
+    failures:
+        a_divisor_with_a_constant_raises_no_alarm
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.59s
+  stderr ───
+    thread 'a_divisor_with_a_constant_raises_no_alarm' (22912) panicked at crates/frugl-train/tests/selfcheck.rs:359:61:
+    sum(batch.mask) + 1.0 
+      accumulate 3;
+      clip_grad_norm 0.1;: its update is Some(0.6887832723611309) for `wte` and should be Some(0.6887805131815786)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   3.118s] frugl-train::split checkpoints_of_two_cards_are_those_of_one
+ended at the first wrong number
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   5.512s] frugl-train::pieces accumulated_and_clipped_gradients_in_pieces_are_exact
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   8.399s] 8/9 tests run: 5 passed, 3 failed, 491 skipped
+warning: 1/9 tests were not run due to signal
+error: test run failed

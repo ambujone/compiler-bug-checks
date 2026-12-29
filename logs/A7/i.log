@@ -1,0 +1,16 @@
+        PASS [   2.120s] frugl-codegen-cuda::cuda_vs_interp random_programs
+────────────
+     Summary [   2.132s] 1 test run: 1 passed, 87 skipped
+   Compiling frugl-train v0.5.15 (S/w2/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 6.16s
+────────────
+    Starting 7 tests across 6 binaries (519 tests skipped)
+        PASS [   0.042s] frugl-train::cuda a_lora_step_leaves_picked_keys_and_dropout_in_f32
+        PASS [   2.623s] frugl-train::cuda accumulation_with_dropout_and_clipping_is_close_to_c
+        PASS [   2.367s] frugl-train::cuda dropout_trains_like_c
+        PASS [  13.299s] frugl-train::cuda a_layer_with_dropout_runs_in_parts
+        PASS [   5.428s] frugl-train::devices cuda_on_several_devices_trains_as_on_one
+        PASS [   1.803s] frugl-train::devices several_devices_train_as_one
+        PASS [  15.533s] frugl-train::cuda the_models_that_write_text_fit_beside_each_step
+────────────
+     Summary [  20.576s] 7 tests run: 7 passed, 519 skipped

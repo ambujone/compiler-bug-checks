@@ -1,0 +1,18 @@
+    Starting 3 tests across 2 binaries (5 tests and 1 binary skipped)
+        PASS [   0.021s] frugl-autodiff::hvp gradient_through_an_adamw_step
+        FAIL [   0.024s] frugl-autodiff::hvp gradient_through_the_first_adamw_step
+  stdout ───
+    running 1 test
+    test gradient_through_the_first_adamw_step ... FAILED
+    failures:
+    failures:
+        gradient_through_the_first_adamw_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.02s
+  stderr ───
+    thread 'gradient_through_the_first_adamw_step' (22284) panicked at crates/frugl-autodiff/tests/hvp.rs:299:5:
+    assertion failed: meta.iter().flatten().all(|v| v.is_finite())
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   0.075s] frugl-autodiff::torch against_stored_values
+────────────
+     Summary [   0.111s] 3 tests run: 2 passed, 1 failed, 5 skipped
+error: test run failed

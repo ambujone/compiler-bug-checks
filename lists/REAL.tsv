@@ -1,0 +1,42 @@
+id	commit	date	part	what a user sees	how it was found (message, pull request or notes of the project)
+R01	7286bdb3	12-04	C backend, interpreter	softmax over a long row adds small terms to an f32 sum: loss of GPT-2 1.2e-4 too low, gradients off by up to 1.2e-2	comparison with PyTorch and llm.c on GPT-2 (message)
+R02	e5970a7d	12-05	C backend	a step with an index out of range reports the error but still updates the params	unknown
+R03	fdf68b52	12-05	C backend, driver	the built C program trains with t = 0 and lr = 0 without flags: NaN from step 2	unknown
+R04	36aaaf27	12-06	C backend, interpreter	max and min of +0 and -0 give another zero in C than in the interpreter, so 1/x has another sign	unknown
+R05	fd0915e3	12-07	C backend	a model made in malloc memory reads garbage as the pointer of its GPU copy: crash or foreign memory	tests on a real GPU crashed (message)
+R06	7df9df2a	12-08	C backend	GCC 13.3 removes the call of a kernel that widens bf16: other text from a bf16 model	a run on Kaggle gave other text (message)
+R07	66763213	12-17	C backend	on Windows the index of a tensor of more than 2^31 values wraps around: foreign memory	unknown
+R08	cd1541f8	12-22	step driver	an input shorter than the program says is read past its end	a review of unsafe code (message)
+R09	9b56c309	12-22	graph IR	a release build takes a .fgir whose pad end wraps around: writes outside the tensor	unknown
+R10	f45c201f	12-22	scheduler	sizes that add up to 2^64 bytes give C with an arena of 0 bytes	unknown
+R11	66347d32	12-22	planner	an output that is also the new value of a param reads another buffer	unknown
+R12	5fd97a6d	12-22	autodiff	the gradient of x^z at x = 0, z = 0 is NaN instead of 0	unknown
+R13	c5ba9aec	12-23	autodiff	the gradient through sqrt at 0 is NaN instead of 0	unknown
+R14	e245a7ce	12-23	autodiff	the gradient of x^z in z is 0 for x < 0 where it is NaN	unknown
+R15	abcc94f9	12-23	autodiff	at a tie of max or min the first operand gets the whole gradient, PyTorch gives half to each	unknown
+R16	677bde8a	12-23	autodiff	at a tie of reduce_max the first value gets the whole gradient, PyTorch shares it	unknown
+R17	6dba2339	12-23	interpreter	an f64 run rounds to bf16 and f16 twice: the lower neighbor at some ties	comparison with PyTorch (message)
+R18	8fed8a30	12-23	C backend	GCC 13 with AVX-512 drops one branch of a where: its elements do not train	a random program (message)
+R19	343daa78	12-23	C backend, interpreter	x ** 2 and x ** -1 differ in the last bit between C and interpreter	unknown
+R20	e7805ee1	12-23	C backend	two steps at once share the room of a thread in a convolution: a data race	unknown
+R21	4e2e9ef0	12-23	autodiff	accumulate takes any number of the batch as the weight of a batch: another gradient than one large batch	unknown
+R22	d3e5bc99	12-24	autodiff	accumulate with the largest number of a batch as divisor trains on another loss	unknown
+R23	10793589	12-24	autodiff	accumulate with a sum of weights as divisor trains on another loss	unknown
+R24	24c09c2c	12-28	autodiff	accumulate keeps no groups for a sum that is spread over the rows: other gradient	unknown
+R25	130243a4	12-23	KV-cache rewrite	a shifted causal mask counts as a whole one: other logits with the cache than without	unknown
+R26	d4ba5487	12-25	KV-cache rewrite	the cache drops keys that shifted attention still reads: other logits	unknown
+R27	57fd5f1f	12-24	scheduler	a batch on several GPUs runs two GEMMs where one GPU runs one: losses differ by the rounding of cuBLAS	unknown
+R28	ec571891	12-24	CUDA backend	a GPU copies new sums over those that another GPU still reads	unknown
+R29	609118b2	12-24	CUDA backend	a sort of rows whose batches share one index reads the wrong order	unknown
+R30	1843b64a	12-25	CUDA backend	a kernel without loops runs in all threads: a scalar state gives -7.3125 for 0.96875	unknown
+R31	07285790	12-25	CUDA backend, driver	steps of two lengths share f16 copies of the weights: one trains weights that the other does not read	unknown
+R32	bb51b1e4	12-26	scheduler	evaluation in pieces rounds to f16: loss 3.41549993 for 3.41550040	unknown
+R33	a793361c	12-22	step driver	on arm64 with pages of 64 KiB giving back a range clears the values after it	unknown
+R34	f94ad46c	12-24	C backend	on Android C and interpreter call another exp: other last bits	unknown
+R35	ca27c096	12-26	C backend, kernels	batch.customer == 16777217 also matches 16777216	work on the proofs (notes of the project)
+R36	c0eb9877	12-25	step driver	a GRPO step whose groups all tie skips the optimizer: AdamW keeps old momentum	training runs with 24 seeds (message)
+R37	52b29a34	12-23	step driver	GRPO trains a tied group on rounding noise of 1e-13	a training run whose log said that no group tied (message)
+R38	b50b0207	12-27	planner	a param that a pad of nothing updates becomes 0	work on the proofs (notes of the project)
+R39	64fd1dd3	12-27	scheduler	one value put into two states: the second state is never written	work on the proofs (notes of the project)
+R40	0e70491c	12-26	C backend	a build with the portable GEMM and CBLAS uses FMA: not the bits of the interpreter	unknown
+R41	a4254e6c	12-25	step driver	the copied cache of a model that reads n-grams continues with the tokens of another conversation	unknown

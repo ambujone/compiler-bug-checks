@@ -1,0 +1,20 @@
+     SIGTERM [   0.646s] frugl-codegen-cuda::cuda_vs_interp a_shared_activation_multiplies_slices_of_b
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.647s] frugl-codegen-cuda::cuda_vs_interp a_cache_does_not_change_how_experts_multiply
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.649s] frugl-codegen-cuda::cuda_vs_interp a_prompt_keeps_the_small_weights_beside_a_large_one
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.650s] frugl-codegen-cuda::cuda_vs_interp a_prompt_runs_its_attention_as_one_kernel
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.705s] 11/101 tests run: 2 passed, 9 failed, 2 skipped
+warning: 90/101 tests were not run due to signal
+error: test run failed

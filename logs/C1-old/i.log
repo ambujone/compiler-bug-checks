@@ -1,0 +1,20 @@
+  stdout ───
+    running 1 test
+    test a_prompt_reads_shared_heads_and_windows_in_one_kernel ... FAILED
+    failures:
+    failures:
+        a_prompt_reads_shared_heads_and_windows_in_one_kernel
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 48 filtered out; finished in 1.11s
+  stderr ───
+    thread 'a_prompt_reads_shared_heads_and_windows_in_one_kernel' (5403) panicked at crates/frugl-train/tests/cuda.rs:800:13:
+    Qwen3ForCausalLM, chunk 256: off by 13.873375241183254 of 0.040786806493997574
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   0.712s] frugl-train::cuda accumulation_with_dropout_and_clipping_is_close_to_c
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   1.161s] 3/14 tests run: 0 passed, 3 failed, 855 skipped
+warning: 11/14 tests were not run due to signal
+error: test run failed

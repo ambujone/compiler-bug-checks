@@ -1,0 +1,18 @@
+    Starting 1 test across 9 binaries (47 tests skipped)
+        FAIL [   0.020s] frugl-autodiff::rules sqrt_at_zero
+  stdout ───
+    running 1 test
+    test sqrt_at_zero ... FAILED
+    failures:
+    failures:
+        sqrt_at_zero
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.01s
+  stderr ───
+    thread 'sqrt_at_zero' (24063) panicked at crates/frugl-autodiff/tests/rules.rs:689:5:
+    assertion `left == right` failed
+      left: [-1.0, NaN, 1.0]
+     right: [-1.0, 0.0, 1.0]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.040s] 1 test run: 0 passed, 1 failed, 47 skipped
+error: test run failed

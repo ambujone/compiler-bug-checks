@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID 12e590ca-3038-418b-a487-8ee9ff3d7ede with nextest profile: ci
+    Starting 1 test across 1 binary (12 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.065s] ccache: scripts/test-ccache.sh
+        FAIL [   0.112s] frugl-train::peek the_proof_passes_only_models_that_see_no_target
+  stdout ───
+    running 1 test
+    test the_proof_passes_only_models_that_see_no_target ... FAILED
+    failures:
+    failures:
+        the_proof_passes_only_models_that_see_no_target
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.08s
+  stderr ───
+    thread 'the_proof_passes_only_models_that_see_no_target' (17258) panicked at crates/frugl-train/tests/peek.rs:707:5:
+    assertion failed: proof(&src).is_err()
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.182s] 1 test run: 0 passed, 1 failed, 12 skipped
+error: test run failed

@@ -1,0 +1,20 @@
+ended at the first wrong number
+  stdout ───
+    running 1 test
+    test a_repaired_call_has_the_gradient_of_the_call ... FAILED
+    failures:
+    failures:
+        a_repaired_call_has_the_gradient_of_the_call
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  stderr ───
+    thread 'a_repaired_call_has_the_gradient_of_the_call' (11458) panicked at crates/frugl-autodiff/tests/repaired.rs:52:9:
+    softplus: [3.783505853677006e-44, 2.2273639090442967e-39, 0.2689414322376251, 1.0, 0.7310585975646973, 1.0], not [0.0, 0.0, 0.2689414, 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.002s] frugl-autodiff::rules max_and_min_of_a_constant
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.001s] frugl-autodiff::step mlp_step_matches_the_hand_written_backward_pass
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.024s] 4 tests run: 0 passed, 4 failed, 23 skipped
+error: test run failed

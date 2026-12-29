@@ -1,0 +1,20 @@
+2 bits wrong 2.301e1 9.586e-1 output loss of step 1[0]: 4.922e3 vs 2.04e2
+2 blas wrong 2.301e1 9.586e-1 output loss of step 1[0]: 4.922e3 vs 2.04e2
+5 bits wrong inf inf output loss of step 1[0]: 3.542866516113281e2 vs 9.590788841247559e0
+6 bits wrong inf inf output loss of step 1[0]: inf vs 3.3240320682525635e0
+7 bits wrong 5.614e0 1.051e0 output loss of step 1[0]: 7.278942584991455e0 vs 1.0584237575531006e0
+11 run stopped 0.000e0 0.000e0 exit status: 1 | step 1 failed with error 1 | 
+12 bits wrong 4.628e3 1.009e0 output loss of step 1[0]: -6.913849711418152e-2 vs -8.474311828613281e-1
+14 bits wrong 2.390e-2 1.000e0 output o0 of step 1[0]: 2.3902874439954758e-2 vs 0e0
+26 bits wrong inf inf output loss of step 1[0]: inf vs 1.1222540140151978e0
+34 bits wrong 2.804e0 1.323e0 output loss of step 1[0]: -4.03425407409668e0 vs -3.2354259490966797e-1
+35 bits wrong 6.617e-1 4.774e-1 output loss of step 1[0]: 6.489171981811523e0 vs 3.558201789855957e0
+42 bits wrong inf inf output loss of step 1[0]: 1.5305478515625e3 vs 1.3423152923583984e1
+45 bits wrong 3.808e2 1.483e0 output loss of step 1[0]: 2.4577407836914063e1 vs 2.12404727935791e0
+53 bits wrong 2.047e0 1.998e0 output loss of step 1[0]: 4.158553123474121e0 vs 6.930974125862122e-1
+55 bits wrong inf inf output loss of step 1[0]: 1.9025449752807617e1 vs 1.3472673892974854e0
+58 bits wrong 3.639e1 9.892e-1 output loss of step 1[0]: 5.862036895751953e1 vs 2.104459524154663e0
+59 bits wrong inf inf output loss of step 1[0]: NaN vs -1.92780704498291e1
+measured 60 of 60 programs from seed 0, 19 differences, 31 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 30.97s

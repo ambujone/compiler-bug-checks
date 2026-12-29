@@ -1,0 +1,11 @@
+--- a/crates/frugl-autodiff/src/optim.rs
++++ b/crates/frugl-autodiff/src/optim.rs
+@@ -123,7 +123,7 @@
+                 } else {
+                     let wd = e.konst(weight_decay, &ty);
+                     let decay = e.mul(wd, pv);
+-                    e.add(s, decay)
++                    e.sub(s, decay)
+                 }
+             }
+         };

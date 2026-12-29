@@ -1,0 +1,23 @@
+--- a/crates/frugl-sched/src/schedule.rs
++++ b/crates/frugl-sched/src/schedule.rs
+@@ -2662,12 +2662,14 @@
+                 Val::Fused(_) => unreachable!("{FUSED_READERS}"),
+                 Val::Picked(_) => unreachable!("{PICKED_READERS}"),
+                 Val::View(w) => Val::View(View {
+-                    offset: w.offset
+-                        + start
+-                            .iter()
+-                            .zip(&w.strides)
+-                            .map(|(&s, &st)| s as isize * st)
+-                            .sum::<isize>(),
++                    offset: match g.node(n.args[0]).op {
++                        Op::Slice { .. } => 0,
++                        _ => w.offset,
++                    } + start
++                        .iter()
++                        .zip(&w.strides)
++                        .map(|(&s, &st)| s as isize * st)
++                        .sum::<isize>(),
+                     shape: ty.shape.clone(),
+                     ..w
+                 }),

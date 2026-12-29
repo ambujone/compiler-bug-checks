@@ -1,0 +1,14 @@
+running 1 test
+measured 60 of 60 programs from seed 0, 0 differences, 0 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.03s
+running 1 test
+1000068 gradient wrong 0.000e0 0.000e0 d loss / d p3[1]: NaN vs -1.665814794549192e-1 by differences (bound 4.4e-5)
+1000139 gradient wrong 0.000e0 0.000e0 d loss / d p6[4]: NaN vs 0e0 by differences (bound 7.7e-8)
+1000158 gradient wrong 0.000e0 0.000e0 d loss / d p1[3]: NaN vs 1.2499999999526777e-1 by differences (bound 1.4e-7)
+1000186 gradient wrong 0.000e0 0.000e0 d loss / d p0[0]: NaN vs 0e0 by differences (bound 2.1e-8)
+1000757 gradient wrong 0.000e0 0.000e0 d loss / d p1[0]: NaN vs -3.0122151372324875e0 by differences (bound 3.6e-6)
+1001235 gradient wrong 0.000e0 0.000e0 d loss / d p1[40]: NaN vs -8.58366886635764e-1 by differences (bound 1.0e-5)
+measured 2000 of 2000 programs from seed 1000000, 6 differences, 1 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.62s

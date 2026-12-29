@@ -1,0 +1,11 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+    Starting 4 tests across 3 binaries (446 tests and 1 binary skipped)
+        PASS [   0.678s] frugl-train native::tests::a_panic_on_one_device_ends_the_round
+        PASS [   0.041s] frugl-train::devices a_batch_sums_each_gradient_when_it_is_made
+        PASS [   0.935s] frugl-train native::pair::tests::two_computers_with_gpus_train_as_one
+        PASS [   0.940s] frugl-train::devices the_budget_counts_the_matmuls_of_a_batch
+────────────
+     Summary [   1.683s] 4 tests run: 4 passed, 446 skipped

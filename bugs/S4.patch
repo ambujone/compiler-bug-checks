@@ -1,0 +1,11 @@
+--- a/crates/frugl-sched/src/schedule.rs
++++ b/crates/frugl-sched/src/schedule.rs
+@@ -1866,7 +1866,7 @@
+                 stride: out.strides[axis],
+                 bound: ty.shape[axis],
+             }),
+-            ..access(out.buf, out.offset, strides)
++            ..access(out.buf, out.offset - out.strides[axis], strides)
+         };
+         lb.store(store, v, false);
+         let nest = lb.finish(vty.shape.clone(), true);

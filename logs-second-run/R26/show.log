@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID 1e0bb7ae-b251-485c-89a3-dc8ca675b015 with nextest profile: ci
+    Starting 1 test across 1 binary (10 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.048s] ccache: scripts/test-ccache.sh
+        FAIL [   0.032s] frugl-train::window a_cache_stays_whole_without_a_proof_of_the_window
+  stdout ───
+    running 1 test
+    test a_cache_stays_whole_without_a_proof_of_the_window ... FAILED
+    failures:
+    failures:
+        a_cache_stays_whole_without_a_proof_of_the_window
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.02s
+  stderr ───
+    thread 'a_cache_stays_whole_without_a_proof_of_the_window' (63643) panicked at crates/frugl-train/tests/window.rs:666:5:
+    assertion failed: moved.contains("shift") && caches(&kv(&moved))[0].is_empty()
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.082s] 1 test run: 0 passed, 1 failed, 10 skipped
+error: test run failed

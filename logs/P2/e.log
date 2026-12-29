@@ -1,0 +1,20 @@
+    thread 'an_adapter_with_a_head_and_rslora_runs_as_in_peft' (30885) panicked at crates/frugl-train/tests/adapter.rs:116:21:
+    called `Result::unwrap()` on an `Err` value: "internal error: bad memory plan: b97 `n493` at [335872, 336128) overlaps b98 `n494` at [33
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to test failure: 1 test still running
+        FAIL [   0.092s] frugl-train::adapter an_adapter_with_other_names_and_a_short_config_is_the_same
+  stdout ───
+    running 1 test
+    test an_adapter_with_other_names_and_a_short_config_is_the_same ... FAILED
+    failures:
+    failures:
+        an_adapter_with_other_names_and_a_short_config_is_the_same
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.08s
+  stderr ───
+    thread 'an_adapter_with_other_names_and_a_short_config_is_the_same' (30887) panicked at crates/frugl-train/tests/adapter.rs:116:21:
+    called `Result::unwrap()` on an `Err` value: "internal error: bad memory plan: b97 `n493` at [335872, 336128) overlaps b98 `n494` at [33
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.442s] 9/81 tests run: 2 passed, 7 failed, 878 skipped
+warning: 72/81 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+error: test run failed

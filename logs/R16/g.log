@@ -1,0 +1,16 @@
+measured 60 of 60 programs from seed 0, 0 differences, 2 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 2.37s
+running 1 test
+test measure has been running for over 60 seconds
+measured 2000 of 2000 programs from seed 1000000, 0 differences, 73 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 72.50s
+   Compiling frugl-plan v0.5.15 (S/w3/src/crates/frugl-plan)
+    Finished `test` profile [unoptimized] target(s) in 2.15s
+────────────
+    Starting 1 test across 4 binaries (82 tests skipped)
+        SLOW [> 60.000s] frugl-plan::fit every_example_has_a_plan_that_verifies
+        PASS [  78.256s] frugl-plan::fit every_example_has_a_plan_that_verifies
+────────────
+     Summary [  78.288s] 1 test run: 1 passed (1 slow), 82 skipped

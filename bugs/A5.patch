@@ -1,0 +1,14 @@
+--- a/crates/frugl-autodiff/src/sweep.rs
++++ b/crates/frugl-autodiff/src/sweep.rs
+@@ -194,7 +194,10 @@
+ fn accumulate(g: &mut Graph, origin: Origin, acc: Option<NodeId>, d: NodeId) -> NodeId {
+     match acc {
+         None => d,
+-        Some(p) => Emit { g, origin }.add(p, d),
++        Some(p) => {
++            let _ = (g, origin, d);
++            p
++        }
+     }
+ }
+ 

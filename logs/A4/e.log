@@ -1,0 +1,20 @@
+        PASS [   0.383s] frugl-train::designs designs_train_like_their_references
+        PASS [   0.155s] frugl-train::dory2 a_lora_merges_once_for_all_loops
+        PASS [   9.105s] frugl-train::autoresearch trains_like_autoresearch
+        PASS [   1.704s] frugl-train::dory2 lora_gradients_match_the_reference
+        PASS [   4.265s] frugl-train::dory2 prompts_are_sampled_one_after_another
+        PASS [   1.498s] frugl-train::dory2 the_cache_gives_the_logits_of_the_whole_text_for_each_number_of_loops
+        PASS [   9.094s] frugl-train::dory2 logits_match_the_reference_for_each_number_of_loops
+        PASS [   0.234s] frugl-train::inkling2 q4_leaves_the_message_gates_alone
+        PASS [   0.904s] frugl-train::nemotron loss_and_lora_gradients_match_transformers
+        PASS [   0.553s] frugl-train::qwen4_moe few_experts_on_the_gpu_give_the_logits_of_c
+        PASS [   4.116s] frugl-train::inkling2 loss_and_gradients_match_transformers
+        PASS [   1.382s] frugl-train::qwen4_moe loss_and_gradients_match_transformers
+        PASS [   3.983s] frugl-train::qwen4_moe prompts_are_sampled_one_after_another
+        PASS [   8.477s] frugl-train::to_torch every_builtin_agrees_with_pytorch
+        PASS [   1.584s] frugl-train::wine trains_like_pytorch
+        PASS [   0.917s] frugl-train::zaya loss_and_gradients_match_transformers
+        PASS [   0.053s] frugl-train::zaya q4_leaves_the_router_alone
+        PASS [  27.872s] frugl-train::to_torch examples_agree_with_pytorch
+────────────
+     Summary [  55.741s] 23 tests run: 23 passed, 41 skipped

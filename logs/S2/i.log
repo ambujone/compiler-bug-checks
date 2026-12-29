@@ -1,0 +1,18 @@
+    Starting 2 tests across 1 binary (86 tests skipped)
+        FAIL [   1.346s] frugl-codegen-cuda::cuda_vs_interp slice_pad_permute_reshape
+  stdout ───
+    running 1 test
+    test slice_pad_permute_reshape ... FAILED
+    failures:
+    failures:
+        slice_pad_permute_reshape
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 1.34s
+  stderr ───
+    thread 'slice_pad_permute_reshape' (4924) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:268:9:
+    views step 1 output ss[0]: CUDA -0.08601951599121094 vs interpreter 0.6545448303222656 (relative error 1.1314188303173354e0, to tensor m
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   2.466s] frugl-codegen-cuda::cuda_vs_interp random_programs
+ended at the first wrong number
+────────────
+     Summary [   2.477s] 2 tests run: 1 passed, 1 failed, 86 skipped
+error: test run failed

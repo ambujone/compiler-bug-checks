@@ -1,0 +1,33 @@
+show	shown	pow_of_zero_to_the_zero_is_flat: caught
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	caught	6 programs, gradient, first seed 1000068
+d	caught	6 programs, gradient, first seed 1000068
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: torch against_stored_values
+i	missed	
+j	missed	
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+h	missed	
+g	missed	
+d	caught	6 programs, gradient, first seed 1000068
+d-a	missed	
+d-b	caught	6 programs, gradient, first seed 1000068
+e	caught	1 tests: torch against_stored_values
+f	missed	
+f-guard	changed	only says that proved code changed
+g	missed	
+h	missed	
+i	missed	
+j	missed	

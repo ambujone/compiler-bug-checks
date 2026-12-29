@@ -1,0 +1,11 @@
+--- a/crates/frugl-codegen-c/src/emit.rs
++++ b/crates/frugl-codegen-c/src/emit.rs
+@@ -2036,7 +2036,7 @@
+     l.outer = joined_outer(&l);
+     let at = l.outer.len() - 1;
+     for a in l.passes.iter_mut().flat_map(|p| p.accesses_mut()) {
+-        a.strides.drain(at..at + n - 1);
++        a.strides.drain(at + 1..at + n);
+     }
+     l
+ }

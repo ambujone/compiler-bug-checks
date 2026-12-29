@@ -1,0 +1,20 @@
+  stderr ───
+    thread 'sharpest_direction_of_a_gpt' (14121) panicked at crates/frugl-autodiff/src/emit.rs:17:33:
+    autodiff built an ill-typed matmul: matmul contracting dims differ: K=10 in f32[10,24], K=24 in f32[24,8]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        FAIL [   0.045s] frugl-autodiff::torch against_stored_values
+  stdout ───
+    running 1 test
+    test against_stored_values ... FAILED
+    failures:
+    failures:
+        against_stored_values
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.03s
+  stderr ───
+    thread 'against_stored_values' (14122) panicked at crates/frugl-autodiff/src/emit.rs:17:33:
+    autodiff built an ill-typed matmul: matmul contracting dims differ: K=1 in f32[1,2], K=2 in f32[2,2]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.104s] 5 tests run: 0 passed, 5 failed, 3 skipped
+error: test run failed
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.

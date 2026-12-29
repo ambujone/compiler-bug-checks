@@ -1,0 +1,11 @@
+--- a/crates/frugl-plan/src/pack.rs
++++ b/crates/frugl-plan/src/pack.rs
+@@ -234,7 +234,7 @@
+ fn smallest_gap(size: u64, taken: impl Iterator<Item = (u64, u64)>) -> u64 {
+     let (mut best, mut best_gap, mut prev) = (None, u64::MAX, 0);
+     for (off, end) in taken {
+-        if off >= prev + size && off - prev < best_gap {
++        if off + 64 >= prev + size && off > prev && off - prev < best_gap {
+             (best, best_gap) = (Some(prev), off - prev);
+             // No other gap is smaller.
+             if best_gap == size {

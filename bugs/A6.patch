@@ -1,0 +1,12 @@
+--- a/crates/frugl-autodiff/src/rules.rs
++++ b/crates/frugl-autodiff/src/rules.rs
+@@ -524,7 +524,8 @@
+             let read = dot(e, dy, y);
+             let wrote = dot(e, x, dx);
+             let own = e.sub(read, wrote);
+-            out[3] = Some(sum_from(e, own, reverse));
++            let own = sum_from(e, own, reverse);
++            out[3] = Some(e.add(own, wrote));
+         }
+     }
+ }

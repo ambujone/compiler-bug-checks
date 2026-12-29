@@ -1,0 +1,22 @@
+a	caught	2 programs, bits+own, first seed 3
+c-a-1e-5	caught	2 programs, bits+own, first seed 3
+r-a-1e-5	caught	2 programs, bits+own, first seed 3
+c-a-1e-3	caught	2 programs, bits+own, first seed 3
+r-a-1e-3	caught	2 programs, bits+own, first seed 3
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	error	2 programs, panic, first seed 3
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: adapter adapters_of_other_families_run_as_in_peft
+i	caught	2 tests: cuda_vs_interp muon_trains_like_the_interpreter, cuda_vs_interp pad_sums_train_like_the_interpreter
+j	caught	2 tests: c_vs_interp a_pass_reads_what_the_pass_before_it_read, c_vs_interp gpu_schedule_gives_the_same_bits
+b	caught	2 programs, bits+own, first seed 1000127
+c-b-1e-5	caught	2 programs, bits+own, first seed 1000127
+r-b-1e-5	caught	2 programs, bits+own, first seed 1000127
+c-b-1e-3	caught	2 programs, bits+own, first seed 1000127
+r-b-1e-3	caught	2 programs, bits+own, first seed 1000127
+h	caught	1 tests: differential touches::every_graph_touches_what_its_kernels_say
+g	caught	every_example_has_a_plan_that_verifies

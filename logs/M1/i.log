@@ -1,0 +1,20 @@
+    test a_prompt_runs_its_attention_as_one_kernel ... FAILED
+    failures:
+    failures:
+        a_prompt_runs_its_attention_as_one_kernel
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 2.60s
+  stderr ───
+    thread 'a_prompt_runs_its_attention_as_one_kernel' (9548) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:268:9:
+    prompt_attention step 2 output o[5605]: CUDA -0.24754415452480316 vs interpreter -0.247871533036232 (relative error 1.3207588117066242e-
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.324s] frugl-codegen-cuda::cuda_vs_interp a_scalar_in_two_passes_is_updated_once
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.003s] frugl-codegen-cuda::cuda_vs_interp attention_over_an_f16_kv_cache
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   2.633s] 4/12 tests run: 0 passed, 4 failed, 89 skipped
+warning: 8/12 tests were not run due to signal
+error: test run failed

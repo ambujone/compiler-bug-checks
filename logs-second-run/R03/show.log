@@ -1,0 +1,20 @@
+    Starting 1 test across 11 binaries (585 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.052s] ccache: scripts/test-ccache.sh
+        FAIL [   2.791s] frugl-cli::cli build_of_a_program_emits_its_training_step
+  stdout ───
+    running 1 test
+    test build_of_a_program_emits_its_training_step ... FAILED
+    failures:
+    failures:
+        build_of_a_program_emits_its_training_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 185 filtered out; finished in 2.77s
+  stderr ───
+    thread 'build_of_a_program_emits_its_training_step' (19278) panicked at crates/frugl-cli/tests/cli.rs:3616:5:
+    assertion `left == right` failed
+      left: [3.0135012, NaN, NaN, NaN, NaN]
+     right: [3.0135012, 2.7300234, 2.5407078, 2.3876936, 2.2313309]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   2.846s] 1 test run: 0 passed, 1 failed, 585 skipped
+error: test run failed

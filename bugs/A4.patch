@@ -1,0 +1,17 @@
+--- a/crates/frugl-autodiff/src/rules.rs
++++ b/crates/frugl-autodiff/src/rules.rs
+@@ -331,11 +331,12 @@
+             let half = e.mul(dy, half);
+             if want[0] {
+                 let d = e.select(took_z, zero, dy);
+-                out[0] = Some(e.select(tie, half, d));
++                let _ = half;
++                out[0] = Some(e.select(tie, dy, d));
+             }
+             if want[1] {
+                 let d = e.select(took_z, dy, zero);
+-                out[1] = Some(e.select(tie, half, d));
++                out[1] = Some(e.select(tie, zero, d));
+             }
+         }
+         BinaryOp::Pow => {

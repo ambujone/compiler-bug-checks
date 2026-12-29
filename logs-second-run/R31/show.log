@@ -1,0 +1,19 @@
+info: experimental features enabled: setup-scripts
+   Compiling frugl-ir v0.5.15 (/w/src/crates/frugl-ir)
+   Compiling frugl-sched v0.5.15 (/w/src/crates/frugl-sched)
+   Compiling frugl-interp v0.5.15 (/w/src/crates/frugl-interp)
+   Compiling frugl-front v0.5.15 (/w/src/crates/frugl-front)
+   Compiling frugl-autodiff v0.5.15 (/w/src/crates/frugl-autodiff)
+   Compiling frugl-codegen-c v0.5.15 (/w/src/crates/frugl-codegen-c)
+   Compiling frugl-plan v0.5.15 (/w/src/crates/frugl-plan)
+   Compiling frugl-kernels v0.5.15 (/w/src/crates/frugl-kernels)
+   Compiling frugl-codegen-wgsl v0.5.15 (/w/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-cuda v0.5.15 (/w/src/crates/frugl-codegen-cuda)
+   Compiling frugl-codegen-metal v0.5.15 (/w/src/crates/frugl-codegen-metal)
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 11.10s
+────────────
+ Nextest run ID 7c4f5e43-77ec-4e7b-9b0a-095063d20e24 with nextest profile: ci
+    Starting 0 tests across 16 binaries (610 tests skipped)
+────────────
+     Summary [   0.002s] 0 tests run: 0 passed, 610 skipped

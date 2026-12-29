@@ -1,0 +1,22 @@
+a	error	6 programs, plan, first seed 1
+c-a-1e-5	error	6 programs, plan, first seed 1
+r-a-1e-5	error	6 programs, plan, first seed 1
+c-a-1e-3	error	6 programs, plan, first seed 1
+r-a-1e-3	error	6 programs, plan, first seed 1
+d-a	missed	
+d-b	missed	
+d	missed	
+g	caught	125 programs, plan, first seed 1
+h	error	6 programs, plan, first seed 1
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	caught	1 tests: cuda queued_draws_give_the_text_of_waited_draws
+j	caught	1 tests: int8 codes_match_the_step
+b	error	119 programs, plan, first seed 1000029
+c-b-1e-5	error	119 programs, plan, first seed 1000029
+r-b-1e-5	error	119 programs, plan, first seed 1000029
+c-b-1e-3	error	119 programs, plan, first seed 1000029
+r-b-1e-3	error	119 programs, plan, first seed 1000029
+h	error	6 programs, plan, first seed 1
+g	caught	125 programs, plan, first seed 1

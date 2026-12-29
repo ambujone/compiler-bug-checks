@@ -1,0 +1,29 @@
+diff --git a/crates/frugl-autodiff/src/rules.rs b/crates/frugl-autodiff/src/rules.rs
+index 281b7380..170b8670 100644
+--- a/crates/frugl-autodiff/src/rules.rs
++++ b/crates/frugl-autodiff/src/rules.rs
+@@ -339,22 +339,13 @@ fn binary(
+             }
+         }
+         BinaryOp::Pow => {
+-            // d/dx x^z = z * x^(z-1), and 0 for z = 0 also at x = 0, where
+-            // the product is 0 * inf.
++            // d/dx x^z = z * x^(z-1)
+             if want[0] {
+                 let one = e.konst_like(1.0, z);
+                 let zm1 = e.sub(z, one);
+                 let p = e.bin(BinaryOp::Pow, x, zm1);
+                 let s = e.mul(z, p);
+-                let d = e.mul(dy, s);
+-                out[0] = Some(match e.g.node(z).op {
+-                    Op::Const(c) if c != 0.0 => d,
+-                    _ => {
+-                        let zero = e.konst_like(0.0, z);
+-                        let flat = e.bin(BinaryOp::Eq, z, zero);
+-                        e.select(flat, zero, d)
+-                    }
+-                });
++                out[0] = Some(e.mul(dy, s));
+             }
+             // d/dz x^z = y * ln(x), and 0 for x = 0 and z >= 0, where the
+             // product is 0 * -inf. It is NaN for x < 0, as in PyTorch.

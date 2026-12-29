@@ -1,0 +1,22 @@
+a	caught	1 programs, bits+own, first seed 3
+c-a-1e-5	caught	1 programs, bits+own, first seed 3
+r-a-1e-5	caught	1 programs, bits+own, first seed 3
+c-a-1e-3	caught	1 programs, bits+own, first seed 3
+r-a-1e-3	caught	1 programs, bits+own, first seed 3
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: inkling2 loss_and_gradients_match_transformers
+i	caught	1 tests: cuda_vs_interp random_programs
+j	missed	
+h	missed	
+g	missed	
+b	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)

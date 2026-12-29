@@ -1,0 +1,20 @@
+    failures:
+        buffers_that_share_memory_are_not_restrict
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+  stderr ───
+    thread 'buffers_that_share_memory_are_not_restrict' (6179) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:838:9:
+    assertion `left == right` failed: FRUGL_KERNEL void k1_loops(const float *restrict b0, float *restrict b1)
+      left: false
+     right: true
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   0.687s] frugl-codegen-c::c_vs_interp concat_trains_like_the_interpreter
+ended at the first wrong number
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   0.707s] frugl-codegen-c::c_vs_interp cnn_example_trains_like_the_interpreter
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.722s] 3/32 tests run: 1 passed, 2 failed, 66 skipped
+warning: 29/32 tests were not run due to signal
+error: test run failed

@@ -1,0 +1,20 @@
+        loss_and_gradients_match_transformers
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 4.11s
+  stderr ───
+    thread 'loss_and_gradients_match_transformers' (8378) panicked at crates/frugl-train/tests/common/small.rs:495:9:
+    assertion `left == right` failed
+      left: 4.4360914
+     right: 4.274416
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.012s] frugl-train::nemotron loss_and_lora_gradients_match_transformers
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   7.725s] frugl-train::finetune a_mixture_of_experts_trains_as_in_transformers
+  stdout ───
+    running 1 test
+    qwen3_moe full, f64: loss off by 6.8e-7, weights by 2.2e-8
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  12.278s] 5/9 tests run: 1 passed, 4 failed, 171 skipped
+warning: 4/9 tests were not run due to signal
+error: test run failed

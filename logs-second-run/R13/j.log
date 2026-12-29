@@ -1,0 +1,20 @@
+    Starting 2 tests across 1 binary (89 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.058s] ccache: scripts/test-ccache.sh
+        FAIL [   5.343s] frugl-codegen-c::c_vs_interp second_derivatives_have_the_interpreters_bits
+  stdout ───
+    running 1 test
+    test second_derivatives_have_the_interpreters_bits ... FAILED
+    failures:
+    failures:
+        second_derivatives_have_the_interpreters_bits
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 5.30s
+  stderr ───
+    thread 'second_derivatives_have_the_interpreters_bits' (21835) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:1135:13:
+    tiny_meta: d.wte
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [  19.291s] frugl-codegen-c::c_vs_interp gpu_schedule_gives_the_same_bits
+ended at the first wrong number
+────────────
+     Summary [  19.351s] 2 tests run: 1 passed, 1 failed, 89 skipped
+error: test run failed

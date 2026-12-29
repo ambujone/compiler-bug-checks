@@ -1,0 +1,22 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	2 tests: finetune a_mixture_of_experts_lora_trains_as_in_peft, inkling2 loss_and_gradients_match_transformers
+i	caught	2 tests: cuda_vs_interp a_bad_expert_fails_the_step_and_a_new_one_is_read, cuda_vs_interp bad_index_fails_the_step
+j	caught	2 tests: c_vs_interp bad_pick_fails_the_step, c_vs_interp bad_indices_fail_a_step_on_own_kernels
+h	missed	
+g	missed	
+b	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)

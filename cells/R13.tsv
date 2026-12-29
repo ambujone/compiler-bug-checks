@@ -1,0 +1,34 @@
+show	shown	sqrt_at_zero: caught
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	caught	prove.py: 
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: hvp gradient_through_the_first_adamw_step
+i	missed	
+j	caught	1 tests: c_vs_interp second_derivatives_have_the_interpreters_bits
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+f	caught	prove.py: error: d-sqrt: by x: refuted: c = -1, x = 0
+h	missed	
+g	missed	
+d	missed	
+d-a	missed	
+d-b	missed	
+e	caught	1 tests: hvp gradient_through_the_first_adamw_step
+f	caught	prove.py: error: d-sqrt: by x: refuted: c = -1, x = 0
+f-guard	changed	only says that proved code changed
+g	missed	
+h	missed	
+i	missed	
+j	caught	1 tests: c_vs_interp second_derivatives_have_the_interpreters_bits

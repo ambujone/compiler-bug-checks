@@ -1,0 +1,20 @@
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 40 filtered out; finished in 0.87s
+  stderr ───
+    thread 'lowering_is_used_only_when_allowed' (13532) panicked at crates/frugl-plan/tests/fit.rs:961:5:
+    assertion `left == right` failed
+      left: 27
+     right: 19
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   0.730s] frugl-plan::fit no_change_for_cuda_makes_a_plan_larger
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.001s] frugl-plan::fit skipped_plans_change_no_result
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.547s] frugl-plan::fit no_plan_is_smaller_than_its_lower_bound
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  13.545s] 16/22 tests run: 13 passed, 3 failed, 28 skipped
+warning: 6/22 tests were not run due to signal
+error: test run failed

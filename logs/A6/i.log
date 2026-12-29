@@ -1,0 +1,13 @@
+────────────
+    Starting 1 test across 1 binary (1 test and 4 binaries skipped)
+        PASS [   4.981s] frugl-codegen-cuda::example/cuda_times tests::a_mixture_of_experts_runs_without_data
+────────────
+     Summary [   4.996s] 1 test run: 1 passed, 1 skipped
+   Compiling frugl-train v0.5.15 (S/w1/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 5.19s
+────────────
+    Starting 2 tests across 13 binaries (137 tests skipped)
+        PASS [   6.159s] frugl-train::qwen3_5 cuda_joins_the_lora_products_of_layers_that_share_an_input
+        PASS [   8.724s] frugl-train::cuda experts_and_recurrent_layers_read_host_memory
+────────────
+     Summary [   8.734s] 2 tests run: 2 passed, 137 skipped

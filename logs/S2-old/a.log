@@ -1,0 +1,8 @@
+running 1 test
+19 bits wrong 6.658e-4 1.463e-3 output loss of step 1[0]: 1.6993614435195923e0 vs 1.6982064247131348e0
+19 own wrong 6.658e-4 1.463e-3 output loss of step 1[0]: 1.6993614435195923e0 vs 1.6982064247131348e0
+50 bits wrong 8.194e-1 1.055e0 output o0 of step 1[0]: 5.8905601501464844e-2 vs 8.427400588989258e-1
+50 own wrong 8.194e-1 1.055e0 output o0 of step 1[0]: 5.8905601501464844e-2 vs 8.427400588989258e-1
+measured 60 of 60 programs from seed 0, 4 differences, 4 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 3.69s

@@ -1,0 +1,20 @@
+    failures:
+        trains_like_pytorch
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 3.94s
+  stderr ───
+    thread 'trains_like_pytorch' (7176) panicked at crates/frugl-train/tests/cifar.rs:103:5:
+    assertion `left == right` failed
+      left: 1
+     right: 8
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   5.723s] frugl-train::finetune a_mixture_of_experts_lora_trains_as_in_peft
+ended at the first wrong number
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   5.634s] frugl-train::finetune a_mixture_of_experts_trains_as_in_transformers
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   9.611s] 4/8 tests run: 2 passed, 2 failed, 124 skipped
+warning: 4/8 tests were not run due to signal
+error: test run failed

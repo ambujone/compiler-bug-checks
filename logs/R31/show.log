@@ -1,0 +1,20 @@
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        FAIL [  38.225s] frugl-train::grpo steps_of_each_length_read_the_trained_weights_in_f16
+  stdout ───
+    running 1 test
+    test steps_of_each_length_read_the_trained_weights_in_f16 ... FAILED
+    failures:
+    failures:
+        steps_of_each_length_read_the_trained_weights_in_f16
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 38.22s
+  stderr ───
+    checking the reward for up to 12 s with at most 16 replies: an empty one and filler. No right answer is in the data as `answer`, `soluti
+    the reward is not checked: its command answers 4 scores also for a group of 2 replies
+    checking the reward for up to 12 s with at most 16 replies: an empty one and filler. No right answer is in the data as `answer`, `soluti
+    the reward is not checked: its command answers 4 scores also for a group of 2 replies
+    thread 'steps_of_each_length_read_the_trained_weights_in_f16' (26556) panicked at crates/frugl-train/tests/grpo.rs:332:9:
+    [0.24496212601661682, -0.15459871292114258, 0.4034011662006378, 0.0, 0.013832932338118553, 0.851982593536377] [0.24496212601661682, -0.1
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [  38.251s] 2 tests run: 0 passed, 2 failed, 957 skipped
+error: test run failed

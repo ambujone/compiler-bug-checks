@@ -1,0 +1,20 @@
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.35s
+  stderr ───
+    thread '<unnamed>' (17717) panicked at crates/frugl-plan/src/inplace.rs:424:9:
+    b466 is still used
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        FAIL [   2.309s] frugl-train::split a_model_too_large_for_one_card_fits_on_two
+  stdout ───
+    running 1 test
+    test a_model_too_large_for_one_card_fits_on_two ... FAILED
+    failures:
+    failures:
+        a_model_too_large_for_one_card_fits_on_two
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 2.30s
+  stderr ───
+    thread '<unnamed>' (17985) panicked at crates/frugl-plan/src/inplace.rs:424:9:
+    b657 is still used
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   2.323s] 5 tests run: 0 passed, 5 failed, 7 skipped
+error: test run failed

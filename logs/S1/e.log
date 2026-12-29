@@ -1,0 +1,20 @@
+    failures:
+        adapters_of_other_families_run_as_in_peft
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.97s
+  stderr ───
+    thread 'adapters_of_other_families_run_as_in_peft' (25604) panicked at crates/frugl-train/tests/adapter.rs:213:9:
+    assertion failed: bits(&native) == bits(&interp)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   0.348s] frugl-train::adapter an_adapter_needs_its_program_and_model
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.002s] frugl-train::adapter an_adapter_of_some_layers_runs_as_in_peft
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   1.331s] frugl-train grpo::tests::groups_train_as_in_trl
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   1.353s] 4/40 tests run: 1 passed, 3 failed, 789 skipped
+warning: 36/40 tests were not run due to signal
+error: test run failed

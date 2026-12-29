@@ -1,0 +1,18 @@
+    Starting 1 test across 1 binary (6 tests and 4 binaries skipped)
+        FAIL [   9.586s] frugl-codegen-c::differential touches::every_graph_touches_what_its_kernels_say
+  stdout ───
+    running 1 test
+    test touches::every_graph_touches_what_its_kernels_say ... FAILED
+    failures:
+    failures:
+        touches::every_graph_touches_what_its_kernels_say
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 9.58s
+  stderr ───
+    thread '<unnamed>' (11084) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:45:9:
+    element 6 of `y`
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread 'touches::every_graph_touches_what_its_kernels_say' (11082) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:344:
+    a scoped thread panicked
+────────────
+     Summary [   9.613s] 1 test run: 0 passed, 1 failed, 6 skipped
+error: test run failed

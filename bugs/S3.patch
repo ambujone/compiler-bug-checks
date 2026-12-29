@@ -1,0 +1,11 @@
+--- a/crates/frugl-sched/src/schedule.rs
++++ b/crates/frugl-sched/src/schedule.rs
+@@ -379,7 +379,7 @@
+         if let Some(w) = window {
+             let d = self.def(DType::I32, Inst::Binary(BinaryOp::Sub, i, j));
+             let w = self.def(DType::I32, Inst::Const(w as f64));
+-            let near = self.bin(BinaryOp::Lt, d, w);
++            let near = self.bin(BinaryOp::Le, d, w);
+             v = self.def(out, Inst::Select(near, v, f));
+         }
+         self.def(out, Inst::Select(keep, v, f))

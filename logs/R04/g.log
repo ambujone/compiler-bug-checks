@@ -1,0 +1,16 @@
+running 1 test
+measured 60 of 60 programs from seed 0, 0 differences, 1 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.62s
+running 1 test
+measured 2000 of 2000 programs from seed 1000000, 0 differences, 21 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 20.92s
+   Compiling frugl-interp v0.5.15 (S/w1/src/crates/frugl-interp)
+   Compiling frugl-plan v0.5.15 (S/w1/src/crates/frugl-plan)
+    Finished `test` profile [unoptimized] target(s) in 2.25s
+────────────
+    Starting 1 test across 4 binaries (82 tests skipped)
+        PASS [  54.598s] frugl-plan::fit every_example_has_a_plan_that_verifies
+────────────
+     Summary [  54.617s] 1 test run: 1 passed, 82 skipped

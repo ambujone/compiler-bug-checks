@@ -1,0 +1,56 @@
+--- a/crates/frugl-codegen-c/src/expr.rs
++++ b/crates/frugl-codegen-c/src/expr.rs
+@@ -199,8 +199,8 @@
+         BinaryOp::Sub => infix("-"),
+         BinaryOp::Mul => infix("*"),
+         BinaryOp::Div => infix("/"),
+-        BinaryOp::Max => format!("frugl_maxf({x}, {y})"),
+-        BinaryOp::Min => format!("frugl_minf({x}, {y})"),
++        BinaryOp::Max => format!("fmaxf({x}, {y})"),
++        BinaryOp::Min => format!("fminf({x}, {y})"),
+         BinaryOp::Pow => format!("frugl_powf({x}, {y})"),
+         BinaryOp::Eq => infix("=="),
+         BinaryOp::Ne => infix("!="),
+--- a/crates/frugl-codegen-c/src/emit.rs
++++ b/crates/frugl-codegen-c/src/emit.rs
+@@ -1415,7 +1415,7 @@
+                     let a = red.acc.0;
+                     let value = format!("t{a}[j{last}]");
+                     let add = match lanes {
+-                        true => format!("m{a}[j{last}] = frugl_maxf(m{a}[j{last}], {value});"),
++                        true => format!("m{a}[j{last}] = fmaxf(m{a}[j{last}], {value});"),
+                         false => reduce(red, &value),
+                     };
+                     writeln!(
+@@ -1922,7 +1922,7 @@
+     match red.op {
+         ReduceOp::Sum if red.wide => format!("w{a} = w{a} + (double){value};"),
+         ReduceOp::Sum => format!("r{a} = r{a} + {value};"),
+-        ReduceOp::Max => format!("r{a} = frugl_topf(r{a}, {value});"),
++        ReduceOp::Max => format!("r{a} = fmaxf(r{a}, {value});"),
+     }
+ }
+ 
+--- a/crates/frugl-interp/src/float.rs
++++ b/crates/frugl-interp/src/float.rs
+@@ -86,18 +86,10 @@
+                 }
+             }
+             fn max(self, o: Self) -> Self {
+-                match self == o {
+-                    true if self.is_sign_negative() => o,
+-                    true => self,
+-                    false => <$t>::max(self, o),
+-                }
++                <$t>::max(self, o)
+             }
+             fn min(self, o: Self) -> Self {
+-                match self == o {
+-                    true if self.is_sign_negative() => self,
+-                    true => o,
+-                    false => <$t>::min(self, o),
+-                }
++                <$t>::min(self, o)
+             }
+             fn eval_op(op: &Op, a: &[&Tensor<$t>], ty: &TensorType) -> Result<Tensor<$t>, String> {
+                 crate::ops::compute(op, a, ty)

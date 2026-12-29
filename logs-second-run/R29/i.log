@@ -1,0 +1,10 @@
+info: experimental features enabled: setup-scripts
+   Compiling frugl-codegen-cuda v0.5.15 (/w/src/crates/frugl-codegen-cuda)
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 2.56s
+────────────
+ Nextest run ID 321b4cf2-3384-4503-97c8-f54191176ca3 with nextest profile: ci
+    Starting 0 tests across 1 binary (88 tests skipped)
+────────────
+     Summary [   0.001s] 0 tests run: 0 passed, 88 skipped
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.

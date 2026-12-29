@@ -1,0 +1,14 @@
+--- a/crates/frugl-autodiff/src/optim.rs
++++ b/crates/frugl-autodiff/src/optim.rs
+@@ -114,9 +114,9 @@
+                 let bc2 = splat(&mut e, bc2, &ty);
+                 let mh = e.div(m2, bc1);
+                 let vh = e.div(v2, bc2);
+-                let sq = e.un(UnaryOp::Sqrt, vh);
+                 let eps = e.konst(eps, &ty);
+-                let den = e.add(sq, eps);
++                let sum = e.add(vh, eps);
++                let den = e.un(UnaryOp::Sqrt, sum);
+                 let s = e.div(mh, den);
+                 if weight_decay == 0.0 {
+                     s

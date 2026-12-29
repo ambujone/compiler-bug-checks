@@ -1,0 +1,20 @@
+crates/frugl-sched/src/kir.rs: each_read is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/kir.rs: each_write is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/kir.rs: kernel_mut is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/kir.rs: picks_at_once is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/kir.rs: table is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/parts.rs: digits is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/parts.rs: gcd is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/parts.rs: inner is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/parts.rs: inside is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/parts.rs: iterations is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/parts.rs: runs_in is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/parts.rs: ways is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/schedule.rs: align is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/schedule.rs: nodes is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+crates/frugl-sched/src/schedule.rs: values is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not, name it under no-rewrite
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    every_rewrite_has_its_proof
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+error: test failed, to rerun pass `-p frugl-ir --test proofs`

@@ -1,0 +1,13 @@
+────────────
+    Starting 2 tests across 2 binaries (31 tests and 6 binaries skipped)
+        PASS [   0.006s] frugl-interp::eval every_op_evaluates_in_f32_and_f64
+        PASS [   0.008s] frugl-interp::eval casts_round_to_storage
+────────────
+     Summary [   0.021s] 2 tests run: 2 passed, 31 skipped
+    Finished `test` profile [unoptimized] target(s) in 0.03s
+────────────
+    Starting 2 tests across 2 binaries (14 tests and 2 binaries skipped)
+        PASS [   0.142s] frugl-train::selfcheck a_large_loss_raises_no_alarm
+        PASS [   1.458s] frugl-train::pairs dpo_learns_the_chosen_replies
+────────────
+     Summary [   1.471s] 2 tests run: 2 passed, 14 skipped

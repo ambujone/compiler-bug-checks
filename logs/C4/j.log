@@ -1,0 +1,20 @@
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 3.41s
+  stderr ───
+    bf16_blocks: right calls and values with ["-DFRUGL_NO_AMX", "-mno-fma"]
+    thread 'a_bf16_product_with_long_rows_runs_in_wide_blocks' (32532) panicked at crates/frugl-codegen-c/tests/support/mod.rs:218:5:
+    "/tmp/frugl-c-32506-bf16-blocks/blocks" failed with exit status: 1
+    1 columns of 3000, tb 0: C[0][0] is -21.5397, not 130.633
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   2.009s] frugl-codegen-c::c_vs_interp bad_pick_fails_the_step
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   5.431s] frugl-codegen-c::c_vs_interp a_split_product_with_narrow_weights_runs_in_runs_of_rows
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.006s] frugl-codegen-c::c_vs_interp cnn_example_trains_like_the_interpreter
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   5.449s] 4/15 tests run: 1 passed, 3 failed, 76 skipped
+warning: 11/15 tests were not run due to signal
+error: test run failed

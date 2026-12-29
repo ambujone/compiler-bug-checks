@@ -1,0 +1,11 @@
+--- a/crates/frugl-autodiff/src/gather.rs
++++ b/crates/frugl-autodiff/src/gather.rs
+@@ -192,7 +192,7 @@
+         let max = e.konst(max, &f32s);
+         let coef = e.div(max, den);
+         let one = e.konst(1.0, &f32s);
+-        let scale = e.bin(BinaryOp::Min, coef, one);
++        let scale = e.bin(BinaryOp::Max, coef, one);
+         for (d, &(p, _)) in ds.iter_mut().zip(&step.grads) {
+             let ty = e.ty(*d);
+             let name = e.g.params[p as usize].name.clone();

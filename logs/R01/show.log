@@ -1,0 +1,18 @@
+    Starting 2 tests across 7 binaries (143 tests skipped)
+        FAIL [   0.011s] frugl-interp::eval long_softmax_rows_keep_their_small_terms
+  stdout ───
+    running 1 test
+    test long_softmax_rows_keep_their_small_terms ... FAILED
+    failures:
+    failures:
+        long_softmax_rows_keep_their_small_terms
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.00s
+  stderr ───
+    thread 'long_softmax_rows_keep_their_small_terms' (11337) panicked at crates/frugl-interp/tests/eval.rs:288:5:
+    assertion `left == right` failed
+      left: 1.0
+     right: 0.99793434
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   2.716s] 2 tests run: 1 passed, 1 failed, 143 skipped
+error: test run failed

@@ -1,0 +1,20 @@
+    test bf16_f16_and_i8_round_trip_exactly ... FAILED
+    failures:
+    failures:
+        bf16_f16_and_i8_round_trip_exactly
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 1.24s
+  stderr ───
+    thread 'bf16_f16_and_i8_round_trip_exactly' (2255) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:167:5:
+    round_trip: two builds differ
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   1.500s] frugl-codegen-cuda::cuda_vs_interp column_sums_share_blocks
+ended at the first wrong number
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   1.194s] frugl-codegen-cuda::cuda_vs_interp concat
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  16.338s] 19/102 tests run: 14 passed, 5 failed, 1 skipped
+warning: 83/102 tests were not run due to signal
+error: test run failed

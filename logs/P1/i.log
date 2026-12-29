@@ -1,0 +1,20 @@
+    test queued_draws_give_the_text_of_waited_draws ... FAILED
+    failures:
+    failures:
+        queued_draws_give_the_text_of_waited_draws
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 48 filtered out; finished in 0.31s
+  stderr ───
+    thread 'queued_draws_give_the_text_of_waited_draws' (5609) panicked at crates/frugl-train/tests/cuda.rs:1031:5:
+    no steps are queued
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   3.614s] frugl-train::cuda joined_adapters_train_as_in_c
+ended at the first wrong number
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   2.763s] frugl-train::cuda the_models_that_write_text_fit_beside_each_step
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  27.851s] 13/17 tests run: 11 passed, 2 failed, 597 skipped
+warning: 4/17 tests were not run due to signal
+error: test run failed

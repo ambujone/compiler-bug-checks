@@ -1,0 +1,19 @@
+running 1 test
+measured 60 of 60 programs from seed 0, 0 differences, 1 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.54s
+running 1 test
+measured 2000 of 2000 programs from seed 1000000, 0 differences, 7 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 7.34s
+info: experimental features enabled: setup-scripts
+   Compiling frugl-plan v0.5.15 (/w/src/crates/frugl-plan)
+    Finished `test` profile [unoptimized] target(s) in 1.05s
+────────────
+ Nextest run ID 33516dd6-434f-4bac-b76b-73effa8cb44a with nextest profile: ci
+    Starting 1 test across 4 binaries (82 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.066s] ccache: scripts/test-ccache.sh
+        PASS [  23.714s] frugl-plan::fit every_example_has_a_plan_that_verifies
+────────────
+     Summary [  23.781s] 1 test run: 1 passed, 82 skipped

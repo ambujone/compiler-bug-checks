@@ -1,0 +1,15 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+ Nextest run ID 45da72c1-d9f6-4b59-b840-d63112421547 with nextest profile: ci
+    Starting 4 tests across 3 binaries (446 tests and 1 binary skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.040s] ccache: scripts/test-ccache.sh
+        PASS [   0.039s] frugl-train::devices a_batch_sums_each_gradient_when_it_is_made
+        PASS [   0.516s] frugl-train::devices the_budget_counts_the_matmuls_of_a_batch
+        PASS [   2.557s] frugl-train native::tests::a_panic_on_one_device_ends_the_round
+        PASS [   4.362s] frugl-train native::pair::tests::two_computers_with_gpus_train_as_one
+────────────
+     Summary [   4.404s] 4 tests run: 4 passed, 446 skipped

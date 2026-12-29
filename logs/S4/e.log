@@ -1,0 +1,20 @@
+    test the_cache_gives_the_logits_of_the_whole_text_for_each_number_of_loops ... FAILED
+    failures:
+    failures:
+        the_cache_gives_the_logits_of_the_whole_text_for_each_number_of_loops
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.88s
+  stderr ───
+    thread 'the_cache_gives_the_logits_of_the_whole_text_for_each_number_of_loops' (7623) panicked at crates/frugl-train/tests/common/small.
+    compiled: 1.3808623933241757e0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.001s] frugl-train::families qwen2_5_vl_text
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   4.536s] frugl-train::autoresearch trains_like_autoresearch
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   7.572s] 10/36 tests run: 6 passed, 4 failed, 761 skipped
+warning: 26/36 tests were not run due to signal
+error: test run failed

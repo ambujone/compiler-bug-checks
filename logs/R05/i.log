@@ -1,0 +1,20 @@
+        SLOW [>240.000s] frugl-codegen-cuda::cuda_vs_interp elementwise_broadcast_cast_iota
+ TERMINATING [>300.000s] frugl-codegen-cuda::cuda_vs_interp dropout_masks_like_the_interpreter
+     TIMEOUT [ 300.006s] frugl-codegen-cuda::cuda_vs_interp dropout_masks_like_the_interpreter
+  stdout ───
+    running 1 test
+    test dropout_masks_like_the_interpreter has been running for over 60 seconds
+    (test timed out)
+        PASS [  12.665s] frugl-codegen-cuda::cuda_vs_interp experts_in_host_memory_come_when_they_are_picked
+ TERMINATING [>300.000s] frugl-codegen-cuda::cuda_vs_interp elementwise_broadcast_cast_iota
+     TIMEOUT [ 300.006s] frugl-codegen-cuda::cuda_vs_interp elementwise_broadcast_cast_iota
+  stdout ───
+    running 1 test
+    test elementwise_broadcast_cast_iota has been running for over 60 seconds
+    (test timed out)
+  Cancelling due to test failure: 1 test still running
+        PASS [   3.769s] frugl-codegen-cuda::cuda_vs_interp f16_matrices_hold_every_kind_of_value
+────────────
+     Summary [ 361.086s] 28/101 tests run: 22 passed, 4 failed, 2 timed out, 2 skipped
+warning: 73/101 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+error: test run failed

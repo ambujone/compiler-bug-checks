@@ -1,0 +1,14 @@
+   Compiling frugl-train v0.5.15 (S/w3/src/crates/frugl-train)
+   Compiling frugl-codegen-cuda v0.5.15 (S/w3/src/crates/frugl-codegen-cuda)
+    Finished `test` profile [unoptimized] target(s) in 8.08s
+────────────
+    Starting 1 test across 1 binary (1 test and 4 binaries skipped)
+        PASS [   6.010s] frugl-codegen-cuda::example/cuda_times tests::a_mixture_of_experts_runs_without_data
+────────────
+     Summary [   6.032s] 1 test run: 1 passed, 1 skipped
+   Compiling frugl-train v0.5.15 (S/w3/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 3.08s
+────────────
+    Starting 0 tests across 3 binaries (15 tests skipped)
+────────────
+     Summary [   0.000s] 0 tests run: 0 passed, 15 skipped

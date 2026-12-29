@@ -1,0 +1,16 @@
+   Compiling frugl-sched v0.5.15 (S/w2/src/crates/frugl-sched)
+   Compiling frugl-codegen-c v0.5.15 (S/w2/src/crates/frugl-codegen-c)
+   Compiling frugl-codegen-wgsl v0.5.15 (S/w2/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-cuda v0.5.15 (S/w2/src/crates/frugl-codegen-cuda)
+   Compiling frugl-codegen-metal v0.5.15 (S/w2/src/crates/frugl-codegen-metal)
+   Compiling frugl-kernels v0.5.15 (S/w2/src/crates/frugl-kernels)
+   Compiling frugl-plan v0.5.15 (S/w2/src/crates/frugl-plan)
+   Compiling frugl-train v0.5.15 (S/w2/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 21.79s
+────────────
+    Starting 3 tests across 16 binaries (607 tests skipped)
+        PASS [   0.307s] frugl-train::clip a_small_gradient_is_not_scaled
+        PASS [   0.320s] frugl-train::clip a_large_gradient_is_scaled_to_the_norm_like_clip_grad_norm
+        PASS [   6.435s] frugl-train::qwen4_moe few_experts_on_the_gpu_give_the_logits_of_c
+────────────
+     Summary [   6.756s] 3 tests run: 3 passed, 607 skipped

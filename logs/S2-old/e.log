@@ -1,0 +1,20 @@
+        adapters_of_other_families_run_as_in_peft
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 3.31s
+  stderr ───
+    thread 'adapters_of_other_families_run_as_in_peft' (18542) panicked at crates/frugl-train/tests/adapter.rs:213:9:
+    assertion failed: bits(&native) == bits(&interp)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   2.291s] frugl-train::nemotron loss_and_lora_gradients_match_transformers
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.010s] frugl-train::zaya loss_and_gradients_match_transformers
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   5.643s] frugl-train::inkling2 loss_and_gradients_match_transformers
+  stdout ───
+    running 1 test
+    frozen false, f64: loss off by 0.0e0, gradients of 442 tensors by up to 4.3e-6 of the norm, model.llm.layers.1.attn.wo_ud.weight
+    frozen true, f64: loss off by 0.0e0, gradients of 96 tensors by up to 3.7e-6 of the norm, model.llm.layers.8.attn.wo_ud.lora_b
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   5.667s] 4 tests run: 1 passed, 3 failed, 15 skipped
+error: test run failed

@@ -1,0 +1,21 @@
+--- a/crates/frugl-codegen-c/src/expr.rs
++++ b/crates/frugl-codegen-c/src/expr.rs
+@@ -34,7 +34,7 @@
+         DType::F32 if f.is_nan() => "NAN".into(),
+         DType::F32 if f.is_infinite() => if f > 0.0 { "INFINITY" } else { "-INFINITY" }.into(),
+         DType::F32 => format!("{f:?}f"),
+-        DType::I32 => match v as i32 {
++        DType::I32 => match f as i32 {
+             i32::MIN => "INT32_MIN".into(),
+             i => i.to_string(),
+         },
+--- a/crates/frugl-interp/src/lib.rs
++++ b/crates/frugl-interp/src/lib.rs
+@@ -173,6 +173,7 @@
+             .and_then(|l| g.leaf_type(l))
+             .is_some_and(|t| t.dtype == DType::I32)
+             && g.nodes.iter().enumerate().any(read)
++            && vals.is_empty()
+         {
+             (vals.iter().try_for_each(|&v| exact::<F>(v)))
+                 .map_err(|e| EvalError(format!("`{name}` holds {e}")))?;

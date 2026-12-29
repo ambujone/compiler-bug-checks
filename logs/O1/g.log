@@ -1,0 +1,16 @@
+warning: unused variable: `beta2`
+   --> crates/frugl-autodiff/src/optim.rs:100:17
+    |
+100 |                 beta2,
+    |                 ^^^^^ help: try ignoring the field: `beta2: _`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+warning: `frugl-autodiff` (lib) generated 1 warning (run `cargo fix --lib -p frugl-autodiff` to apply 1 suggestion)
+   Compiling frugl-plan v0.5.15 (S/w4/src/crates/frugl-plan)
+    Finished `test` profile [unoptimized] target(s) in 2.17s
+────────────
+    Starting 1 test across 4 binaries (82 tests skipped)
+        SLOW [> 60.000s] frugl-plan::fit every_example_has_a_plan_that_verifies
+        PASS [  98.269s] frugl-plan::fit every_example_has_a_plan_that_verifies
+────────────
+     Summary [  98.300s] 1 test run: 1 passed (1 slow), 82 skipped

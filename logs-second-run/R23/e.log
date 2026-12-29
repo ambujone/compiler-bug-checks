@@ -1,0 +1,10 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+info: experimental features enabled: setup-scripts
+   Compiling frugl-autodiff v0.5.15 (/w/src/crates/frugl-autodiff)
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 2.90s
+────────────
+ Nextest run ID 432ccbb5-4562-4fc6-b9ae-dfe3e445ba5d with nextest profile: ci
+    Starting 0 tests across 2 binaries (34 tests skipped)
+────────────
+     Summary [   0.000s] 0 tests run: 0 passed, 34 skipped

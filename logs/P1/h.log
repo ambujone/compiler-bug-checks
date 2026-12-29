@@ -1,0 +1,16 @@
+22 plan stopped 0.000e0 0.000e0 k36 `reduce_sum f32[1]` reads other values than in the schedule
+29 plan stopped 0.000e0 0.000e0 k12 `mul f32[6,1,6]` reads other values than in the schedule
+31 plan stopped 0.000e0 0.000e0 k15 `mul+add f32[5,4,8]` reads other values than in the schedule
+54 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+measured 60 of 60 programs from seed 0, 6 differences, 12 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 12.05s
+   Compiling frugl-plan v0.5.15 (S/w2/src/crates/frugl-plan)
+   Compiling frugl-autodiff v0.5.15 (S/w2/src/crates/frugl-autodiff)
+   Compiling frugl-codegen-c v0.5.15 (S/w2/src/crates/frugl-codegen-c)
+    Finished `test` profile [unoptimized] target(s) in 4.87s
+────────────
+    Starting 1 test across 1 binary (6 tests and 4 binaries skipped)
+        PASS [   7.628s] frugl-codegen-c::differential touches::every_graph_touches_what_its_kernels_say
+────────────
+     Summary [   7.651s] 1 test run: 1 passed, 6 skipped

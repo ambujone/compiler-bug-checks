@@ -1,0 +1,5 @@
+running 1 test
+4 bits wrong 1.000e0 2.000e0 p0 after step 2[71]: -1.87e2 vs -1.86e2
+measured 60 of 60 programs from seed 0, 1 differences, 51 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 51.04s

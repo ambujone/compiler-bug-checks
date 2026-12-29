@@ -1,0 +1,11 @@
+--- a/crates/frugl-plan/src/inplace.rs
++++ b/crates/frugl-plan/src/inplace.rs
+@@ -274,7 +274,7 @@
+                     && a.strides == s.access.strides
+                     && a.offset == s.access.offset + copy.shift
+             };
+-            if stored || !pass.stores.iter().any(|s| same(&s)) {
++            if !stored && !pass.stores.iter().any(|s| same(&s)) {
+                 return false;
+             }
+         }

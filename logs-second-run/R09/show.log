@@ -1,0 +1,20 @@
+  stdout ───
+    running 1 test
+    test huge_shapes_get_an_error_with_the_line ... FAILED
+    failures:
+    failures:
+        huge_shapes_get_an_error_with_the_line
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+  stderr ───
+    thread 'huge_shapes_get_an_error_with_the_line' (28140) panicked at crates/frugl-ir/src/validate.rs:241:42:
+    attempt to add with overflow
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread 'huge_shapes_get_an_error_with_the_line' (28140) panicked at crates/frugl-ir/tests/text.rs:417:5:
+    input x: f32[2]
+    %a = input(x) : f32[2]
+    %b = pad(%a, start=[18446744073709551615]) : f32[4]
+    want 3:1: cannot pad f32[2] at [18446744073709551615] into f32[4]
+    got  Err(Any { .. })
+────────────
+     Summary [   0.059s] 1 test run: 0 passed, 1 failed, 10 skipped
+error: test run failed

@@ -1,0 +1,17 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+ Nextest run ID dc642cb1-897a-47c6-89c9-6bcee5c4ae03 with nextest profile: ci
+    Starting 7 tests across 4 binaries (492 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.039s] ccache: scripts/test-ccache.sh
+        PASS [   2.480s] frugl-train::devices nine_cuda_devices_train_as_one
+        PASS [   4.510s] frugl-train::devices an_f16_overflow_on_several_cuda_devices_says_why
+        PASS [   5.513s] frugl-train::short shorter_steps_keep_to_the_plan_of_two_devices
+        PASS [   6.690s] frugl-train::devices cuda_on_several_devices_trains_as_on_one
+        PASS [   7.003s] frugl-train::devices weights_in_host_memory_train_on_several_devices
+        PASS [   7.252s] frugl-train::cuda the_models_that_write_text_fit_beside_each_step
+        PASS [  10.346s] frugl-train::cuda f16_matmuls_on_two_devices_train_as_on_one
+────────────
+     Summary [  10.387s] 7 tests run: 7 passed, 492 skipped

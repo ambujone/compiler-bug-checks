@@ -1,0 +1,22 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	missed	
+j	caught	2 tests: c_vs_interp a_value_is_not_written_over_while_it_is_read_through_a_reshape, c_vs_interp a_value_is_not_written_over_while_a_slice_of_it_is_read
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+h	error	1 tests: differential touches::every_graph_touches_what_its_kernels_say
+g	missed	

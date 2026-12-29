@@ -1,0 +1,22 @@
+a	caught	2 programs, bits+own, first seed 19
+c-a-1e-5	caught	2 programs, bits+own, first seed 19
+r-a-1e-5	caught	2 programs, bits+own, first seed 19
+c-a-1e-3	caught	1 programs, bits+own, first seed 50
+r-a-1e-3	caught	2 programs, bits+own, first seed 19
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: adapter adapters_of_other_families_run_as_in_peft
+i	caught	1 tests: cuda_vs_interp slice_pad_permute_reshape
+j	caught	1 tests: c_vs_interp slice_pad_permute_reshape
+b	caught	2 programs, bits+own, first seed 1000224
+c-b-1e-5	caught	2 programs, bits+own, first seed 1000224
+r-b-1e-5	caught	2 programs, bits+own, first seed 1000224
+c-b-1e-3	caught	2 programs, bits+own, first seed 1000224
+r-b-1e-3	caught	2 programs, bits+own, first seed 1000224
+h	missed	
+g	missed	

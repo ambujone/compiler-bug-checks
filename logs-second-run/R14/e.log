@@ -1,0 +1,20 @@
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.124s] 1 test run: 0 passed, 1 failed, 2 skipped
+error: test run failed
+info: experimental features enabled: setup-scripts
+   Compiling frugl-sched v0.5.15 (/w/src/crates/frugl-sched)
+   Compiling frugl-image v0.5.15 (/w/src/crates/frugl-image)
+   Compiling frugl-codegen-c v0.5.15 (/w/src/crates/frugl-codegen-c)
+   Compiling frugl-kernels v0.5.15 (/w/src/crates/frugl-kernels)
+   Compiling frugl-plan v0.5.15 (/w/src/crates/frugl-plan)
+   Compiling frugl-codegen-cuda v0.5.15 (/w/src/crates/frugl-codegen-cuda)
+   Compiling frugl-codegen-wgsl v0.5.15 (/w/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-metal v0.5.15 (/w/src/crates/frugl-codegen-metal)
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 21.97s
+────────────
+ Nextest run ID 3dfd2c50-1da4-4ce7-bb01-6f2eb40620bb with nextest profile: ci
+    Starting 0 tests across 1 binary (1 test skipped)
+────────────
+     Summary [   0.000s] 0 tests run: 0 passed, 1 skipped

@@ -1,0 +1,13 @@
+The code of this check is the same as on the clean main.
+info: experimental features enabled: setup-scripts
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 4.07s
+────────────
+ Nextest run ID 6bb0ac20-670c-46bc-b1d6-56e12739b76c with nextest profile: ci
+    Starting 2 tests across 2 binaries (10 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.053s] ccache: scripts/test-ccache.sh
+        PASS [   4.336s] frugl-train::qwen4_moe prompts_are_sampled_one_after_another
+        PASS [   7.510s] frugl-train::qwen4_moe few_experts_on_the_gpu_give_the_logits_of_c
+────────────
+     Summary [   7.564s] 2 tests run: 2 passed, 10 skipped

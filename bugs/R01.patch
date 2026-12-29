@@ -1,0 +1,21 @@
+--- a/crates/frugl-sched/src/schedule.rs
++++ b/crates/frugl-sched/src/schedule.rs
+@@ -268,7 +268,7 @@
+ 
+     /// A sum with an f64 accumulator, for the long sums of softmax.
+     fn wide_sum(&mut self, value: Reg) -> Reg {
+-        self.reduction(ReduceOp::Sum, value, true)
++        self.reduction(ReduceOp::Sum, value, false)
+     }
+ 
+     fn reduction(&mut self, op: ReduceOp, value: Reg, wide: bool) -> Reg {
+--- a/crates/frugl-interp/src/ops.rs
++++ b/crates/frugl-interp/src/ops.rs
+@@ -507,5 +507,5 @@
+ /// `sum(exp(row - m))`, added in order in f64 and rounded once, so that
+ /// the many small terms of a long row are not lost.
+ fn sum_exp<F: Float>(row: &[F], m: F) -> F {
+-    F::from_f64(row.iter().fold(0.0, |s, &v| s + (v - m).exp().to_f64()))
+-}
++    row.iter().fold(F::ZERO, |s, &v| s + (v - m).exp())
++}

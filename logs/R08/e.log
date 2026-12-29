@@ -1,0 +1,17 @@
+The code of this check is the same as on the clean main.
+   Compiling frugl-sched v0.5.15 (S/w3/src/crates/frugl-sched)
+   Compiling frugl-interp v0.5.15 (S/w3/src/crates/frugl-interp)
+   Compiling frugl-codegen-c v0.5.15 (S/w3/src/crates/frugl-codegen-c)
+   Compiling frugl-codegen-cuda v0.5.15 (S/w3/src/crates/frugl-codegen-cuda)
+   Compiling frugl-codegen-wgsl v0.5.15 (S/w3/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-metal v0.5.15 (S/w3/src/crates/frugl-codegen-metal)
+   Compiling frugl-kernels v0.5.15 (S/w3/src/crates/frugl-kernels)
+   Compiling frugl-plan v0.5.15 (S/w3/src/crates/frugl-plan)
+   Compiling frugl-autodiff v0.5.15 (S/w3/src/crates/frugl-autodiff)
+   Compiling frugl-front v0.5.15 (S/w3/src/crates/frugl-front)
+   Compiling frugl-train v0.5.15 (S/w3/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 45.01s
+────────────
+    Starting 0 tests across 1 binary (429 tests skipped)
+────────────
+     Summary [   0.001s] 0 tests run: 0 passed, 429 skipped

@@ -1,0 +1,20 @@
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   8.254s] frugl-codegen-cuda::cuda_vs_interp rows_that_pick_a_matrix_multiply_it_together
+  stdout ───
+    running 1 test
+  stderr ───
+    sorted: Counts { elementwise: 0, rows: 0, lanes: 0, threads: 0, scatters: 0, scans: 0, serial: 0, gemm: 12 }, 2 steps, two runs identical: max relative error 0.0e0 per element, 0.0e0 to tensor max
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   3.087s] frugl-codegen-cuda::cuda_vs_interp tiny_gpt_sgd_step
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   2.947s] frugl-codegen-cuda::cuda_vs_interp tiny_gpt_step
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  51.167s] 86/101 tests run: 77 passed, 9 failed, 2 skipped
+warning: 15/101 tests were not run due to signal
+error: test run failed

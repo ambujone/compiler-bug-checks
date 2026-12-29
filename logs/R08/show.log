@@ -1,0 +1,17 @@
+   Compiling frugl-codegen-wgsl v0.5.15 (S/w2/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-metal v0.5.15 (S/w2/src/crates/frugl-codegen-metal)
+   Compiling frugl-plan v0.5.15 (S/w2/src/crates/frugl-plan)
+   Compiling frugl-kernels v0.5.15 (S/w2/src/crates/frugl-kernels)
+   Compiling frugl-autodiff v0.5.15 (S/w2/src/crates/frugl-autodiff)
+   Compiling frugl-front v0.5.15 (S/w2/src/crates/frugl-front)
+   Compiling frugl-train v0.5.15 (S/w2/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 3m 29s
+────────────
+    Starting 1 test across 78 binaries (958 tests skipped)
+     SIGSEGV [   7.315s] frugl-train native::tests::a_step_never_reads_or_writes_past_what_it_was_given
+  stdout ───
+    running 1 test
+    (test aborted with signal 11: SIGSEGV)
+────────────
+     Summary [   7.340s] 1 test run: 0 passed, 1 failed, 958 skipped
+error: test run failed

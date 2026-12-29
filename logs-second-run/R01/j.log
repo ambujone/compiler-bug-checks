@@ -1,0 +1,20 @@
+     SIGTERM [   0.916s] frugl-train::chat the_loss_reads_the_weights_of_the_batch
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   3.325s] frugl-train::blocks c_step_matches_the_interpreter_exactly
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   3.329s] frugl-train::blas c_step_with_a_cblas_library_is_close_to_the_portable_gemm
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   2.079s] frugl-train::chat short_conversations_take_a_shorter_step
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  40.415s] 458/731 tests run: 449 passed, 9 failed, 57 skipped
+warning: 273/731 tests were not run due to signal
+error: test run failed

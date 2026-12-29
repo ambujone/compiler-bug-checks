@@ -1,0 +1,11 @@
+--- a/crates/frugl-autodiff/src/optim.rs
++++ b/crates/frugl-autodiff/src/optim.rs
+@@ -107,7 +107,7 @@
+                 let (mv, vv) = (e.op(Op::State(m), &[]), e.op(Op::State(v), &[]));
+                 let m2 = lerp(&mut e, beta1, mv, d);
+                 let d2 = e.mul(d, d);
+-                let v2 = lerp(&mut e, beta2, vv, d2);
++                let v2 = lerp(&mut e, beta1, vv, d2);
+                 e.g.add_update(Persistent::State(m), m2);
+                 e.g.add_update(Persistent::State(v), v2);
+                 let bc1 = splat(&mut e, bc1, &ty);

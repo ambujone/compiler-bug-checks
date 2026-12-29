@@ -1,0 +1,31 @@
+show	shown	max_and_min_of_nan_zeros_and_infinities: caught
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	missed	
+j	caught	2 tests: c_vs_interp maxima_in_lanes_give_the_interpreters_bits, c_vs_interp maxima_over_the_first_axis_use_no_lanes
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+d	missed	
+d-a	missed	
+d-b	missed	
+e	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+g	missed	
+h	missed	
+i	missed	
+j	caught	2 tests: c_vs_interp maxima_over_the_first_axis_use_no_lanes, c_vs_interp maxima_in_lanes_give_the_interpreters_bits

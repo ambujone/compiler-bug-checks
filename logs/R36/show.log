@@ -1,0 +1,17 @@
+────────────
+    Starting 1 test across 11 binaries (585 tests skipped)
+        FAIL [  37.142s] frugl-cli::cli train_with_a_reward_runs_grpo
+  stdout ───
+    running 1 test
+    test train_with_a_reward_runs_grpo ... FAILED
+    failures:
+    failures:
+        train_with_a_reward_runs_grpo
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 185 filtered out; finished in 37.13s
+  stderr ───
+    thread 'train_with_a_reward_runs_grpo' (20842) panicked at crates/frugl-cli/tests/cli.rs:6125:13:
+    interp: 0.009434767998754978 0.016221014946765363
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [  37.196s] 1 test run: 0 passed, 1 failed, 585 skipped
+error: test run failed

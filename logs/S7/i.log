@@ -1,0 +1,20 @@
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 1.23s
+  stderr ───
+    thread 'matmul_flags_batches_and_views' (6745) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:268:9:
+    matmul step 1 output sqs[20]: CUDA -0.30130696296691895 vs interpreter 0.07801628112792969 (relative error 4.862103635430164e0, to tenso
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   1.445s] frugl-codegen-cuda::cuda_vs_interp muon_trains_like_the_interpreter
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.001s] frugl-codegen-cuda::cuda_vs_interp pad_sums_train_like_the_interpreter
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   2.448s] frugl-codegen-cuda::cuda_vs_interp matmuls_of_heads_read_f16
+  stdout ───
+    running 1 test
+  stderr ───
+    heads_small: Counts { elementwise: 9, rows: 11, lanes: 0, threads: 0, scatters: 0, scans: 0, serial: 0, gemm: 7 }, 1 steps, two runs ide
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   4.844s] 7/13 tests run: 4 passed, 3 failed, 77 skipped
+warning: 6/13 tests were not run due to signal
+error: test run failed

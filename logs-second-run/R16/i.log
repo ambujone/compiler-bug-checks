@@ -1,0 +1,18 @@
+info: experimental features enabled: setup-scripts
+   Compiling frugl-codegen-cuda v0.5.15 (/w/src/crates/frugl-codegen-cuda)
+    Finished `test` profile [unoptimized] target(s) in 3.81s
+────────────
+ Nextest run ID 35c048f5-5115-4d8d-95ef-cedc4d57366a with nextest profile: ci
+    Starting 1 test across 1 binary (87 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.096s] ccache: scripts/test-ccache.sh
+        PASS [  24.571s] frugl-codegen-cuda::cuda_vs_interp random_programs
+────────────
+     Summary [  24.669s] 1 test run: 1 passed, 87 skipped
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.03s
+────────────
+ Nextest run ID abad3bfd-0426-4c38-ac72-ccf648326ec6 with nextest profile: ci
+    Starting 0 tests across 2 binaries (4 tests skipped)
+────────────
+     Summary [   0.001s] 0 tests run: 0 passed, 4 skipped

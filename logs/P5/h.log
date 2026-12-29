@@ -1,0 +1,18 @@
+    Starting 1 test across 1 binary (6 tests and 4 binaries skipped)
+        FAIL [   6.657s] frugl-codegen-c::differential touches::every_graph_touches_what_its_kernels_say
+  stdout ───
+    running 1 test
+    test touches::every_graph_touches_what_its_kernels_say ... FAILED
+    failures:
+    failures:
+        touches::every_graph_touches_what_its_kernels_say
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 6.65s
+  stderr ───
+    thread '<unnamed>' (25396) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:336:69:
+    called `Result::unwrap()` on an `Err` value: Internal("k1 `mul+sub f32[3,3]` reads other values than in the schedule")
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread 'touches::every_graph_touches_what_its_kernels_say' (25390) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:344:
+    a scoped thread panicked
+────────────
+     Summary [   6.677s] 1 test run: 0 passed, 1 failed, 6 skipped
+error: test run failed

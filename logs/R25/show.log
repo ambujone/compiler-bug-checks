@@ -1,0 +1,17 @@
+────────────
+    Starting 4 tests across 78 binaries (955 tests skipped)
+        FAIL [   0.195s] frugl-train::peek the_proof_passes_only_models_that_see_no_target
+  stdout ───
+    running 1 test
+    test the_proof_passes_only_models_that_see_no_target ... FAILED
+    failures:
+    failures:
+        the_proof_passes_only_models_that_see_no_target
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.19s
+  stderr ───
+    thread 'the_proof_passes_only_models_that_see_no_target' (20445) panicked at crates/frugl-train/tests/peek.rs:707:5:
+    assertion failed: proof(&src).is_err()
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   2.904s] 4 tests run: 3 passed, 1 failed, 955 skipped
+error: test run failed

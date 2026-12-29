@@ -1,0 +1,11 @@
+--- a/crates/frugl-plan/src/pieces.rs
++++ b/crates/frugl-plan/src/pieces.rs
+@@ -397,7 +397,7 @@
+                         false => out.push(Op::Reshape, &[all], Some(ty.clone()), origin(i))?,
+                     })
+                 }
+-                Part::Sum => joined[i].last().copied(),
++                Part::Sum => joined[i].first().copied(),
+                 _ => map[i],
+             };
+         }

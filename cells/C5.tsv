@@ -1,0 +1,22 @@
+a	caught	4 programs, bits, first seed 0
+c-a-1e-5	missed	
+r-a-1e-5	caught	4 programs, bits, first seed 0
+c-a-1e-3	missed	
+r-a-1e-3	caught	2 programs, bits, first seed 9
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	2 tests: adapter an_adapter_of_some_layers_runs_as_in_peft, adapter adapters_of_other_families_run_as_in_peft
+i	missed	
+j	caught	2 tests: c_vs_interp cnn_example_trains_like_the_interpreter, c_vs_interp gpu_schedule_gives_the_same_bits
+h	missed	
+g	missed	
+b	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)

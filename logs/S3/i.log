@@ -1,0 +1,20 @@
+ended at the first wrong number
+  stdout ───
+    running 1 test
+    test softmax_and_causal_mask ... FAILED
+    failures:
+    failures:
+        softmax_and_causal_mask
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 1.66s
+  stderr ───
+    thread 'softmax_and_causal_mask' (24118) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:268:9:
+    softmax step 1 output pw[6]: CUDA 0.41757890582084656 vs interpreter 0 (relative error 1.8766968306436336e307, to tensor max 4.175789058
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   4.906s] frugl-codegen-cuda::cuda_vs_interp random_programs
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   4.927s] 3 tests run: 0 passed, 3 failed, 85 skipped
+error: test run failed

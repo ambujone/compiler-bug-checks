@@ -1,0 +1,18 @@
+    Starting 2 tests across 3 binaries (25 tests and 1 binary skipped)
+        PASS [   0.020s] frugl-autodiff::step mlp_step_matches_the_hand_written_backward_pass
+        FAIL [   0.034s] frugl-autodiff::repaired a_repaired_call_has_the_gradient_of_the_call
+  stdout ───
+    running 1 test
+    test a_repaired_call_has_the_gradient_of_the_call ... FAILED
+    failures:
+    failures:
+        a_repaired_call_has_the_gradient_of_the_call
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+  stderr ───
+    thread 'a_repaired_call_has_the_gradient_of_the_call' (23613) panicked at crates/frugl-autodiff/tests/repaired.rs:52:9:
+    softplus: [3.783505853677006e-44, 2.2273639090442967e-39, 0.2689414322376251, 1.0, 0.7310585975646973, 1.0], not [0.0, 0.0, 0.2689414, 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.063s] 2 tests run: 1 passed, 1 failed, 25 skipped
+ended at the first wrong number
+error: test run failed

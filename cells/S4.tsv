@@ -1,0 +1,22 @@
+a	error	1 programs, run, first seed 7
+c-a-1e-5	error	1 programs, run, first seed 7
+r-a-1e-5	error	1 programs, run, first seed 7
+c-a-1e-3	error	1 programs, run, first seed 7
+r-a-1e-3	error	1 programs, run, first seed 7
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	error	4 programs, panic, first seed 0
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	2 tests: dory2 prompts_are_sampled_one_after_another, dory2 the_cache_gives_the_logits_of_the_whole_text_for_each_number_of_loops
+i	caught	2 tests: cuda_vs_interp attention_over_a_kv_cache, cuda_vs_interp attention_over_an_f16_kv_cache
+j	caught	2 tests: c_vs_interp kv_cache_attention_stops_at_the_filled_positions, c_vs_interp one_row_keeps_a_put_along_its_axis_in_order
+b	caught	2 programs, bits+own, first seed 1000011
+c-b-1e-5	caught	2 programs, bits+own, first seed 1000011
+r-b-1e-5	caught	2 programs, bits+own, first seed 1000011
+c-b-1e-3	caught	2 programs, bits+own, first seed 1000011
+r-b-1e-3	caught	2 programs, bits+own, first seed 1000011
+h	caught	1 tests: differential touches::every_graph_touches_what_its_kernels_say
+g	missed	

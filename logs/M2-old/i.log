@@ -1,0 +1,19 @@
+        PASS [   3.076s] frugl-train::cuda a_budget_does_not_change_the_held_out_loss_of_a_lora
+        PASS [  10.293s] frugl-train::cuda a_budget_does_not_change_the_order_of_a_sum
+        PASS [  11.463s] frugl-train::cuda a_layer_with_dropout_runs_in_parts
+        PASS [   4.263s] frugl-train::cuda a_lora_step_of_the_queries_gives_the_same_bits_in_each_budget
+        PASS [  14.522s] frugl-train::cuda a_lora_step_multiplies_its_heads_in_f16
+        PASS [   7.992s] frugl-train::cuda a_plan_with_waiting_weights_counts_the_evaluation_beside_it
+        PASS [  15.156s] frugl-train::cuda a_padding_mask_runs_in_parts
+        PASS [   2.821s] frugl-train::cuda a_run_with_weights_in_host_memory_stops_and_goes_on
+        PASS [   3.674s] frugl-train::cuda experts_and_recurrent_layers_read_host_memory
+        PASS [   5.831s] frugl-train::cuda adapters_in_either_order_give_the_same_bits_in_a_budget
+        PASS [   2.349s] frugl-train::cuda fitted_steps_run_as_planned_and_give_the_same_bits
+        PASS [   2.877s] frugl-train::cuda joined_adapters_train_as_in_c
+        PASS [  14.505s] frugl-train::cuda grouped_heads_of_one_sequence_run_in_parts
+        PASS [   4.972s] frugl-train::devices weights_in_host_memory_train_on_several_devices
+        PASS [   0.659s] frugl-train::pieces a_cuda_budget_counts_the_memory_outside_the_arena
+        PASS [   4.829s] frugl-train::short shorter_steps_keep_to_the_plan_of_two_devices
+        PASS [  21.708s] frugl-train::cuda the_models_that_write_text_fit_beside_each_step
+────────────
+     Summary [  66.256s] 17 tests run: 17 passed, 209 skipped

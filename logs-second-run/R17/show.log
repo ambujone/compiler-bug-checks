@@ -1,0 +1,20 @@
+    Starting 1 test across 2 binaries (32 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.053s] ccache: scripts/test-ccache.sh
+        FAIL [   0.014s] frugl-interp float::tests::f64_rounds_once
+  stdout ───
+    running 1 test
+    test float::tests::f64_rounds_once ... FAILED
+    failures:
+    failures:
+        float::tests::f64_rounds_once
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+  stderr ───
+    thread 'float::tests::f64_rounds_once' (38988) panicked at crates/frugl-interp/src/float.rs:336:17:
+    assertion `left == right` failed
+      left: [1.0, 1.0, 1.0]
+     right: [1.0, 1.0, 1.0009765625]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.069s] 1 test run: 0 passed, 1 failed, 32 skipped
+error: test run failed

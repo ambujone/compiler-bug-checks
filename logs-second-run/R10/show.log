@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID 86d53315-22b1-4d90-98e8-068185b5b400 with nextest profile: ci
+    Starting 1 test across 1 binary (41 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.065s] ccache: scripts/test-ccache.sh
+        FAIL [   0.014s] frugl-sched::schedule buffers_that_no_computer_can_address_are_an_error
+  stdout ───
+    running 1 test
+    test buffers_that_no_computer_can_address_are_an_error ... FAILED
+    failures:
+    failures:
+        buffers_that_no_computer_can_address_are_an_error
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 41 filtered out; finished in 0.00s
+  stderr ───
+    thread 'buffers_that_no_computer_can_address_are_an_error' (62668) panicked at crates/frugl-sched/tests/schedule.rs:1339:53:
+    called `Result::unwrap_err()` on an `Ok` value: KernelProgram { buffers: [Buffer { name: "a", dtype: F32, elems: 1152921504606846976, kind: Param, init: Some(Zeros), origin: Origin { span: None, scope: "", layer: None, phase: Forward } }, Buffer { name: "b", dtype: F32, elems: 1152921504606846976, kind: Param, init: Some(Zeros), origin: Origin { span: None, scope: "", layer: None, phase: Forwa
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.081s] 1 test run: 0 passed, 1 failed, 41 skipped
+error: test run failed

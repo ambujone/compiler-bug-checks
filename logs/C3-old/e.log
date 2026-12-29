@@ -1,0 +1,20 @@
+        PASS [   6.536s] frugl-train::finetune qwen3_trains_as_in_transformers
+        PASS [   2.217s] frugl-train::gemma4 loss_and_gradients_match_transformers
+        PASS [   0.311s] frugl-train::groups param_groups_train_like_torch_adamw_param_groups
+        PASS [   2.019s] frugl-train::muse_glimmer a_context_longer_than_the_real_window_matches_transformers
+        PASS [   0.642s] frugl-train::muse_glimmer files_have_the_names_of_the_whole_model
+        PASS [   5.236s] frugl-train::inkling2 loss_and_gradients_match_transformers
+        PASS [   0.448s] frugl-train::nanogpt trains_like_nanogpt
+        PASS [   0.282s] frugl-train::qwen3_5 a_prompt_in_chunks_gives_the_logits_of_the_whole_text
+        PASS [   1.122s] frugl-train::qwen3_5 cuda_joins_the_lora_products_of_layers_that_share_an_input
+        PASS [   1.535s] frugl-train::qwen3_5 loss_and_gradients_match_transformers
+        PASS [   5.941s] frugl-train::muse_glimmer lora_trains_as_planned
+        PASS [   0.756s] frugl-train::qwen3_5 prompts_are_sampled_one_after_another
+        PASS [   0.791s] frugl-train::qwen4_moe few_experts_on_the_gpu_give_the_logits_of_c
+        PASS [   0.910s] frugl-train::qwen4_moe loss_and_gradients_match_transformers
+        PASS [   1.110s] frugl-train::qwen4_moe prompts_are_sampled_one_after_another
+        PASS [   0.325s] frugl-train::wine trains_like_pytorch
+        PASS [   3.955s] frugl-train::qwen3_5_images a_lora_learns_from_pictures
+        PASS [   0.564s] frugl-train::zaya loss_and_gradients_match_transformers
+────────────
+     Summary [  71.710s] 46 tests run: 46 passed, 823 skipped

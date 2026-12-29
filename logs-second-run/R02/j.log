@@ -1,0 +1,20 @@
+        PASS [   0.040s] frugl-train::vulkan the_check_of_every_example_runs_on_the_card
+        PASS [   0.039s] frugl-train::vulkan tiny_is_close_to_the_interpreter
+        PASS [   0.088s] frugl-train::window a_cache_stays_whole_without_a_proof_of_the_window
+        PASS [   1.082s] frugl-train::train compiled_steps_are_kept_in_the_cache
+        PASS [   1.951s] frugl-train::train compiled_runs_sample_in_place
+        PASS [   1.255s] frugl-train::train resuming_from_a_checkpoint_continues_the_run
+        PASS [   1.968s] frugl-train::window conversations_of_a_recurrent_model_take_turns
+        PASS [   4.696s] frugl-train::window a_long_reply_is_left_out_without_reading_the_chat_again
+        PASS [  14.839s] frugl-train::split a_split_run_saves_on_its_way
+        PASS [   6.418s] frugl-train::window a_conversation_joins_another_around_the_cache
+        PASS [  14.455s] frugl-train::split checkpoints_of_two_cards_are_those_of_one
+        PASS [   0.788s] frugl-train::window the_plan_names_the_copies_of_the_windows
+        PASS [   7.378s] frugl-train::window c_gives_the_bits_of_the_interpreter
+        PASS [   3.043s] frugl-train::window the_last_keys_and_values_give_the_logits_of_the_whole_text
+        PASS [   6.440s] frugl-train::window conversations_take_turns_around_the_cache
+        PASS [   4.823s] frugl-train::window queued_steps_leave_the_window_whole
+        PASS [  18.751s] frugl-train::split the_c_step_trains_on_two_cards_as_on_one
+        PASS [  15.245s] frugl-train::window a_long_reply_keeps_its_tokens
+────────────
+     Summary [ 143.002s] 731 tests run: 731 passed, 57 skipped

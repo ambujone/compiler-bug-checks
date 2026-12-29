@@ -1,0 +1,7 @@
+running 1 test
+1 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+6 panic stopped 0.000e0 0.000e0 index out of bounds: the len is 48 but the index is 48
+34 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+measured 60 of 60 programs from seed 0, 3 differences, 5 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 5.23s

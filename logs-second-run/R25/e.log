@@ -1,0 +1,9 @@
+The code of this check is the same as on the clean main.
+info: experimental features enabled: setup-scripts
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 3.80s
+────────────
+ Nextest run ID 986be484-55d8-402c-a98d-db4dce762c41 with nextest profile: ci
+    Starting 0 tests across 1 binary (13 tests skipped)
+────────────
+     Summary [   0.000s] 0 tests run: 0 passed, 13 skipped

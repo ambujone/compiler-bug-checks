@@ -1,0 +1,11 @@
+info: experimental features enabled: setup-scripts
+   Compiling frugl-codegen-c v0.5.15 (/w/src/crates/frugl-codegen-c)
+    Finished `test` profile [unoptimized] target(s) in 1.50s
+────────────
+ Nextest run ID 3fd099d6-6794-49f3-85a2-14712dc9d3c2 with nextest profile: ci
+    Starting 1 test across 5 binaries (111 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.054s] ccache: scripts/test-ccache.sh
+        PASS [   0.728s] frugl-codegen-c::c_vs_interp both_branches_of_a_where_add_up
+────────────
+     Summary [   0.783s] 1 test run: 1 passed, 111 skipped

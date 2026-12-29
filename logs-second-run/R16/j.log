@@ -1,0 +1,18 @@
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.03s
+────────────
+ Nextest run ID 706b4163-7145-445f-9727-1bfb57af5487 with nextest profile: ci
+    Starting 0 tests across 1 binary (22 tests and 1 binary skipped)
+────────────
+     Summary [   0.001s] 0 tests run: 0 passed, 22 skipped
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.03s
+────────────
+ Nextest run ID 874c187c-1f1a-4173-abd5-c07c997c4960 with nextest profile: ci
+    Starting 1 test across 1 binary (1 binary skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.071s] ccache: scripts/test-ccache.sh
+        PASS [   5.803s] frugl-train::joins joined_features_keep_their_gradients_and_bits
+────────────
+     Summary [   5.875s] 1 test run: 1 passed, 0 skipped

@@ -1,0 +1,14 @@
+        PASS [  41.853s] frugl-codegen-cuda::cuda_vs_interp copies_back_to_host_memory_land_in_time
+────────────
+     Summary [  41.869s] 1 test run: 1 passed, 87 skipped
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+    Starting 6 tests across 9 binaries (549 tests skipped)
+        PASS [   3.995s] frugl-train::cuda accumulation_with_dropout_and_clipping_is_close_to_c
+        PASS [   7.046s] frugl-train::cuda joined_adapters_train_as_in_c
+        PASS [   2.213s] frugl-train::devices checkpoints_of_several_devices_are_those_of_one
+        PASS [   7.211s] frugl-train::devices cuda_on_several_devices_trains_as_on_one
+        PASS [   2.512s] frugl-train::devices several_devices_train_as_one
+        PASS [  19.482s] frugl-train::cuda the_models_that_write_text_fit_beside_each_step
+────────────
+     Summary [  23.500s] 6 tests run: 6 passed, 549 skipped

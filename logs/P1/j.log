@@ -1,0 +1,20 @@
+        PASS [   0.285s] frugl-plan::fit the_smallest_budget_that_fits_is_reported
+        PASS [   0.308s] frugl-plan::fit the_smallest_budget_without_new_allow_lines_is_reported
+        PASS [   0.643s] frugl-plan::fit the_smallest_plan_is_reported
+        FAIL [   0.020s] frugl-plan::int8 codes_match_the_step
+  stdout ───
+    running 1 test
+    test codes_match_the_step ... FAILED
+    failures:
+    failures:
+        codes_match_the_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+  stderr ───
+    thread 'codes_match_the_step' (4211) panicked at crates/frugl-plan/tests/int8.rs:52:9:
+    a budget of 1 byte fits
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [  14.108s] frugl-plan::fit no_plan_is_smaller_than_its_lower_bound
+ended at the first wrong number
+────────────
+     Summary [  22.583s] 22 tests run: 20 passed, 2 failed, 29 skipped
+error: test run failed

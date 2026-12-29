@@ -1,0 +1,22 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	caught	1 programs, gradient, first seed 22
+d-b	caught	28 programs, gradient, first seed 1000291
+d	caught	1 programs, gradient, first seed 22
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: torch against_stored_values
+i	missed	
+j	caught	1 tests: rules scans
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+h	missed	
+g	missed	

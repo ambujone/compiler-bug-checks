@@ -1,0 +1,36 @@
+show	shown	show_r40.sh
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	missed	
+j	missed	
+b	error	1 programs, harness, first seed ?
+c-b-1e-5	error	1 programs, harness, first seed ?
+r-b-1e-5	error	1 programs, harness, first seed ?
+c-b-1e-3	error	1 programs, harness, first seed ?
+r-b-1e-3	error	1 programs, harness, first seed ?
+b	not run	cut off by a limit of 25 minutes in run.py, no wrong number up to there
+c-b-1e-5	not run	cut off by a limit of 25 minutes in run.py, no wrong number up to there
+r-b-1e-5	not run	cut off by a limit of 25 minutes in run.py, no wrong number up to there
+c-b-1e-3	not run	cut off by a limit of 25 minutes in run.py, no wrong number up to there
+r-b-1e-3	not run	cut off by a limit of 25 minutes in run.py, no wrong number up to there
+d	missed	
+d-a	missed	
+d-b	missed	
+e	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+g	missed	
+h	missed	
+i	missed	
+j	missed	

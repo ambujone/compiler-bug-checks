@@ -1,0 +1,16 @@
+info: experimental features enabled: setup-scripts
+   Compiling frugl-autodiff v0.5.15 (/w/src/crates/frugl-autodiff)
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 14.93s
+────────────
+ Nextest run ID cdd90c49-edb0-48a3-8365-a41c333c0da6 with nextest profile: ci
+    Starting 1 test across 1 binary (428 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.038s] ccache: scripts/test-ccache.sh
+     SIGSEGV [   1.587s] frugl-train native::tests::a_step_never_reads_or_writes_past_what_it_was_given
+  stdout ───
+    running 1 test
+    (test aborted with signal 11: SIGSEGV)
+────────────
+     Summary [   1.627s] 1 test run: 0 passed, 1 failed, 428 skipped
+error: test run failed

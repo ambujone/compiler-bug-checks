@@ -1,0 +1,86 @@
+diff --git a/crates/frugl-codegen-cuda/src/frugl_cuda.h b/crates/frugl-codegen-cuda/src/frugl_cuda.h
+index 2e324551..1a901c31 100644
+--- a/crates/frugl-codegen-cuda/src/frugl_cuda.h
++++ b/crates/frugl-codegen-cuda/src/frugl_cuda.h
+@@ -419,12 +419,10 @@ typedef struct {
+      * their tables of offsets. */
+     const size_t *synced[8];
+     int n_synced;
+-    /* The model that ran last, known by its table of offsets. */
+-    const size_t *last;
+     /* Whether a step has to make its f16 copies of params again: since the
+-     * last one a tensor was uploaded, another model ran, a step failed or a
+-     * step stored a param that is too large for its copy, which the second
+-     * int of the arena says. */
++     * last one a tensor was uploaded, a step failed or a step stored a param
++     * that is too large for its copy, which the second int of the arena
++     * says. */
+     int changed;
+     /* Memory outside the arena that GEMMs widen a bf16, f16, q8 or q4 B
+      * into and store A in f16 in, of wide_floats f32 values. */
+@@ -2042,12 +2040,6 @@ static inline frugl_cuda_model *frugl_cuda_begin(uint8_t *H, size_t bytes, int c
+             frugl_cuda_fail(m, "cannot track a tensor", "out of memory");
+     }
+     m->written.len = 0;
+-    /* Another model may write params without the copies that this one has,
+-     * and has its own values in their place. */
+-    if (m->last != offset) {
+-        m->last = offset;
+-        m->changed = 1;
+-    }
+     for (i = 0; i < m->n_synced && m->synced[i] != offset; i++)
+         ;
+     if (i == m->n_synced) {
+diff --git a/crates/frugl-train/src/native.rs b/crates/frugl-train/src/native.rs
+index 2c425a02..2b9d7a35 100644
+--- a/crates/frugl-train/src/native.rs
++++ b/crates/frugl-train/src/native.rs
+@@ -1232,8 +1232,8 @@ impl Trainer {
+         let mut short = Vec::new();
+         for (_, g) in &self.short {
+             let g = self.batch_part(g, steps)?;
+-            let (p, mut plan) = planned(&g, steps, &waiting)?;
+-            if !share(step, at, &p, &mut plan.layout)? {
++            let (p, plan) = inside(planned(&g, steps, &waiting)?)?;
++            if plan.layout.persistent_bytes != at.persistent_bytes {
+                 return Err("internal error: the steps have other optimizer states".into());
+             }
+             short.push((p, plan));
+@@ -3541,17 +3541,12 @@ fn beside_cache(step: &KernelProgram) -> (Vec<String>, u64) {
+ /// `p` can then run in the step's arena on the step's params: its transient
+ /// memory starts after its persistent memory, so it never touches the step's
+ /// params or optimizer state.
+-///
+-/// Gives whether `p` has all of the step's persistent tensors and no others.
+-/// It then keeps its own f16 copies of params after them, where the step has
+-/// its copies. A CUDA model makes its copies again after another one ran.
+ fn share(
+     step: &KernelProgram,
+     at: &Layout,
+     p: &KernelProgram,
+     layout: &mut Layout,
+-) -> Result<bool, String> {
+-    let mut all = p.persistent.len() == step.persistent.len();
++) -> Result<(), String> {
+     let mut end = at.persistent_bytes;
+     for (i, &b) in p.persistent.iter().enumerate() {
+         let buf = p.buffer(b);
+@@ -3570,16 +3565,12 @@ fn share(
+         if buf.kind == BufKind::Param {
+             return Err("internal error: the step and forward params differ".into());
+         }
+-        all = false;
+         end = end.next_multiple_of(ALIGN);
+         layout.place[b.index()] = (Region::Persistent, end);
+         end += buf.bytes();
+     }
+-    if !all {
+-        layout.persistent_bytes = end;
+-    }
+-    frugl_plan::verify(p, layout).map_err(|e| format!("internal error: {}", e.0))?;
+-    Ok(all)
++    layout.persistent_bytes = end;
++    frugl_plan::verify(p, layout).map_err(|e| format!("internal error: {}", e.0))
+ }
+ 
+ /// The flags that let a step on x86-64 use the CPU's vector units. The step

@@ -1,0 +1,22 @@
+a	error	4 programs, panic, first seed 4
+c-a-1e-5	error	4 programs, panic, first seed 4
+r-a-1e-5	error	4 programs, panic, first seed 4
+c-a-1e-3	error	4 programs, panic, first seed 4
+r-a-1e-3	error	4 programs, panic, first seed 4
+d-a	error	4 programs, panic, first seed 4
+d-b	caught	16 programs, gradient, first seed 1000124
+d	caught	16 programs, gradient, first seed 1000124
+g	error	184 programs, panic, first seed 4
+h	error	4 programs, panic, first seed 4
+f	caught	prove.py: 
+f-guard	changed	only says that proved code changed
+e	error	5 tests: hvp gradient_through_an_adamw_step, hvp gradient_through_the_first_adamw_step, hvp hvp_of_a_gpt
+i	error	2 tests: cuda_vs_interp values_stay_in_f16_between_kernels, cuda_vs_interp random_programs
+j	error	5 tests: rules matmul_flags_and_batching, rules tied_table_gradient_is_one_scatter_add, step a_gradient_too_large_for_a_tensor_is_an_error
+b	error	180 programs, panic, first seed 1000029
+c-b-1e-5	error	180 programs, panic, first seed 1000029
+r-b-1e-5	error	180 programs, panic, first seed 1000029
+c-b-1e-3	error	180 programs, panic, first seed 1000029
+r-b-1e-3	error	180 programs, panic, first seed 1000029
+h	error	4 programs, panic, first seed 4
+g	error	184 programs, panic, first seed 4

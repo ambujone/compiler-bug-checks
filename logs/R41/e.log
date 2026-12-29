@@ -1,0 +1,13 @@
+The code of this check is the same as on the clean main.
+   Compiling frugl-codegen-c v0.5.15 (S/w1/src/crates/frugl-codegen-c)
+   Compiling frugl-codegen-cuda v0.5.15 (S/w1/src/crates/frugl-codegen-cuda)
+   Compiling frugl-codegen-wgsl v0.5.15 (S/w1/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-metal v0.5.15 (S/w1/src/crates/frugl-codegen-metal)
+   Compiling frugl-train v0.5.15 (S/w1/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 5.84s
+────────────
+    Starting 2 tests across 2 binaries (10 tests skipped)
+        PASS [   0.574s] frugl-train::qwen4_moe few_experts_on_the_gpu_give_the_logits_of_c
+        PASS [   0.774s] frugl-train::qwen4_moe prompts_are_sampled_one_after_another
+────────────
+     Summary [   0.788s] 2 tests run: 2 passed, 10 skipped

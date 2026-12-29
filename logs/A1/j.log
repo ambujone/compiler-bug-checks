@@ -1,0 +1,20 @@
+  stdout ───
+    running 1 test
+    test llama_gradients_match_central_differences ... FAILED
+    failures:
+    failures:
+        llama_gradients_match_central_differences
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.02s
+  stderr ───
+    thread 'llama_gradients_match_central_differences' (10559) panicked at crates/frugl-autodiff/tests/llama.rs:122:9:
+    wte: GradCheck { max_rel_err: 5.35766349642951e-6, worst: 1, passed: false }
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   0.055s] frugl-autodiff::llama adv_of_one_gives_the_masked_loss_and_gradients
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.080s] 3/13 tests run: 0 passed, 3 failed, 22 skipped
+warning: 10/13 tests were not run due to signal
+error: test run failed

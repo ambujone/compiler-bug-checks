@@ -1,0 +1,20 @@
+     SIGTERM [   2.714s] frugl-cli::seal a_text_that_changes_during_the_run_is_refused
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   1.582s] frugl-cli::seal the_line_names_the_options_that_change_the_rounding
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [  12.269s] frugl-cli::keep saves_on_the_way_change_nothing
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   1.394s] frugl-cli::seal the_overnight_example_trains_the_honest_edits_and_refuses_the_cheats
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [ 196.029s] 272/580 tests run: 263 passed, 9 failed, 6 skipped
+warning: 308/580 tests were not run due to signal
+error: test run failed

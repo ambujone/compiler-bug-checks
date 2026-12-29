@@ -1,0 +1,5 @@
+running 1 test
+26 rewrite wrong 2.003e-1 1.990e0 p2 after step 1[0]: 4.482278600335121e-2 vs -5.5162783712148666e-2
+measured 60 of 60 programs from seed 0, 1 differences, 10 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 10.20s

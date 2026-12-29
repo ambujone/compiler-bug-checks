@@ -1,0 +1,20 @@
+    failures:
+        gradients_over_their_logits_run_as_rows
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 0.00s
+  stderr ───
+    thread 'gradients_over_their_logits_run_as_rows' (20275) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:3004:5:
+    assertion `left == right` failed
+      left: Counts { elementwise: 3, rows: 8, lanes: 0, threads: 0, scatters: 0, scans: 0, serial: 0, gemm: 4 }
+     right: Counts { elementwise: 2, rows: 8, lanes: 0, threads: 0, scatters: 0, scans: 0, serial: 0, gemm: 4 }
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   0.052s] frugl-codegen-cuda::cuda_vs_interp kernels_share_functions
+ended at the first wrong number
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   4.780s] frugl-codegen-cuda::cuda_vs_interp copies_back_to_host_memory_land_in_time
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   6.303s] 6/17 tests run: 4 passed, 2 failed, 73 skipped
+warning: 11/17 tests were not run due to signal
+error: test run failed

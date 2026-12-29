@@ -1,0 +1,22 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	caught	44 programs, gradient, first seed 0
+d-b	caught	1282 programs, gradient, first seed 1000000
+d	caught	44 programs, gradient, first seed 0
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	6 tests: hvp adamw_at_a_zero_gradient, hvp gradient_through_an_adamw_step, hvp gradient_through_the_first_adamw_step
+i	caught	1 tests: cuda_vs_interp gradients_over_their_logits_run_as_rows
+j	caught	2 tests: llama adv_of_one_gives_the_masked_loss_and_gradients, llama gqa_gradients_match_central_differences
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+h	missed	
+g	missed	

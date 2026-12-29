@@ -1,0 +1,22 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	2 tests: autoresearch c_gives_the_bits_of_the_interpreter, autoresearch trains_like_autoresearch
+i	caught	2 tests: cuda_vs_interp attention_runs_its_softmax_as_one_kernel_each_way, cuda_vs_interp softmax_and_causal_mask
+j	caught	1 tests: c_vs_interp softmax_and_causal_mask
+b	caught	1 programs, bits+own, first seed 1000106
+c-b-1e-5	caught	1 programs, bits+own, first seed 1000106
+r-b-1e-5	caught	1 programs, bits+own, first seed 1000106
+c-b-1e-3	caught	1 programs, bits+own, first seed 1000106
+r-b-1e-3	caught	1 programs, bits+own, first seed 1000106
+h	missed	
+g	missed	

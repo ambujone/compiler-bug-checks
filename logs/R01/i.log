@@ -1,0 +1,20 @@
+        PASS [   0.506s] frugl-codegen-cuda::cuda_vs_interp values_stay_in_f16_between_kernels
+        PASS [   0.238s] frugl-codegen-cuda::cuda_vs_interp weights_that_changed_are_scaled_in_f16
+        PASS [   0.191s] frugl-codegen-cuda::cuda_vs_interp weights_train_in_f16_like_in_the_interpreter
+        PASS [   0.033s] frugl-codegen-cuda::generated a_kernel_with_long_blocks_says_so
+        PASS [   0.180s] frugl-codegen-cuda::generated host_code_compiles_without_the_cuda_toolkit
+        PASS [   0.019s] frugl-codegen-cuda::generated momentum_source_is_unchanged
+        PASS [   0.025s] frugl-codegen-cuda::generated norm_source_is_unchanged
+        PASS [   0.020s] frugl-codegen-cuda::generated nvrtc_compiles_kernels_as_nvcc_does
+        PASS [   0.024s] frugl-codegen-cuda::generated nvrtc_gets_every_kernel_that_the_header_starts
+        PASS [   0.016s] frugl-codegen-cuda::generated short_state_source_is_unchanged
+        PASS [   0.026s] frugl-codegen-cuda::generated small_kernels_source_is_unchanged
+        PASS [   0.016s] frugl-codegen-cuda::generated the_exchange_holds_no_weight_in_host_memory
+        PASS [   0.013s] frugl-codegen-cuda::generated the_last_arena_frees_the_cublas_handle
+        PASS [   0.019s] frugl-codegen-cuda::generated weights_in_host_memory_come_one_layer_at_a_time
+        PASS [  23.656s] frugl-codegen-cuda::differential random_programs
+        PASS [  27.252s] frugl-codegen-cuda::example/cuda_times tests::a_budget_holds_for_the_memory_outside_the_arena
+        PASS [   7.198s] frugl-codegen-cuda::example/cuda_times tests::a_mixture_of_experts_runs_without_data
+────────────
+     Summary [ 135.490s] 101 tests run: 100 passed, 1 failed, 2 skipped
+error: test run failed

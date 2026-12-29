@@ -1,0 +1,20 @@
+    reduce_gpu: 2 steps bit-identical scheduled for a CPU and a GPU
+    gather_gpu: 3 steps bit-identical scheduled for a CPU and a GPU
+    pad_gpu: 1 steps bit-identical scheduled for a CPU and a GPU
+    concat_gpu: 1 steps bit-identical scheduled for a CPU and a GPU
+    short_sums_gpu: 1 steps bit-identical scheduled for a CPU and a GPU
+    copies_gpu: 1 steps bit-identical scheduled for a CPU and a GPU
+    thread 'gpu_schedule_gives_the_same_bits' (7091) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    tiny_gpt_gpu_cpu: tensor 72[0]: own kernels 3.413482904434204 vs C 3.413482666015625
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.788s] frugl-codegen-c::c_vs_interp kv_cache_attention_stops_at_the_filled_positions
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.002s] frugl-codegen-c::c_vs_interp large_gemm_and_parallel_loops
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   2.020s] 7/22 tests run: 3 passed, 4 failed, 76 skipped
+warning: 15/22 tests were not run due to signal
+error: test run failed

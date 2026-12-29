@@ -1,0 +1,11 @@
+--- a/crates/frugl-sched/src/schedule.rs
++++ b/crates/frugl-sched/src/schedule.rs
+@@ -1848,7 +1848,7 @@
+     fn put(&mut self, id: NodeId, n: &Node, axis: usize, src: &Src, label: String) -> View {
+         let ty = &n.ty;
+         let arr = self.vals[n.args[0].index()].clone();
+-        let out = match (self.in_place[id.index()], self.dying_temp(n.args[0], &arr)) {
++        let out = match (self.in_place[id.index()], self.whole_temp(&arr, ty.dtype)) {
+             (true, _) => self.view_of(&arr, ty, src, "put"),
+             (false, Some(b)) => View::whole(b, &ty.shape),
+             (false, None) => View::whole(self.materialize(&arr, ty, src, "put"), &ty.shape),

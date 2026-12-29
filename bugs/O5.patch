@@ -1,0 +1,12 @@
+--- a/crates/frugl-autodiff/src/gather.rs
++++ b/crates/frugl-autodiff/src/gather.rs
+@@ -117,7 +117,8 @@
+             let old = e.op(Op::State(acc), &[]);
+             let zero = e.konst(0.0, &ty);
+             let later = e.broadcast(later, &ty.with_dtype(DType::Bool));
+-            let kept = e.select(later, old, zero);
++            let _ = (later, zero);
++            let kept = old;
+             let sum = e.add(kept, x);
+             e.g.add_update(Persistent::State(acc), sum);
+             Ok(sum)

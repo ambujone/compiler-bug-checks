@@ -1,0 +1,17 @@
+────────────
+    Starting 1 test across 4 binaries (82 tests skipped)
+        FAIL [   0.130s] frugl-plan::fit every_example_has_a_plan_that_verifies
+  stdout ───
+    running 1 test
+    test every_example_has_a_plan_that_verifies ... FAILED
+    failures:
+    failures:
+        every_example_has_a_plan_that_verifies
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 40 filtered out; finished in 0.12s
+  stderr ───
+    thread 'every_example_has_a_plan_that_verifies' (20981) panicked at crates/frugl-autodiff/src/emit.rs:17:33:
+    autodiff built an ill-typed matmul: matmul batch dims differ: [4, 3, 128] vs [4, 3, 3]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.147s] 1 test run: 0 passed, 1 failed, 82 skipped
+error: test run failed

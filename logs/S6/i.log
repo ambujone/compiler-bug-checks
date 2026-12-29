@@ -1,0 +1,20 @@
+  stdout ───
+    running 1 test
+    test bad_index_fails_the_step ... FAILED
+    failures:
+    failures:
+        bad_index_fails_the_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 0.93s
+  stderr ───
+    thread 'bad_index_fails_the_step' (15395) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:2196:9:
+    badsorted: exit status: 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   1.662s] frugl-codegen-cuda::cuda_vs_interp a_cache_does_not_change_how_experts_multiply
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   1.679s] 3/10 tests run: 0 passed, 3 failed, 91 skipped
+warning: 7/10 tests were not run due to signal
+error: test run failed

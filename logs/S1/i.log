@@ -1,0 +1,20 @@
+  stdout ───
+    running 1 test
+    test pad_sums_train_like_the_interpreter ... FAILED
+    failures:
+    failures:
+        pad_sums_train_like_the_interpreter
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 1.48s
+  stderr ───
+    thread 'pad_sums_train_like_the_interpreter' (31893) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:268:9:
+    pad_sum step 1 output e[8]: CUDA 0.18492178618907928 vs interpreter 0.3176822066307068 (relative error 4.179032305575626e-1, to tensor m
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   6.698s] frugl-codegen-cuda::cuda_vs_interp copies_back_to_host_memory_land_in_time
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   6.717s] 4/10 tests run: 1 passed, 3 failed, 80 skipped
+warning: 6/10 tests were not run due to signal
+error: test run failed

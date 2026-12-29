@@ -1,0 +1,13 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+    Finished `test` profile [unoptimized] target(s) in 0.01s
+────────────
+    Starting 7 tests across 4 binaries (492 tests skipped)
+        PASS [  13.430s] frugl-train::cuda f16_matmuls_on_two_devices_train_as_on_one
+        PASS [   0.718s] frugl-train::devices an_f16_overflow_on_several_cuda_devices_says_why
+        PASS [   1.019s] frugl-train::devices cuda_on_several_devices_trains_as_on_one
+        PASS [   0.514s] frugl-train::devices nine_cuda_devices_train_as_one
+        PASS [   3.831s] frugl-train::devices weights_in_host_memory_train_on_several_devices
+        PASS [  20.593s] frugl-train::cuda the_models_that_write_text_fit_beside_each_step
+        PASS [   3.217s] frugl-train::short shorter_steps_keep_to_the_plan_of_two_devices
+────────────
+     Summary [  22.741s] 7 tests run: 7 passed, 492 skipped

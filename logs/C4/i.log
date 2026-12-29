@@ -1,0 +1,20 @@
+    test batches_that_share_an_index_multiply_one_matrix ... FAILED
+    failures:
+    failures:
+        batches_that_share_an_index_multiply_one_matrix
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 2.66s
+  stderr ───
+    thread 'batches_that_share_an_index_multiply_one_matrix' (30613) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:268:9:
+    one_index step 1 output o[0]: CUDA -0.04274149239063263 vs interpreter -0.29296600818634033 (relative error 8.541076739406334e-1, to ten
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.006s] frugl-codegen-cuda::cuda_vs_interp f16_matrices_hold_every_kind_of_value
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   6.468s] frugl-codegen-cuda::cuda_vs_interp a_shared_activation_multiplies_slices_of_b
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   6.485s] 4/14 tests run: 0 passed, 4 failed, 74 skipped
+warning: 10/14 tests were not run due to signal
+error: test run failed

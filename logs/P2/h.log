@@ -1,0 +1,20 @@
+    test touches::every_graph_touches_what_its_kernels_say ... FAILED
+    failures:
+    failures:
+        touches::every_graph_touches_what_its_kernels_say
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.30s
+  stderr ───
+    thread '<unnamed>' (31885) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:336:69:
+    called `Result::unwrap()` on an `Err` value: Internal("b1 `tgt` at [384, 408) overlaps b7 `n9` at [384, 408) in k4")
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread '<unnamed>' (31884) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:336:69:
+    called `Result::unwrap()` on an `Err` value: Internal("b2 `bt` at [200448, 244848) overlaps b4 `n4` at [200448, 219688) in k1")
+    thread '<unnamed>' (31887) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:336:69:
+    called `Result::unwrap()` on an `Err` value: Internal("b3 `pos` at [768, 772) overlaps b15 `n24` at [768, 912) in k10")
+    thread '<unnamed>' (31886) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:336:69:
+    called `Result::unwrap()` on an `Err` value: Internal("b9 `sh` at [126464, 126592) overlaps b25 `n10` at [126464, 127040) in k3")
+    thread 'touches::every_graph_touches_what_its_kernels_say' (31872) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:344:
+    a scoped thread panicked
+────────────
+     Summary [   0.330s] 1 test run: 0 passed, 1 failed, 6 skipped
+error: test run failed

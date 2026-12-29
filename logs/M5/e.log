@@ -1,0 +1,20 @@
+    test smollm3 ... FAILED
+    failures:
+    failures:
+        smollm3
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 15.31s
+  stderr ───
+    thread 'smollm3' (13159) panicked at crates/frugl-train/tests/families.rs:384:9:
+    assertion `left == right` failed: smollm3 Q4
+      left: [8.203109741210938, 8.204292297363281, 8.205735206604004, 8.207352638244629, 8.209324836730957, 8.211718559265137, 8.21458244323
+     right: [7.986900329589844, 7.963153839111328, 7.935615062713623, 7.903675079345703, 7.86712121963501, 7.8257904052734375, 7.77953910827
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   1.329s] frugl-train::muse_glimmer lora_trains_as_planned
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  15.350s] 3/4 tests run: 0 passed, 3 failed, 180 skipped
+warning: 1/4 tests were not run due to signal
+error: test run failed

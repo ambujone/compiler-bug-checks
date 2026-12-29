@@ -1,0 +1,11 @@
+--- a/crates/frugl-autodiff/src/rules.rs
++++ b/crates/frugl-autodiff/src/rules.rs
+@@ -163,7 +163,7 @@
+         }
+         // The op is linear in `x`, so its gradient is the same op on `dy`:
+         // the same seeds and step make the same mask again.
+-        Op::Dropout { .. } => out[0] = Some(e.op(n.op.clone(), &[dy, a[1], a[2]])),
++        Op::Dropout { .. } => out[0] = Some(e.op(n.op.clone(), &[dy, a[2], a[1]])),
+         Op::Random { .. } | Op::StopGradient => {}
+         Op::DecayMul { reverse } => decay_mul(e, a, *reverse, y, dy, want, &mut out),
+         Op::DecaySolve { reverse } => decay_solve(e, a, *reverse, y, dy, want, &mut out),

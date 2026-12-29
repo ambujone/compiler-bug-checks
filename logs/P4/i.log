@@ -1,0 +1,20 @@
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 48 filtered out; finished in 5.85s
+  stderr ───
+    thread 'a_budget_does_not_change_the_held_out_loss_of_a_lora' (11388) panicked at crates/frugl-train/tests/cuda.rs:158:5:
+    assertion `left == right` failed
+      left: [Log { step: 1, loss: 3.408787488937378, tokens: 512, val: Some(3.4155004024505615), sample: None, grpo: None }]
+     right: [Log { step: 1, loss: 3.408787488937378, tokens: 512, val: Some(NaN), sample: None, grpo: None }]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [  12.586s] frugl-train::cuda a_layer_with_dropout_runs_in_parts
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.002s] frugl-train::cuda a_lora_step_of_the_queries_gives_the_same_bits_in_each_budget
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   6.742s] frugl-train::cuda a_lora_step_multiplies_its_heads_in_f16
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  12.620s] 4/19 tests run: 1 passed, 3 failed, 769 skipped
+warning: 15/19 tests were not run due to signal
+error: test run failed

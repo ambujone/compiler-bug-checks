@@ -1,0 +1,20 @@
+    f64: 0.5807197381298206, 0.026670538551230694
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        FAIL [   3.618s] frugl-train grpo::tests::groups_train_as_in_trl
+ended at the first wrong number
+  stdout ───
+    running 1 test
+    one: weights off by 1.7e-6 and with n - 1 by 2.0e-7
+    two: weights off by 9.7e-2 and with n - 1 by 9.7e-2
+    test grpo::tests::groups_train_as_in_trl ... FAILED
+    failures:
+    failures:
+        grpo::tests::groups_train_as_in_trl
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 428 filtered out; finished in 3.61s
+  stderr ───
+    thread 'grpo::tests::groups_train_as_in_trl' (25702) panicked at crates/frugl-train/src/grpo.rs:1112:13:
+    two: 0.09734100540394974
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   3.629s] 2 tests run: 0 passed, 2 failed, 595 skipped
+error: test run failed

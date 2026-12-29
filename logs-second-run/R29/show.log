@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID 2ea9fe11-cdec-4a30-8cdd-9c07eddb0bd2 with nextest profile: ci
+    Starting 1 test across 1 binary (87 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.037s] ccache: scripts/test-ccache.sh
+        FAIL [   0.860s] frugl-codegen-cuda::cuda_vs_interp batches_that_share_an_index_multiply_one_matrix
+  stdout ───
+    running 1 test
+    test batches_that_share_an_index_multiply_one_matrix ... FAILED
+    failures:
+    failures:
+        batches_that_share_an_index_multiply_one_matrix
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 0.85s
+  stderr ───
+    thread 'batches_that_share_an_index_multiply_one_matrix' (50609) panicked at crates/frugl-codegen-cuda/tests/../../frugl-codegen-c/tests/support/mod.rs:218:5:
+    cd "/tmp/frugl-cuda-50608-one_index" && MALLOC_PERTURB_="165" MallocPreScribble="1" MallocScribble="1" "/tmp/frugl-cuda-50608-one_index/one_index" "-q" "-n" "2" "--seed" "7" "--feed" "feed.bin" "--dump" "1.dump" failed with signal: 11 (SIGSEGV)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.898s] 1 test run: 0 passed, 1 failed, 87 skipped
+error: test run failed

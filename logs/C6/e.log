@@ -1,0 +1,18 @@
+        FAIL [   4.493s] frugl-train::cifar trains_like_pytorch
+  stdout ───
+    running 1 test
+    off by 1.8474111129762605e-13 in f64
+    off by 4.589560508337254e-3 in C
+    test trains_like_pytorch ... FAILED
+    failures:
+    failures:
+        trains_like_pytorch
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 4.48s
+  stderr ───
+    thread 'trains_like_pytorch' (13842) panicked at crates/frugl-train/tests/cifar.rs:115:9:
+    C: 0.004589560508337254
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   4.510s] 1 test run: 0 passed, 1 failed, 2 skipped
+ended at the first wrong number
+error: test run failed

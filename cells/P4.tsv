@@ -1,0 +1,22 @@
+a	caught	1 programs, rewrite, first seed 26
+c-a-1e-5	caught	1 programs, rewrite, first seed 26
+r-a-1e-5	caught	1 programs, rewrite, first seed 26
+c-a-1e-3	caught	1 programs, rewrite, first seed 26
+r-a-1e-3	caught	1 programs, rewrite, first seed 26
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: inkling2 loss_and_gradients_match_transformers
+i	caught	1 tests: cuda a_budget_does_not_change_the_held_out_loss_of_a_lora
+j	caught	1 tests: c_vs_interp recomputed_dropout_gives_the_same_bits
+b	caught	1 programs, rewrite, first seed 1000047
+c-b-1e-5	caught	1 programs, rewrite, first seed 1000047
+r-b-1e-5	caught	1 programs, rewrite, first seed 1000047
+c-b-1e-3	caught	1 programs, rewrite, first seed 1000047
+r-b-1e-3	caught	1 programs, rewrite, first seed 1000047
+h	missed	
+g	missed	

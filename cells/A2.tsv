@@ -1,0 +1,22 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	caught	1 programs, gradient, first seed 3
+d-b	caught	9 programs, gradient, first seed 1000493
+d	caught	1 programs, gradient, first seed 3
+g	error	61 programs, panic, first seed 1000019
+h	missed	
+f	caught	prove.py: 
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: torch against_stored_values
+i	error	10 tests: cuda_vs_interp attention_runs_its_softmax_as_one_kernel_each_way, example/cuda_times tests::a_mixture_of_experts_runs_without_data, example/cuda_times tests::a_budget_holds_for_the_memory_outside_the_arena
+j	caught	1 tests: rules views
+b	error	61 programs, panic, first seed 1000019
+c-b-1e-5	error	61 programs, panic, first seed 1000019
+r-b-1e-5	error	61 programs, panic, first seed 1000019
+c-b-1e-3	error	61 programs, panic, first seed 1000019
+r-b-1e-3	error	61 programs, panic, first seed 1000019
+h	missed	
+g	caught	every_example_has_a_plan_that_verifies

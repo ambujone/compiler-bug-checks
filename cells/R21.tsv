@@ -1,0 +1,33 @@
+show	shown	a_term_without_a_divisor_is_weighed_too|only_the_sum_of_a_mask_weighs_a_batch: caught
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	missed	
+j	caught	1 tests: columns accumulated_batches_divide_by_a_constant_or_a_count
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+h	missed	
+g	missed	
+d	missed	
+d-a	missed	
+d-b	missed	
+e	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+g	missed	
+h	missed	
+i	missed	
+j	caught	1 tests: columns accumulated_batches_divide_by_a_constant_or_a_count

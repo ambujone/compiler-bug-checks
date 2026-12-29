@@ -1,0 +1,20 @@
+    failures:
+        loss_and_gradients_match_transformers
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.58s
+  stderr ───
+    thread 'loss_and_gradients_match_transformers' (27470) panicked at crates/frugl-train/tests/common/small.rs:487:9:
+    assertion failed: (got_loss - loss).abs() < most && worst.0 < most
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   2.873s] frugl-train::gemma4 loss_and_gradients_match_transformers
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.922s] frugl-train::muse_glimmer gradients_match_central_differences
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.005s] frugl-train::muse_glimmer lora_trains_as_planned
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  55.674s] 26/32 tests run: 23 passed, 3 failed, 756 skipped
+warning: 6/32 tests were not run due to signal
+error: test run failed

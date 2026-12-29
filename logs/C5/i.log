@@ -1,0 +1,17 @@
+    Starting 14 tests across 51 binaries (851 tests skipped)
+        PASS [   3.147s] frugl-train::cuda a_lora_trains_on_small_and_large_activations
+        PASS [   1.758s] frugl-train::cuda accumulation_with_dropout_and_clipping_is_close_to_c
+        PASS [   6.837s] frugl-train::cuda a_prompt_reads_shared_heads_and_windows_in_one_kernel
+        PASS [   4.040s] frugl-train::cuda dropout_trains_like_c
+        PASS [   7.327s] frugl-train::cuda both_prefills_read_an_f16_cache
+        PASS [   6.242s] frugl-train::cuda gpt_3m_is_close_to_c
+        PASS [   6.939s] frugl-train::cuda joined_adapters_train_as_in_c
+        PASS [   2.550s] frugl-train::cuda masked_targets_train_as_in_c
+        PASS [   1.521s] frugl-train::cuda sampling_during_training_leaves_the_run_unchanged
+        PASS [   2.609s] frugl-train::devices checkpoints_of_several_devices_are_those_of_one
+        PASS [   6.863s] frugl-train::cuda tiny_is_close_to_the_interpreter_and_c
+        PASS [   3.758s] frugl-train::devices several_devices_train_as_one
+        PASS [   2.339s] frugl-train::pieces a_cuda_step_in_pieces_stays_close
+        PASS [   1.811s] frugl-train::qwen3_5 cuda_joins_the_lora_products_of_layers_that_share_an_input
+────────────
+     Summary [  28.891s] 14 tests run: 14 passed, 851 skipped

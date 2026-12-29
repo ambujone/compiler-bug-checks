@@ -1,0 +1,15 @@
+────────────
+    Starting 6 tests across 3 binaries (158 tests skipped)
+        PASS [   2.919s] frugl-plan::fit a_tight_cuda_budget_says_what_int8_would_give
+        PASS [   0.165s] frugl-plan::plan every_planned_layout_verifies
+        PASS [   3.095s] frugl-codegen-c::c_vs_interp slice_pad_permute_reshape
+        PASS [   0.072s] frugl-plan::plan intervals_cover_every_access
+        PASS [   0.110s] frugl-plan::plan gpu_plans_leave_small_buffers_alone_for_a_while
+        PASS [   0.087s] frugl-plan::plan the_buffers_live_at_the_peak_add_up_to_it
+────────────
+     Summary [   3.274s] 6 tests run: 6 passed, 158 skipped
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+    Starting 0 tests across 0 binaries (4 binaries skipped)
+────────────
+     Summary [   0.001s] 0 tests run: 0 passed, 0 skipped

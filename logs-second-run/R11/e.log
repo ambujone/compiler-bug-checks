@@ -1,0 +1,14 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+info: experimental features enabled: setup-scripts
+   Compiling frugl-plan v0.5.15 (/w/src/crates/frugl-plan)
+   Compiling frugl-image v0.5.15 (/w/src/crates/frugl-image)
+   Compiling frugl-codegen-wgsl v0.5.15 (/w/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-metal v0.5.15 (/w/src/crates/frugl-codegen-metal)
+   Compiling frugl-codegen-cuda v0.5.15 (/w/src/crates/frugl-codegen-cuda)
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 15.32s
+────────────
+ Nextest run ID d42eadb4-953a-470e-a98f-95b046f2f13e with nextest profile: ci
+    Starting 0 tests across 1 binary (12 tests skipped)
+────────────
+     Summary [   0.001s] 0 tests run: 0 passed, 12 skipped

@@ -1,0 +1,33 @@
+show	shown	reduce_max_shares_the_gradient_of_a_tie: caught
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: torch against_stored_values
+i	missed	
+j	missed	
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+h	missed	
+g	missed	
+d	missed	
+d-a	missed	
+d-b	missed	
+e	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+g	missed	
+h	missed	
+i	missed	
+j	missed	

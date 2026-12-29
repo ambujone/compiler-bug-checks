@@ -1,0 +1,11 @@
+--- a/crates/frugl-autodiff/src/rules.rs
++++ b/crates/frugl-autodiff/src/rules.rs
+@@ -264,7 +264,7 @@
+         UnaryOp::Tanh => {
+             let one = e.konst_like(1.0, y);
+             let y2 = e.mul(y, y);
+-            let s = e.sub(one, y2);
++            let s = e.add(one, y2);
+             e.mul(dy, s)
+         }
+         UnaryOp::Sin => {

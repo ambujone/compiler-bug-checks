@@ -1,0 +1,34 @@
+show	shown	an_i32_that_f32_would_round_is_an_error|a_program_tells_large_numbers_apart: caught; caught
+show	shown	an_i32_that_f32_would_round_is_an_error|a_program_tells_large_numbers_apart: caught; caught
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	missed	
+j	missed	
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+h	missed	
+g	missed	
+d	missed	
+d-a	missed	
+d-b	missed	
+e	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+g	missed	
+h	missed	
+i	missed	
+j	missed	

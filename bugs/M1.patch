@@ -1,0 +1,13 @@
+--- a/crates/frugl-codegen-c/src/expr.rs
++++ b/crates/frugl-codegen-c/src/expr.rs
+@@ -168,8 +168,8 @@
+ pub fn store(d: DType, r: Reg) -> String {
+     match d {
+         DType::Bool => format!("(uint8_t)r{}", r.0),
+-        DType::BF16 => format!("frugl_bf16_store(r{})", r.0),
+-        DType::F16 => format!("frugl_f16_store(r{})", r.0),
++        DType::BF16 => format!("(uint16_t)(frugl_bits(r{}) >> 16)", r.0),
++        DType::F16 => format!("frugl_f16_store(frugl_float(frugl_bits(r{}) & 0xFFFFE000))", r.0),
+         DType::I8 => format!("frugl_i8_store(r{})", r.0),
+         _ => format!("r{}", r.0),
+     }

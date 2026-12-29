@@ -1,0 +1,20 @@
+    failures:
+        slice_pad_permute_reshape
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.51s
+  stderr ───
+    thread 'slice_pad_permute_reshape' (7301) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:176:9:
+    views (Portable) step 1 output ss[0]: C -0.08601951599121094 vs interpreter 0.6545448303222656 (relative error 1.1314188303173354e0, to 
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   0.132s] frugl-plan::plan every_planned_layout_verifies
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.669s] frugl-plan::fit a_tight_cuda_budget_says_what_int8_would_give
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.017s] frugl-plan::plan gpu_plans_leave_small_buffers_alone_for_a_while
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.685s] 4/6 tests run: 1 passed, 3 failed, 158 skipped
+warning: 2/6 tests were not run due to signal
+error: test run failed

@@ -1,0 +1,7 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+   Compiling frugl-train v0.5.15 (S/w2/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 3.97s
+────────────
+    Starting 0 tests across 1 binary (15 tests skipped)
+────────────
+     Summary [   0.000s] 0 tests run: 0 passed, 15 skipped

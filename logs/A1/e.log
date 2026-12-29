@@ -1,0 +1,20 @@
+    set v.x -0.9174059748662673
+    set dy 0.5
+    set v.dy -0.7882899183428376
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        FAIL [   0.172s] frugl-autodiff::hvp sharpest_direction_of_a_gpt
+  stdout ───
+    running 1 test
+    test sharpest_direction_of_a_gpt ... FAILED
+    failures:
+    failures:
+        sharpest_direction_of_a_gpt
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.16s
+  stderr ───
+    largest eigenvalue 0.6396984952518653 after 76 products
+    thread 'sharpest_direction_of_a_gpt' (29140) panicked at crates/frugl-autodiff/tests/hvp.rs:130:5:
+    largest eigenvalue: 0.6396984952518653 and not 0.6331919453225886, off by 6.506549929276684e-3
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.229s] 5 tests run: 0 passed, 5 failed, 3 skipped
+error: test run failed

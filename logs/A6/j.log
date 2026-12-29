@@ -1,0 +1,17 @@
+    Starting 1 test across 1 binary (21 tests and 1 binary skipped)
+        FAIL [   0.017s] frugl-autodiff::rules scans
+  stdout ───
+    running 1 test
+    test scans ... FAILED
+    failures:
+    failures:
+        scans
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.01s
+  stderr ───
+    thread 'scans' (12694) panicked at crates/frugl-autodiff/tests/rules.rs:99:13:
+    decay_mul: %8 again wrt Input(3): GradCheck { max_rel_err: 1.8017130169624176, worst: 3, passed: false }
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.033s] 1 test run: 0 passed, 1 failed, 21 skipped
+ended at the first wrong number
+error: test run failed

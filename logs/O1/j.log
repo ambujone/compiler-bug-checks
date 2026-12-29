@@ -1,0 +1,20 @@
+    running 1 test
+    test params_of_a_group_use_its_step ... FAILED
+    failures:
+    failures:
+        params_of_a_group_use_its_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.15s
+  stderr ───
+    thread 'params_of_a_group_use_its_step' (3852) panicked at crates/frugl-autodiff/tests/template.rs:142:13:
+    attn_b: -0.0009999997469008902 vs -0.00009999999746900838
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.007s] frugl-autodiff::template program_adamw_matches_the_built_in_adamw
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.430s] frugl-autodiff::llama smollm2_gradients_match_central_differences
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.739s] 8 tests run: 4 passed, 4 failed, 8 skipped
+error: test run failed

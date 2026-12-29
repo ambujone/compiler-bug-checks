@@ -1,0 +1,11 @@
+--- a/crates/frugl-codegen-c/src/frugl_rt.h
++++ b/crates/frugl-codegen-c/src/frugl_rt.h
+@@ -516,7 +516,7 @@
+ FRUGL_FN float frugl_q4_at(const uint8_t *c, const uint16_t *s, ptrdiff_t i)
+ {
+     uint8_t b = c[i / FRUGL_QBLOCK * (FRUGL_QBLOCK / 2) + i % (FRUGL_QBLOCK / 2)];
+-    int q = (i % FRUGL_QBLOCK < FRUGL_QBLOCK / 2 ? b & 15 : b >> 4) - 8;
++    int q = (i % FRUGL_QBLOCK < FRUGL_QBLOCK / 2 ? b >> 4 : b & 15) - 8;
+     return (float)q * frugl_bf16_load(s[i / FRUGL_QBLOCK]);
+ }
+ 

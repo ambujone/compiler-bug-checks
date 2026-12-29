@@ -1,0 +1,20 @@
+    running 1 test
+    off by 1.8474111129762605e-13 in f64
+    test trains_like_pytorch ... FAILED
+    failures:
+    failures:
+        trains_like_pytorch
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.07s
+  stderr ───
+    thread 'trains_like_pytorch' (7658) panicked at crates/frugl-train/tests/cifar.rs:98:49:
+    called `Result::unwrap()` on an `Err` value: "internal error: bad memory plan: b90 `n151` at [3456, 6656) overlaps b113 `n195` at [3392,
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   0.102s] frugl-train::adapter adapters_of_other_families_run_as_in_peft
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.128s] 3/22 tests run: 0 passed, 3 failed, 686 skipped
+warning: 19/22 tests were not run due to signal
+error: test run failed

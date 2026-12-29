@@ -1,0 +1,20 @@
+    test trains_like_autoresearch ... FAILED
+    failures:
+    failures:
+        trains_like_autoresearch
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 5.83s
+  stderr ───
+    thread 'trains_like_autoresearch' (15091) panicked at crates/frugl-train/tests/autoresearch.rs:118:9:
+    C: 0.01637321948809456
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.001s] frugl-train::finetune gemma3_trains_as_in_transformers
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   3.492s] frugl-train::finetune gemma3_lora_trains_as_in_peft
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   5.870s] 4/10 tests run: 0 passed, 4 failed, 98 skipped
+warning: 6/10 tests were not run due to signal
+error: test run failed

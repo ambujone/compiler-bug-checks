@@ -1,0 +1,16 @@
+--- a/crates/frugl-autodiff/src/gather.rs
++++ b/crates/frugl-autodiff/src/gather.rs
+@@ -496,7 +496,12 @@
+                     _ if factor && batch(a) && is_whole(g, a) => {}
+                     Some(t) => found.push(t),
+                     // Such as numbers of the batch scaled by their largest.
+-                    None if factor && !columns => todo.push((a, true)),
++                    None if reads[d.index()].0 => found.push(Targets {
++                        count: d,
++                        least: 0.0,
++                        plus: 0.0,
++                        over: 1.0,
++                    }),
+                     None if columns => {
+                         return Err(AdError::new(
+                             None,

@@ -1,0 +1,20 @@
+        PASS [   0.022s] frugl-train::accumulate each_batch_of_a_step_has_its_own_dropout_masks
+ended at the first wrong number
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   4.944s] frugl-train native::pair::tests::two_computers_train_as_one
+  stdout ───
+    running 1 test
+  stderr ───
+    this computer takes 1 of the 2 batches of each step and the other one 1. One computer gives the same model with --parts 1,1
+    this computer takes 1 of the 2 batches of each step and the other one 1. One computer gives the same model with --parts 1,1
+    a step took 0.01 s: 0.00 for the batches of this computer and 0.01 until the gradients of the other one were here. One computer takes ab
+    a step took 0.01 s: 0.00 for the batches of this computer and 0.01 until the gradients of the other one were here. One computer takes ab
+    this computer takes 2 of the 4 batches of each step and the other one 2. One computer gives the same model with --parts 2,2
+    this computer takes 2 of the 4 batches of each step and the other one 2. One computer gives the same model with --parts 2,2
+    a step took 0.02 s: 0.01 for the batches of this computer and 0.00 until the gradients of the other one were here. One computer takes ab
+    a step took 0.02 s: 0.01 for the batches of this computer and 0.01 until the gradients of the other one were here. One computer takes ab
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   7.262s] 13/36 tests run: 10 passed, 3 failed, 481 skipped
+warning: 23/36 tests were not run due to signal
+error: test run failed

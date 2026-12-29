@@ -1,0 +1,32 @@
+diff --git a/crates/frugl-autodiff/src/rules.rs b/crates/frugl-autodiff/src/rules.rs
+index 281b7380..29ca3d4f 100644
+--- a/crates/frugl-autodiff/src/rules.rs
++++ b/crates/frugl-autodiff/src/rules.rs
+@@ -320,22 +320,16 @@ fn binary(
+                 out[1] = Some(e.neg(d));
+             }
+         }
+-        // The gradient goes to the operand that was returned and on a tie
+-        // half to each, as in PyTorch. `y == z` also holds when only `x` is
+-        // NaN. If both are, `x` gets the gradient.
++        // The gradient goes to the operand that was returned. `y == x` also
++        // holds on ties, which go to `x`, and when only `z` is NaN.
+         BinaryOp::Max | BinaryOp::Min => {
+-            let tie = e.bin(BinaryOp::Eq, x, z);
+-            let took_z = e.bin(BinaryOp::Eq, y, z);
++            let took_x = e.bin(BinaryOp::Eq, y, x);
+             let zero = e.konst_like(0.0, dy);
+-            let half = e.konst_like(0.5, dy);
+-            let half = e.mul(dy, half);
+             if want[0] {
+-                let d = e.select(took_z, zero, dy);
+-                out[0] = Some(e.select(tie, half, d));
++                out[0] = Some(e.select(took_x, dy, zero));
+             }
+             if want[1] {
+-                let d = e.select(took_z, dy, zero);
+-                out[1] = Some(e.select(tie, half, d));
++                out[1] = Some(e.select(took_x, zero, dy));
+             }
+         }
+         BinaryOp::Pow => {

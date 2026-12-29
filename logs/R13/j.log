@@ -1,0 +1,18 @@
+        FAIL [   3.969s] frugl-codegen-c::c_vs_interp second_derivatives_have_the_interpreters_bits
+  stdout ───
+    running 1 test
+    test second_derivatives_have_the_interpreters_bits ... FAILED
+    failures:
+    failures:
+        second_derivatives_have_the_interpreters_bits
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 3.96s
+  stderr ───
+    thread 'second_derivatives_have_the_interpreters_bits' (24869) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:1135:13:
+    tiny_meta: d.wte
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   7.063s] frugl-codegen-c::c_vs_interp gpu_schedule_gives_the_same_bits
+ended at the first wrong number
+  Cancelling due to signal
+────────────
+     Summary [   7.083s] 2 tests run: 1 passed, 1 failed, 89 skipped
+error: test run failed

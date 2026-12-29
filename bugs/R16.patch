@@ -1,0 +1,60 @@
+--- a/crates/frugl-autodiff/src/rules.rs
++++ b/crates/frugl-autodiff/src/rules.rs
+@@ -130,7 +130,11 @@
+                 ReduceOp::Sum => e.broadcast(dyk, &xt),
+                 ReduceOp::Max => {
+                     let yk = if *keep { y } else { e.reshape(y, &kept) };
+-                    share_of_max(e, a[0], yk, dyk, axes)
++                    let _ = share_of_max;
++                    let mask = first_max_mask(e, a[0], yk, axes);
++                    let zero = e.konst(0.0, &xt);
++                    let dyb = e.broadcast(dyk, &xt);
++                    e.select(mask, dyb, zero)
+                 }
+             });
+         }
+@@ -489,6 +493,44 @@
+     let share = e.broadcast(share, &wide);
+     let d = e.mul(share, hit);
+     cast(e, d, &xt)
++}
++
++/// A bool mask over `x` that is true at the first index (in row-major order
++/// over `axes`) where `x` equals the reduced maximum `yk`.
++fn first_max_mask(e: &mut Emit, x: NodeId, yk: NodeId, axes: &[usize]) -> NodeId {
++    let xt = e.ty(x);
++    let yb = e.broadcast(yk, &xt);
++    let hit = e.bin(BinaryOp::Eq, x, yb);
++    let pt = TensorType::new(DType::F32, xt.shape.clone());
++    let mut pos = None;
++    let mut stride = 1usize;
++    for &k in axes.iter().rev() {
++        let io = e.typed(Op::Iota { axis: k }, &[], &pt);
++        let term = if stride == 1 {
++            io
++        } else {
++            let s = e.konst(stride as f64, &pt);
++            e.mul(io, s)
++        };
++        pos = Some(match pos {
++            None => term,
++            Some(p) => e.add(p, term),
++        });
++        stride *= xt.shape[k];
++    }
++    let npos = e.neg(pos.unwrap());
++    let none = e.konst(-(stride as f64), &pt);
++    let cand = e.select(hit, npos, none);
++    let first = e.op(
++        Op::Reduce {
++            op: ReduceOp::Max,
++            axes: axes.to_vec(),
++            keep: true,
++        },
++        &[cand],
++    );
++    let firstb = e.broadcast(first, &pt);
++    e.bin(BinaryOp::Eq, npos, firstb)
+ }
+ 
+ /// `y = M x` with the matrix `M` of `Op::DecayMul`. Each gradient is a scan

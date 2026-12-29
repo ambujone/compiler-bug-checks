@@ -1,0 +1,20 @@
+        PASS [   8.597s] frugl-train::split a_split_run_saves_on_its_way
+        PASS [   7.006s] frugl-train::split a_split_says_when_it_rounds_otherwise
+        PASS [  12.212s] frugl-train::split checkpoints_of_two_cards_are_those_of_one
+        PASS [   0.710s] frugl-train::tokens c_step_matches_the_interpreter_on_token_files
+        PASS [   2.473s] frugl-train::train an_optimizer_that_ignores_the_step_number_trains
+        PASS [   0.367s] frugl-train::train c_and_interpreter_samples_match_with_the_portable_gemm
+        PASS [   6.088s] frugl-train::train c_step_with_the_default_gemm_is_close_to_the_interpreter
+        PASS [   0.685s] frugl-train::train c_step_with_the_portable_gemm_matches_the_interpreter_exactly
+        PASS [   0.696s] frugl-train::train compiled_runs_sample_in_place
+        PASS [   0.626s] frugl-train::train compiled_steps_are_kept_in_the_cache
+        PASS [   0.888s] frugl-train::train resuming_from_a_checkpoint_continues_the_run
+        PASS [  36.679s] frugl-train::split the_c_step_trains_on_two_cards_as_on_one
+        PASS [   3.073s] frugl-train::window a_long_reply_is_left_out_without_reading_the_chat_again
+        PASS [  20.556s] frugl-train::window a_conversation_joins_another_around_the_cache
+        PASS [   8.576s] frugl-train::window c_gives_the_bits_of_the_interpreter
+        PASS [   4.751s] frugl-train::window conversations_of_a_recurrent_model_take_turns
+        PASS [   6.330s] frugl-train::window conversations_take_turns_around_the_cache
+        PASS [  28.848s] frugl-train::window a_long_reply_keeps_its_tokens
+────────────
+     Summary [ 482.865s] 129 tests run: 129 passed, 588 skipped

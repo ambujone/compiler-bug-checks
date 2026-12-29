@@ -1,0 +1,20 @@
+1001974 plan stopped 0.000e0 0.000e0 b28 `accumulate.batch` at [768, 772) overlaps b31 `n4` at [768, 769) in k1
+1001975 plan stopped 0.000e0 0.000e0 b15 `accumulate.batch` at [128, 132) overlaps b19 `n4` at [128, 129) in k1
+1001976 plan stopped 0.000e0 0.000e0 b33 `copy.matmul` at [192, 216) overlaps b34 `n26` at [192, 216) in k6
+1001977 plan stopped 0.000e0 0.000e0 b47 `n173` at [1536, 1696) overlaps b61 `n235` at [1536, 1696), which k27 writes before k28 uses b47 `n
+1001978 plan stopped 0.000e0 0.000e0 b39 `n121` at [128, 132) overlaps b40 `n124` at [128, 140) in k25
+1001979 plan stopped 0.000e0 0.000e0 b8 `x0` at [128, 132) overlaps b12 `copy.matmul` at [128, 224) in k1
+1001984 plan stopped 0.000e0 0.000e0 b12 `x1` at [0, 80) overlaps b19 `n54` at [0, 280) in k4
+1001986 plan stopped 0.000e0 0.000e0 b14 `n8` at [0, 192) overlaps b15 `n10` at [0, 2304) in k3
+1001987 plan stopped 0.000e0 0.000e0 b35 `copy.conv2d` at [0, 576) overlaps b38 `n112.filters` at [0, 768) in k9
+1001989 plan stopped 0.000e0 0.000e0 b21 `n48` at [384, 408) overlaps b38 `n93` at [384, 408) in k20
+1001990 plan stopped 0.000e0 0.000e0 b23 `accumulate.batch` at [1024, 1028) overlaps b26 `n4` at [1024, 1025) in k1
+1001991 plan stopped 0.000e0 0.000e0 b18 `n4` at [0, 60) overlaps b19 `n7` at [0, 60) in k1
+1001992 plan stopped 0.000e0 0.000e0 b24 `n85` at [320, 324) overlaps b35 `n117` at [320, 328) in k22
+1001993 plan stopped 0.000e0 0.000e0 b28 `n104` at [1536, 1728) overlaps b29 `n106` at [1536, 2304) in k8
+1001994 plan stopped 0.000e0 0.000e0 b6 `copy.matmul` at [0, 1536) overlaps b7 `n16` at [0, 2560) in k1
+1001995 plan stopped 0.000e0 0.000e0 b11 `copy.conv2d` at [0, 768) overlaps b14 `n19.filters` at [0, 1536) in k2
+1001999 plan stopped 0.000e0 0.000e0 b24 `n40` at [384, 404) overlaps b25 `n42` at [384, 444) in k5
+measured 2000 of 2000 programs from seed 1000000, 1505 differences, 172 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 172.35s

@@ -1,0 +1,20 @@
+        PASS [  11.224s] frugl-train native::tests::rows_that_go_on_get_the_logits_of_all_rows
+        PASS [  11.327s] frugl-train::chat short_conversations_take_a_shorter_step
+        PASS [   1.464s] frugl-train::columns a_computed_pick_names_the_rows_of_its_batch
+        PASS [   1.332s] frugl-train::devices the_budget_counts_the_matmuls_of_a_batch
+        PASS [   1.462s] frugl-train::devices the_budget_holds_on_each_device
+        PASS [   0.139s] frugl-train::from params_missing_from_the_file_start_from_their_init
+        PASS [  15.330s] frugl-train::columns ten_tasks_train_alike_on_every_backend
+        PASS [   0.931s] frugl-train::grams every_batch_reads_its_own_rows
+        PASS [   0.263s] frugl-train::grams every_way_to_run_reads_the_same_rows
+        PASS [   6.693s] frugl-train::pieces a_step_for_short_rows_rounds_as_the_programs_step
+        PASS [  20.468s] frugl-train::full two_gpus_with_waiting_states_give_the_same_bits
+        PASS [   1.165s] frugl-train::profile timed_steps_train_like_the_normal_one
+        PASS [   2.166s] frugl-train::short shorter_steps_read_int8_state
+        PASS [  11.957s] frugl-train::short shorter_steps_run_on_gpus
+        PASS [   2.237s] frugl-train::short shorter_steps_train_like_the_long_one
+        PASS [   0.341s] frugl-train::train an_optimizer_that_ignores_the_step_number_trains
+        PASS [  13.245s] frugl-train::short shorter_steps_run_with_weights_in_host_memory
+        PASS [   6.987s] frugl-train::window queued_steps_leave_the_window_whole
+────────────
+     Summary [  85.953s] 31 tests run: 31 passed, 518 skipped

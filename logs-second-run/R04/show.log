@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID f517ec25-c3d8-4005-9d17-6ee79a0d268f with nextest profile: ci
+    Starting 1 test across 5 binaries (111 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.079s] ccache: scripts/test-ccache.sh
+        FAIL [   0.458s] frugl-codegen-c::c_vs_interp max_and_min_of_nan_zeros_and_infinities
+  stdout ───
+    running 1 test
+    test max_and_min_of_nan_zeros_and_infinities ... FAILED
+    failures:
+    failures:
+        max_and_min_of_nan_zeros_and_infinities
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.44s
+  stderr ───
+    thread 'max_and_min_of_nan_zeros_and_infinities' (1632) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    max_min: tensor 0[9]: own kernels 0 vs C -0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.541s] 1 test run: 0 passed, 1 failed, 111 skipped
+error: test run failed

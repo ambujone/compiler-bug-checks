@@ -1,0 +1,20 @@
+  stderr ───
+    thread 'accumulated_batches_divide_by_a_constant_or_a_count' (20317) panicked at crates/frugl-train/tests/columns.rs:289:25:
+    called `Result::unwrap_err()` on an `Ok` value: ()
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        FAIL [   0.049s] frugl-train::accumulate only_a_sum_over_targets_lets_rows_change_their_batch
+ended at the first wrong number
+  stdout ───
+    running 1 test
+    test only_a_sum_over_targets_lets_rows_change_their_batch ... FAILED
+    failures:
+    failures:
+        only_a_sum_over_targets_lets_rows_change_their_batch
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.03s
+  stderr ───
+    thread 'only_a_sum_over_targets_lets_rows_change_their_batch' (20318) panicked at crates/frugl-autodiff/src/emit.rs:17:33:
+    autodiff built an ill-typed reshape: cannot reshape f32[3,8] to f32[]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.095s] 2 tests run: 0 passed, 2 failed, 32 skipped
+error: test run failed

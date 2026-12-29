@@ -1,0 +1,8 @@
+   Compiling frugl-ir v0.5.15 (S/w3/src/crates/frugl-ir)
+    Finished `test` profile [unoptimized] target(s) in 0.30s
+────────────
+    Starting 0 tests across 1 binary (11 tests skipped)
+────────────
+     Summary [   0.003s] 0 tests run: 0 passed, 11 skipped
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.

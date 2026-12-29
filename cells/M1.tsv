@@ -1,0 +1,22 @@
+a	caught	19 programs, bits, first seed 4
+c-a-1e-5	caught	19 programs, bits, first seed 4
+r-a-1e-5	caught	19 programs, bits, first seed 4
+c-a-1e-3	caught	15 programs, bits, first seed 4
+r-a-1e-3	caught	18 programs, bits, first seed 4
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	2 tests: autoresearch c_gives_the_bits_of_the_interpreter, autoresearch trains_like_autoresearch
+i	caught	2 tests: cuda_vs_interp a_prompt_keeps_the_small_weights_beside_a_large_one, cuda_vs_interp a_prompt_runs_its_attention_as_one_kernel
+j	caught	1 tests: c_vs_interp bf16_f16_and_i8_round_trip_exactly
+h	missed	
+g	missed	
+b	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)

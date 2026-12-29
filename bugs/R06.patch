@@ -1,0 +1,11 @@
+--- a/crates/frugl-codegen-c/src/frugl_rt.h
++++ b/crates/frugl-codegen-c/src/frugl_rt.h
+@@ -123,7 +123,7 @@
+  * widens bf16 values writes no memory, and dropped its call. */
+ #if defined(__GNUC__) && defined(__has_attribute)
+ #if __has_attribute(noipa)
+-#define FRUGL_APART __attribute__((noipa))
++#define FRUGL_APART __attribute__((noinline))
+ #else
+ #define FRUGL_APART __attribute__((noinline))
+ #endif

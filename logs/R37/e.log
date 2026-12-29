@@ -1,0 +1,7 @@
+The code of this check is the same as on the clean main.
+   Compiling frugl-train v0.5.15 (S/w3/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 10.47s
+────────────
+    Starting 0 tests across 1 binary (429 tests skipped)
+────────────
+     Summary [   0.001s] 0 tests run: 0 passed, 429 skipped

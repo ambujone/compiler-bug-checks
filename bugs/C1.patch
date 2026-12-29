@@ -1,0 +1,11 @@
+--- a/crates/frugl-codegen-c/src/emit.rs
++++ b/crates/frugl-codegen-c/src/emit.rs
+@@ -1322,7 +1322,7 @@
+                     }
+                     writeln!(
+                         w,
+-                        "{pad}    ptrdiff_t n{k} = {n} - c{k} < FRUGL_CHUNK ? {n} - c{k} : FRUGL_CHUNK;"
++                        "{pad}    ptrdiff_t n{k} = FRUGL_CHUNK;"
+                     )
+                     .unwrap();
+                     writeln!(

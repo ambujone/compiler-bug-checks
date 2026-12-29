@@ -1,0 +1,20 @@
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 40 filtered out; finished in 0.41s
+  stderr ───
+    thread '<unnamed>' (23634) panicked at crates/frugl-plan/tests/fit.rs:1304:39:
+    S/w3/src/crates/frugl-plan/../../examples/nan/nan.frugl for Cpu: internal error: bad memory plan: b25 `n68` at [48128, 48132) overlaps b
+    This is a mistake in frugl and it stopped before the step ran. Please report it with the program at https://github.com/ambujone/frugl/is
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread '<unnamed>' (23638) panicked at crates/frugl-plan/tests/fit.rs:1304:39:
+    S/w3/src/crates/frugl-plan/../../examples/wine/wine.frugl for Cpu: internal error: bad memory plan: b35 `n129` at [84992, 84996) overlap
+    This is a mistake in frugl and it stopped before the step ran. Please report it with the program at https://github.com/ambujone/frugl/is
+    thread '<unnamed>' (23633) panicked at crates/frugl-plan/tests/fit.rs:1304:39:
+    S/w3/src/crates/frugl-plan/../../examples/muon/muon.frugl for Cpu: internal error: bad memory plan: b85 `copy.matmul` at [0, 16384) over
+    This is a mistake in frugl and it stopped before the step ran. Please report it with the program at https://github.com/ambujone/frugl/is
+    thread '<unnamed>' (23632) panicked at crates/frugl-plan/tests/fit.rs:1304:39:
+    S/w3/src/crates/frugl-plan/../../examples/muon/nanogpt.frugl for Cpu: internal error: bad memory plan: b79 `copy.matmul` at [0, 393216) 
+    This is a mistake in frugl and it stopped before the step ran. Please report it with the program at https://github.com/ambujone/frugl/is
+    thread 'every_example_has_a_plan_that_verifies' (22796) panicked at crates/frugl-plan/tests/fit.rs:1294:5:
+    a scoped thread panicked
+────────────
+     Summary [   0.442s] 1 test run: 0 passed, 1 failed, 82 skipped
+error: test run failed

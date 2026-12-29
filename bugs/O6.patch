@@ -1,0 +1,11 @@
+--- a/crates/frugl-autodiff/src/gather.rs
++++ b/crates/frugl-autodiff/src/gather.rs
+@@ -171,7 +171,7 @@
+             let sum = sum(&mut e, &frugl_ir::grad_sum(&name), g)?;
+             let n = match weights {
+                 Some((_, total)) => e.broadcast(total, &wide),
+-                None => e.konst(o.accumulate as f64, &wide),
++                None => e.konst(1.0, &wide),
+             };
+             let mean = e.div(sum, n);
+             *d = cast(&mut e, mean, &ty);

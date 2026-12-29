@@ -1,0 +1,312 @@
+diff --git a/crates/frugl-codegen-c/tests/differential/main.rs b/crates/frugl-codegen-c/tests/differential/main.rs
+index ab249d4f..4bd37e6b 100644
+--- a/crates/frugl-codegen-c/tests/differential/main.rs
++++ b/crates/frugl-codegen-c/tests/differential/main.rs
+@@ -288,10 +288,19 @@ fn run_c(dir: &Path, native: bool, gemm: &[String], seed: u64) -> Result<Vec<u8>
+         "-pedantic",
+         "-O2",
+     ]);
+-    if native {
++    if native && old("flags") {
++        cc.args(["-ffp-contract=off", "-march=native", "-mprefer-vector-width=256"]);
++    } else if native {
+         cc.args(step_flags());
+     }
+-    cc.args(["m.c", "m_main.c", "-o", "m", "-lm", "-pthread"]);
++    cc.args(gemm).args(["-pthread", "-c"]);
++    let mut driver = Command::new(frugl_codegen_c::CC);
++    driver.current_dir(dir);
++    driver.args(["-std=c99", "-O2", "-pthread", "-c", "m_main.c"]);
++    cc.arg("m.c");
++    let mut link = Command::new(frugl_codegen_c::CC);
++    link.current_dir(dir).args(["m.o", "m_main.o", "-o", "m"]);
++    link.args(gemm).args(["-lm", "-pthread"]);
+     let mut run = Command::new(dir.join("m"));
+     run.current_dir(dir)
+         .args(["-q", "-n", &STEPS.to_string(), "--seed", &seed.to_string()])
+@@ -300,7 +309,12 @@ fn run_c(dir: &Path, native: bool, gemm: &[String], seed: u64) -> Result<Vec<u8>
+     if std::fs::metadata(dir.join("feed.bin")).is_ok_and(|m| m.len() > 0) {
+         run.args(["--feed", "feed.bin"]);
+     }
+-    for (kind, cmd) in [("cc", cc.args(gemm)), ("run", &mut run)] {
++    for (kind, cmd) in [
++        ("cc", &mut cc),
++        ("cc", &mut driver),
++        ("cc", &mut link),
++        ("run", &mut run),
++    ] {
+         let out = cmd.output().unwrap_or_else(|e| panic!("{cmd:?}: {e}"));
+         if !out.status.success() {
+             let text = String::from_utf8_lossy(&out.stderr);
+@@ -644,3 +658,271 @@ fn check_sums(seed: u64, dir: &Path, what: &mut String) -> Result<(), Failure> {
+     }
+     Ok(())
+ }
++
++/// What one comparison of one program gave: its kind, whether the compiler
++/// itself stopped, the largest difference as a multiple of `1 + |b|`, the
++/// largest relative one and a text.
++struct Seen {
++    kind: &'static str,
++    stopped: bool,
++    far: f64,
++    relative: f64,
++    text: String,
++}
++
++/// The largest difference of the values, or `None` if they have the same bits.
++fn gap(
++    kind: &'static str,
++    got: &[Vec<f64>],
++    expect: &[(String, Vec<f64>)],
++    zeros: bool,
++) -> Option<Seen> {
++    let mut seen: Option<Seen> = None;
++    if got.len() != expect.len() {
++        return Some(stopped("shape", "another number of values".into()));
++    }
++    for (c, (what, r)) in got.iter().zip(expect) {
++        for (i, (&a, &b)) in c.iter().zip(r).enumerate() {
++            if run::same(a, b, zeros) {
++                continue;
++            }
++            let off = (a - b).abs();
++            let whole = |x: f64| if x.is_nan() { f64::INFINITY } else { x };
++            let far = whole(off / (1.0 + b.abs()));
++            let relative = match off == 0.0 {
++                true => 0.0,
++                false => whole(off / a.abs().max(b.abs())),
++            };
++            let s = seen.get_or_insert_with(|| Seen {
++                kind,
++                stopped: false,
++                far: 0.0,
++                relative: 0.0,
++                text: format!("{what}[{i}]: {a:e} vs {b:e}"),
++            });
++            s.far = s.far.max(far);
++            s.relative = s.relative.max(relative);
++        }
++    }
++    seen
++}
++
++fn stopped(kind: &'static str, text: String) -> Seen {
++    Seen {
++        kind,
++        stopped: true,
++        far: 0.0,
++        relative: 0.0,
++        text: text.chars().take(400).collect::<String>().replace('\n', " | "),
++    }
++}
++
++fn caught<T>(f: impl FnOnce() -> Result<T, Failure>) -> Result<T, Failure> {
++    catch_unwind(AssertUnwindSafe(f)).unwrap_or_else(|e| {
++        let text = (e.downcast_ref::<String>().cloned())
++            .or_else(|| e.downcast_ref::<&str>().map(|s| s.to_string()));
++        fail("panic", text.unwrap_or_default())
++    })
++}
++
++/// Whether `MEASURE_OLD` asks for the random programs before a test of 24 December:
++/// `flags` is without 3f5aa21f and `narrow` without 9fa21579.
++fn old(what: &str) -> bool {
++    std::env::var("MEASURE_OLD").is_ok_and(|v| v == what)
++}
++
++/// The comparisons of [`check`] on `p`, each apart and with the size of its
++/// difference. `what` picks `gradients`, `values` or `touches`.
++fn measure_one(p: &Program, dir: &Path, what: &str) -> Vec<Seen> {
++    let mut seen = Vec::new();
++    let stop = |f: Failure| stopped(f.kind, f.detail);
++    let mut rng = Rng::seeded(!p.seed);
++    let (mut grad_rng, mut train_rng) = (Rng(rng.next() | 1), Rng(rng.next() | 1));
++    if what == "gradients" {
++        if p.trains
++            && let Err(f) = caught(|| check_gradient(p, &mut grad_rng, &Counts::default()))
++        {
++            seen.push(match f.kind {
++                "gradient" => Seen {
++                    stopped: false,
++                    ..stop(f)
++                },
++                _ => stop(f),
++            });
++        }
++        return seen;
++    }
++    let text = caught(|| match text::parse(&text::print(&p.graph)) {
++        Ok(g) if g == p.graph => p.graph.validate().or_else(|e| fail("validate", format!("{e:?}"))),
++        Ok(_) => fail("text", "the printed program parses to another one"),
++        Err(e) => fail("text", e),
++    });
++    if let Err(f) = text {
++        seen.push(stop(f));
++    }
++    let mut how = String::new();
++    let step = match p.trains {
++        true => caught(|| train(p, &mut train_rng, &mut how)),
++        false => Ok(p.graph.clone()),
++    };
++    let g = match step {
++        Ok(g) => g,
++        Err(f) => return vec![stop(f)],
++    };
++    // The same choices as in `check`.
++    let build = match rng.pick(8) {
++        0 => Build::Plain,
++        1 => Build::Planned(Target::Cpu),
++        2 | 3
++            if !(g.nodes.iter())
++                .any(|n| n.ty.dtype == DType::F16 || matches!(n.op, Op::Conv2d { .. })) =>
++        {
++            Build::Planned(Target::Gpu)
++        }
++        2..=4 => Build::Fit,
++        5 | 6 => Build::Budget(30 + 10 * rng.pick(7) as u64, Allow::default()),
++        _ => {
++            let allow = Allow {
++                activations: rng.of(&[None, Some(DType::BF16), Some(DType::F16)]),
++                optimizer: rng.of(&[None, Some(DType::I8)]),
++            };
++            Build::Budget(30, allow)
++        }
++    };
++    let native = rng.one_in(2);
++    if what == "plans" {
++        seen.extend(caught(|| compile(&g, build)).err().map(stop));
++        return seen;
++    }
++    let (built, kernels, layout) = match caught(|| compile(&g, build)) {
++        Ok(b) => b,
++        Err(f) => {
++            seen.push(stop(f));
++            return seen;
++        }
++    };
++    let rest = caught(|| {
++        let expect = interpret(p, &built)?;
++        let mut feed = Vec::new();
++        for step in 0..STEPS {
++            for i in &built.inputs {
++                push_values(&mut feed, i.ty.dtype, &p.feeds[step][&i.name]);
++            }
++            for s in &built.scalars {
++                push_values(&mut feed, DType::F32, &[scalar(p, &built, &s.name, step)]);
++            }
++        }
++        #[cfg(target_os = "linux")]
++        if what == "touches" {
++            return touches::check(&kernels, &layout, dir, (STEPS, &feed), str::to_string);
++        }
++        let mut given = interpret(p, &g)?;
++        let mut got = expect.clone();
++        let narrow = matches!(build, Build::Budget(_, a) if a != Allow::default());
++        if narrow && old("narrow") {
++            given.clear();
++            got.clear();
++        } else if narrow {
++            let same = |name: &str| {
++                (p.graph.outputs.iter()).any(|o| name == format!("output {} of step 1", o.name))
++            };
++            given.retain(|v| same(&v.0));
++            got.retain(|v| same(&v.0));
++        }
++        let got: Vec<Vec<f64>> = got.into_iter().map(|v| v.1).collect();
++        seen.extend(gap("rewrite", &got, &given, false));
++        let opts = Options {
++            name: "m".into(),
++            emit_main: true,
++            driver_scalars: Vec::new(),
++            split: None,
++        };
++        let src = emit(&kernels, &layout, &opts).or_else(|e| fail("emit", e))?;
++        for (file, text) in &src.files {
++            std::fs::write(dir.join(file), text).unwrap();
++        }
++        std::fs::write(dir.join("feed.bin"), &feed).unwrap();
++        let portable = ["-DFRUGL_GEMM_PORTABLE".to_string()];
++        let dump = run_c(dir, native, &portable, p.seed)?;
++        seen.extend(gap("bits", &parse_dump(&kernels, &dump, STEPS), &expect, false));
++        let (own, done) =
++            own::own_dump((&kernels, &layout), &dump, &feed, STEPS, rng.of(&[1, 2, 4]));
++        done.or_else(|e| run::fail("own", format!("{e:?}")))?;
++        seen.extend(gap("own", &parse_dump(&kernels, &own, STEPS), &expect, false));
++        static BLAS: OnceLock<Option<GemmLib>> = OnceLock::new();
++        let products = (built.nodes.iter())
++            .any(|n| matches!(n.op, Op::MatMul { .. } | Op::MatMulAdd { .. }));
++        if p.exact
++            && products
++            && let Some(lib) = BLAS.get_or_init(cblas)
++            && sums_are_exact(p, &built)
++        {
++            let dump = run_c(dir, native, &lib.flags(), p.seed)?;
++            seen.extend(gap("blas", &parse_dump(&kernels, &dump, STEPS), &expect, true));
++        }
++        Ok(())
++    });
++    if let Err(f) = rest {
++        let wrong = matches!(f.kind, "touches" | "race");
++        seen.push(Seen {
++            stopped: !wrong,
++            ..stop(f)
++        });
++    }
++    seen
++}
++
++/// `MEASURE` is `gradients`, `values`, `plans` or `touches`, `MEASURE_FROM` and
++/// `MEASURE_COUNT` the seeds and `MEASURE_THREADS` the threads. Prints a line for
++/// each difference: seed, kind, stopped or wrong, the two sizes and a text. With
++/// `MEASURE_STOP=1` it ends when it has seen what decides the cells: a wrong
++/// gradient, or a value that is off by more than 1e-3.
++#[test]
++#[ignore = "for scripts/run.py"]
++fn measure() {
++    let var = |name: &str| std::env::var(name).unwrap_or_else(|_| panic!("{name} is not set"));
++    let number = |name: &str| var(name).parse::<u64>().unwrap();
++    let what = var("MEASURE");
++    let (from, count) = (number("MEASURE_FROM"), number("MEASURE_COUNT"));
++    let stop = number("MEASURE_STOP") == 1;
++    let (next, done) = (AtomicU64::new(from), AtomicU64::new(0));
++    let enough = AtomicBool::new(false);
++    let lines = Mutex::new(Vec::new());
++    std::panic::set_hook(Box::new(|_| {}));
++    let start = Instant::now();
++    let work = || {
++        let dir = frugl_codegen_c::new_temp_dir("frugl-measure").unwrap();
++        while !enough.load(Ordering::Relaxed) {
++            let seed = next.fetch_add(1, Ordering::Relaxed);
++            if seed >= from + count {
++                break;
++            }
++            let all = match caught(|| Ok(generate(seed))) {
++                Ok(p) => measure_one(&p, &dir, &what),
++                Err(f) => vec![stopped("generate", f.detail)],
++            };
++            done.fetch_add(1, Ordering::Relaxed);
++            for s in all {
++                if !s.stopped && (what != "values" || s.far > 1e-3) {
++                    enough.fetch_or(stop, Ordering::Relaxed);
++                }
++                let class = if s.stopped { "stopped" } else { "wrong" };
++                let line = format!(
++                    "{seed} {} {class} {:.3e} {:.3e} {}",
++                    s.kind, s.far, s.relative, s.text
++                );
++                println!("{line}");
++                lines.lock().unwrap().push(line);
++            }
++        }
++        std::fs::remove_dir_all(&dir).unwrap();
++    };
++    let threads = number("MEASURE_THREADS");
++    std::thread::scope(|s| (0..threads).for_each(|_| _ = s.spawn(work)));
++    println!(
++        "measured {} of {count} programs from seed {from}, {} differences, {:.0} s",
++        done.load(Ordering::Relaxed),
++        lines.lock().unwrap().len(),
++        start.elapsed().as_secs_f64()
++    );
++}

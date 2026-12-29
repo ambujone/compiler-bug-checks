@@ -1,0 +1,20 @@
+info: experimental features enabled: setup-scripts
+   Compiling frugl-sched v0.5.15 (/w/src/crates/frugl-sched)
+   Compiling frugl-codegen-c v0.5.15 (/w/src/crates/frugl-codegen-c)
+   Compiling frugl-kernels v0.5.15 (/w/src/crates/frugl-kernels)
+   Compiling frugl-plan v0.5.15 (/w/src/crates/frugl-plan)
+   Compiling frugl-codegen-metal v0.5.15 (/w/src/crates/frugl-codegen-metal)
+   Compiling frugl-codegen-cuda v0.5.15 (/w/src/crates/frugl-codegen-cuda)
+   Compiling frugl-codegen-wgsl v0.5.15 (/w/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 7.36s
+────────────
+ Nextest run ID 55dee6f4-a745-4733-87db-a7b1a7eff5d2 with nextest profile: ci
+    Starting 3 tests across 4 binaries (21 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.060s] ccache: scripts/test-ccache.sh
+        PASS [   6.528s] frugl-train::to_torch every_builtin_agrees_with_pytorch
+        PASS [   7.859s] frugl-train::autoresearch trains_like_autoresearch
+        PASS [  35.708s] frugl-train::to_torch examples_agree_with_pytorch
+────────────
+     Summary [  35.769s] 3 tests run: 3 passed, 21 skipped

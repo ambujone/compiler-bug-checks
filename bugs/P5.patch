@@ -1,0 +1,10 @@
+--- a/crates/frugl-plan/src/inplace.rs
++++ b/crates/frugl-plan/src/inplace.rs
+@@ -271,7 +271,6 @@
+             let same = |s: &&frugl_sched::Store| {
+                 s.access.buf == copy.src
+                     && a.index.is_none()
+-                    && a.strides == s.access.strides
+                     && a.offset == s.access.offset + copy.shift
+             };
+             if stored || !pass.stores.iter().any(|s| same(&s)) {

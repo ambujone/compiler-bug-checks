@@ -1,0 +1,20 @@
+error: test run failed
+info: experimental features enabled: setup-scripts
+   Compiling frugl-sched v0.5.15 (/w/src/crates/frugl-sched)
+   Compiling frugl-image v0.5.15 (/w/src/crates/frugl-image)
+   Compiling frugl-codegen-c v0.5.15 (/w/src/crates/frugl-codegen-c)
+   Compiling frugl-kernels v0.5.15 (/w/src/crates/frugl-kernels)
+   Compiling frugl-plan v0.5.15 (/w/src/crates/frugl-plan)
+   Compiling frugl-codegen-metal v0.5.15 (/w/src/crates/frugl-codegen-metal)
+   Compiling frugl-codegen-wgsl v0.5.15 (/w/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-cuda v0.5.15 (/w/src/crates/frugl-codegen-cuda)
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 29.36s
+────────────
+ Nextest run ID a7ad00ab-14f5-4e57-9eb2-eefe617f8acd with nextest profile: ci
+    Starting 1 test across 2 binaries (3 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.081s] ccache: scripts/test-ccache.sh
+        PASS [  10.068s] frugl-train::to_torch every_builtin_agrees_with_pytorch
+────────────
+     Summary [  10.150s] 1 test run: 1 passed, 3 skipped

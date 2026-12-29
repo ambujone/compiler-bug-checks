@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID 5c64f356-7728-45e8-96e5-fbd7655559e3 with nextest profile: ci
+    Starting 1 test across 2 binaries (33 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.050s] ccache: scripts/test-ccache.sh
+        FAIL [   0.028s] frugl-train::accumulate only_the_sum_of_a_mask_weighs_a_batch
+  stdout ───
+    running 1 test
+    test only_the_sum_of_a_mask_weighs_a_batch ... FAILED
+    failures:
+    failures:
+        only_the_sum_of_a_mask_weighs_a_batch
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.02s
+  stderr ───
+    thread 'only_the_sum_of_a_mask_weighs_a_batch' (1903) panicked at crates/frugl-train/tests/accumulate.rs:448:67:
+    sum(cross_entropy(forward(model, batch.idx), batch.tgt, classes = V) * batch.mask) / sum(batch.adv);
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.080s] 1 test run: 0 passed, 1 failed, 33 skipped
+error: test run failed

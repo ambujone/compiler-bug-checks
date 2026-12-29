@@ -1,0 +1,20 @@
+    failures:
+        experts_and_recurrent_layers_read_host_memory
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 48 filtered out; finished in 25.03s
+  stderr ───
+    thread 'experts_and_recurrent_layers_read_host_memory' (7091) panicked at crates/frugl-train/tests/cuda.rs:1417:5:
+    [Log { step: 1, loss: 3.452039957046509, tokens: 16, val: None, sample: None, grpo: None }, Log { step: 2, loss: 3.502964735031128, toke
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   9.438s] frugl-train::cuda fitted_steps_run_as_planned_and_give_the_same_bits
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.009s] frugl-train::cuda gpt_3m_is_close_to_c
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [  24.500s] frugl-train::cuda f16_matmuls_on_two_devices_train_as_on_one
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [ 135.703s] 21/41 tests run: 18 passed, 3 failed, 918 skipped
+warning: 20/41 tests were not run due to signal
+error: test run failed

@@ -1,0 +1,11 @@
+--- a/crates/frugl-codegen-c/src/emit.rs
++++ b/crates/frugl-codegen-c/src/emit.rs
+@@ -1111,7 +1111,7 @@
+                 0 => self.addr(b),
+                 n => self.addr(b) + (n * dtype.size()) as u64,
+             };
+-            let Some(start) = group(b) else {
++            let Some(start) = group(b).filter(|_| false) else {
+                 params.push(format!("{q}{ty} *restrict b{k}"));
+                 args.push(format!("({q}{ty} *)({})", self.at(at, first)));
+                 continue;

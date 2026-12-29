@@ -1,0 +1,20 @@
+1001660 plan stopped 0.000e0 0.000e0 k5 `mul f32[5]` reads other values than in the schedule
+1001663 plan stopped 0.000e0 0.000e0 k11 `mul f32[6,4]` reads other values than in the schedule
+1001674 plan stopped 0.000e0 0.000e0 k42 `reduce_sum f32[]` reads other values than in the schedule
+1001675 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+1001687 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+1001709 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+1001717 plan stopped 0.000e0 0.000e0 k2 `mul f32[2,1]` reads other values than in the schedule
+1001735 plan stopped 0.000e0 0.000e0 k18 `mul f32[1]` reads other values than in the schedule
+1001766 plan stopped 0.000e0 0.000e0 k16 `mul f32[1]` reads other values than in the schedule
+1001786 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+1001821 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+1001834 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+1001872 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+1001910 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+1001932 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+1001956 plan stopped 0.000e0 0.000e0 k8 `mul f32[3]` reads other values than in the schedule
+1001958 plan stopped 0.000e0 0.000e0 k49 `le+mul+where+le+where+add f32[2,9,1,2]` reads other values than in the schedule
+1001967 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+1001970 plan stopped 0.000e0 0.000e0 k61 `mul+rsqrt+mul+mul+rsqrt+div+mul+mul+mul+mul+add+mul+add+neg+mul+add+cast f16[6,1]` reads other val
+332 of 2000 seeds reach the changed code (reach.tsv)

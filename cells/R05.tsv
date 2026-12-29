@@ -1,0 +1,31 @@
+show	shown	bad_index_fails_the_step: caught
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	caught	6 tests: cuda_vs_interp a_scalar_in_two_passes_is_updated_once, cuda_vs_interp attention_over_a_kv_cache, cuda_vs_interp attention_over_an_f16_kv_cache
+j	missed	
+b	not run	no time left: 2000 programs compile again for this bug
+c-b-1e-5	not run	no time left: 2000 programs compile again for this bug
+r-b-1e-5	not run	no time left: 2000 programs compile again for this bug
+c-b-1e-3	not run	no time left: 2000 programs compile again for this bug
+r-b-1e-3	not run	no time left: 2000 programs compile again for this bug
+d	missed	
+d-a	missed	
+d-b	missed	
+e	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+g	missed	
+h	missed	
+i	caught	1 tests: cuda_vs_interp a_scalar_in_two_passes_is_updated_once
+j	missed	

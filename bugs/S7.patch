@@ -1,0 +1,10 @@
+--- a/crates/frugl-sched/src/schedule.rs
++++ b/crates/frugl-sched/src/schedule.rs
+@@ -3524,7 +3524,6 @@
+ /// of `C` is still the product of the same row of `A` and column of `B`.
+ fn fold_batch(g: &mut Gemm) {
+     if g.batch > 1
+-        && !g.ta
+         && g.pick.is_none()
+         && g.b.batch_stride == 0
+         && g.a.batch_stride == g.m * g.a.ld

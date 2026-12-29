@@ -1,0 +1,15 @@
+--- a/crates/frugl-sched/src/schedule.rs
++++ b/crates/frugl-sched/src/schedule.rs
+@@ -3117,10 +3117,11 @@
+                 (buf, 0, 1)
+             }
+         };
++        let _ = stride;
+         Pick {
+             buf,
+             offset,
+-            stride,
++            stride: 0,
+             bound,
+             among: bound,
+         }

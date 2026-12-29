@@ -1,0 +1,4 @@
+/tmp/tmp.gACDTMCrnp/out: 1 kernels, persistent 134400 bytes, transient 12288 bytes
+build: cc -std=c99 -O2 -ffp-contract=off -fno-math-errno -fno-trapping-math -fno-builtin-powf mm.c mm_main.c -o mm -lm -pthread -DFRUGL_GEMM_CBLAS -DFRUGL_CBLAS_OPENBLAS -lopenblas
+one.bin two.bin differ: char 134401, line 464
+other bits: 2473 bytes differ

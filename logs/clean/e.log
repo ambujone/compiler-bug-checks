@@ -1,0 +1,20 @@
+        PASS [  25.480s] frugl-train::qwen3_5_images pictures_give_what_transformers_computes
+        PASS [   8.027s] frugl-train::qwen4_moe logits_and_greedy_tokens_match_transformers
+        PASS [   4.825s] frugl-train::qwen4_moe loss_and_gradients_match_transformers
+        PASS [   1.900s] frugl-train::qwen4_moe prompts_are_sampled_one_after_another
+        PASS [   0.011s] frugl-train::qwen4_moe quantized_files_have_the_same_program
+        PASS [  48.025s] frugl-train::qwen3_5_images ten_steps_with_pictures_match_transformers
+        PASS [  47.682s] frugl-train::qwen4_moe experts_that_come_to_the_gpu_change_no_logit
+        PASS [  16.316s] frugl-train::to_torch new_programs_agree_with_pytorch
+        PASS [   0.049s] frugl-train::wine a_change_shows_in_the_losses
+        PASS [  25.017s] frugl-train::to_torch every_builtin_agrees_with_pytorch
+        PASS [   1.779s] frugl-train::wine trains_like_pytorch
+        PASS [   3.059s] frugl-train::zaya loss_and_gradients_match_transformers
+        PASS [   0.057s] frugl-train::zaya q4_leaves_the_router_alone
+        PASS [   0.024s] frugl-train::zaya the_config_gives_the_choices_of_frugl_new
+        PASS [   4.682s] frugl-train::zaya logits_and_greedy_tokens_match_transformers
+        SLOW [> 60.000s] frugl-train::qwen4_moe grams_train_on_two_devices_as_on_one
+        PASS [  64.233s] frugl-train::qwen4_moe grams_train_on_two_devices_as_on_one
+        PASS [  40.680s] frugl-train::to_torch examples_agree_with_pytorch
+────────────
+     Summary [ 349.495s] 116 tests run: 116 passed (1 slow), 843 skipped

@@ -1,0 +1,17 @@
+────────────
+    Starting 2 tests across 78 binaries (957 tests skipped)
+        FAIL [   0.042s] frugl-train::accumulate only_the_sum_of_a_mask_weighs_a_batch
+  stdout ───
+    running 1 test
+    test only_the_sum_of_a_mask_weighs_a_batch ... FAILED
+    failures:
+    failures:
+        only_the_sum_of_a_mask_weighs_a_batch
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.03s
+  stderr ───
+    thread 'only_the_sum_of_a_mask_weighs_a_batch' (28645) panicked at crates/frugl-train/tests/accumulate.rs:448:67:
+    sum(cross_entropy(forward(model, batch.idx), batch.tgt, classes = V) * batch.mask) / sum(batch.adv);
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.149s] 2 tests run: 1 passed, 1 failed, 957 skipped
+error: test run failed

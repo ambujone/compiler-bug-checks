@@ -1,0 +1,33 @@
+show	shown	an_updated_param_is_an_output_too: error
+a	error	3 programs, panic+plan, first seed 1
+c-a-1e-5	error	3 programs, panic+plan, first seed 1
+r-a-1e-5	error	3 programs, panic+plan, first seed 1
+c-a-1e-3	error	3 programs, panic+plan, first seed 1
+r-a-1e-3	error	3 programs, panic+plan, first seed 1
+d-a	missed	
+d-b	missed	
+d	missed	
+g	caught	58 programs, plan, first seed 1
+h	error	3 programs, panic+plan, first seed 1
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	missed	
+j	error	6 tests: plan a_state_that_keeps_its_value_is_taken, split a_split_run_tells_that_its_params_are_nan, split a_split_says_when_it_rounds_otherwise
+b	error	119 programs, panic+plan, first seed 1000011
+c-b-1e-5	error	119 programs, panic+plan, first seed 1000011
+r-b-1e-5	error	119 programs, panic+plan, first seed 1000011
+c-b-1e-3	error	119 programs, panic+plan, first seed 1000011
+r-b-1e-3	error	119 programs, panic+plan, first seed 1000011
+h	error	3 programs, panic+plan, first seed 1
+g	caught	58 programs, plan, first seed 1
+d	missed	
+d-a	missed	
+d-b	missed	
+e	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+g	caught	58 programs, plan, first seed 1
+h	error	3 programs, panic+plan, first seed 1
+i	missed	
+j	error	6 tests: plan a_state_that_keeps_its_value_is_taken, split a_split_run_tells_that_its_params_are_nan, split a_split_says_when_it_rounds_otherwise

@@ -1,0 +1,728 @@
+diff --git a/crates/frugl-autodiff/src/gather.rs b/crates/frugl-autodiff/src/gather.rs
+index b403874f..5e88003f 100644
+--- a/crates/frugl-autodiff/src/gather.rs
++++ b/crates/frugl-autodiff/src/gather.rs
+@@ -117,7 +117,7 @@ pub(crate) fn gather(
+             let old = e.op(Op::State(acc), &[]);
+             let zero = e.konst(0.0, &ty);
+             let later = e.broadcast(later, &ty.with_dtype(DType::Bool));
+-            let kept = e.select(later, old, zero);
++            frugl_ir::probe("O5");let kept = e.select(later, old, zero);
+             let sum = e.add(kept, x);
+             e.g.add_update(Persistent::State(acc), sum);
+             Ok(sum)
+@@ -128,7 +128,7 @@ pub(crate) fn gather(
+         let out = out.expect("the loss has a gradient");
+         let mut weights = None;
+         if let Some(t) = divisor(e.g, e.g.outputs[out].node)? {
+-            let value = e.g.outputs[out].node;
++            frugl_ir::probe("O7");let value = e.g.outputs[out].node;
+             let ty = e.ty(value);
+             let d = e.reshape(t.count, &TensorType::scalar(e.ty(t.count).dtype));
+             let mut d = cast(&mut e, d, &f32s);
+@@ -171,7 +171,7 @@ pub(crate) fn gather(
+             let sum = sum(&mut e, &frugl_ir::grad_sum(&name), g)?;
+             let n = match weights {
+                 Some((_, total)) => e.broadcast(total, &wide),
+-                None => e.konst(o.accumulate as f64, &wide),
++                None => {frugl_ir::probe("O6"); e.konst(o.accumulate as f64, &wide) }
+             };
+             let mean = e.div(sum, n);
+             *d = cast(&mut e, mean, &ty);
+@@ -192,7 +192,7 @@ pub(crate) fn gather(
+         let max = e.konst(max, &f32s);
+         let coef = e.div(max, den);
+         let one = e.konst(1.0, &f32s);
+-        let scale = e.bin(BinaryOp::Min, coef, one);
++        frugl_ir::probe("O4");let scale = e.bin(BinaryOp::Min, coef, one);
+         for (d, &(p, _)) in ds.iter_mut().zip(&step.grads) {
+             let ty = e.ty(*d);
+             let name = e.g.params[p as usize].name.clone();
+@@ -415,7 +415,10 @@ pub fn sums_targets(g: &Graph, loss: &str) -> bool {
+                 },
+                 &[a],
+             ) => a,
+-            // Also a sum that is broadcast, which meets numbers of other rows.
++            (Op::Broadcast, _) => {
++                frugl_ir::probe("R24");
++                return false;
++            }
+             _ => return false,
+         };
+     }
+@@ -496,6 +499,12 @@ fn divisor(g: &Graph, loss: NodeId) -> Result<Option<Targets>, AdError> {
+                     _ if factor && batch(a) && is_whole(g, a) => {}
+                     Some(t) => found.push(t),
+                     // Such as numbers of the batch scaled by their largest.
++                    None if {
++                        frugl_ir::probe("R21");
++                        frugl_ir::probe("R22");
++                        frugl_ir::probe("R23");
++                        false
++                    } => {}
+                     None if factor && !columns => todo.push((a, true)),
+                     None if columns => {
+                         return Err(AdError::new(
+diff --git a/crates/frugl-autodiff/src/optim.rs b/crates/frugl-autodiff/src/optim.rs
+index 148f9607..640e9ce0 100644
+--- a/crates/frugl-autodiff/src/optim.rs
++++ b/crates/frugl-autodiff/src/optim.rs
+@@ -107,7 +107,7 @@ pub fn build_step(fwd: &Graph, loss: &str, opt: Optimizer) -> Result<Step, AdErr
+                 let (mv, vv) = (e.op(Op::State(m), &[]), e.op(Op::State(v), &[]));
+                 let m2 = lerp(&mut e, beta1, mv, d);
+                 let d2 = e.mul(d, d);
+-                let v2 = lerp(&mut e, beta2, vv, d2);
++                frugl_ir::probe("O1");frugl_ir::probe("O2");let v2 = lerp(&mut e, beta2, vv, d2);
+                 e.g.add_update(Persistent::State(m), m2);
+                 e.g.add_update(Persistent::State(v), v2);
+                 let bc1 = splat(&mut e, bc1, &ty);
+@@ -122,7 +122,7 @@ pub fn build_step(fwd: &Graph, loss: &str, opt: Optimizer) -> Result<Step, AdErr
+                     s
+                 } else {
+                     let wd = e.konst(weight_decay, &ty);
+-                    let decay = e.mul(wd, pv);
++                    frugl_ir::probe("O3");let decay = e.mul(wd, pv);
+                     e.add(s, decay)
+                 }
+             }
+diff --git a/crates/frugl-autodiff/src/rules.rs b/crates/frugl-autodiff/src/rules.rs
+index 281b7380..f188a90f 100644
+--- a/crates/frugl-autodiff/src/rules.rs
++++ b/crates/frugl-autodiff/src/rules.rs
+@@ -91,6 +91,7 @@ pub(crate) fn vjp(
+             for (k, &p) in perm.iter().enumerate() {
+                 inv[p] = k;
+             }
++            if inv != *perm {frugl_ir::probe("A2");}
+             out[0] = Some(e.op(Op::Permute(inv), &[dy]));
+         }
+         Op::Broadcast => {
+@@ -130,7 +131,7 @@ pub(crate) fn vjp(
+                 ReduceOp::Sum => e.broadcast(dyk, &xt),
+                 ReduceOp::Max => {
+                     let yk = if *keep { y } else { e.reshape(y, &kept) };
+-                    share_of_max(e, a[0], yk, dyk, axes)
++                    frugl_ir::probe("R16");share_of_max(e, a[0], yk, dyk, axes)
+                 }
+             });
+         }
+@@ -155,6 +156,7 @@ pub(crate) fn vjp(
+                 fill: 0.0,
+                 window: *window,
+             };
++            if window.is_some() {frugl_ir::probe("A8");}
+             out[0] = Some(e.op(op, &[dy]))
+         }
+         Op::SoftmaxXent { classes } => {
+@@ -163,7 +165,7 @@ pub(crate) fn vjp(
+         }
+         // The op is linear in `x`, so its gradient is the same op on `dy`:
+         // the same seeds and step make the same mask again.
+-        Op::Dropout { .. } => out[0] = Some(e.op(n.op.clone(), &[dy, a[1], a[2]])),
++        Op::Dropout { .. } => {frugl_ir::probe("A7"); out[0] = Some(e.op(n.op.clone(), &[dy, a[1], a[2]])) }
+         Op::Random { .. } | Op::StopGradient => {}
+         Op::DecayMul { reverse } => decay_mul(e, a, *reverse, y, dy, want, &mut out),
+         Op::DecaySolve { reverse } => decay_solve(e, a, *reverse, y, dy, want, &mut out),
+@@ -238,7 +240,7 @@ fn unary(e: &mut Emit, u: UnaryOp, x: NodeId, y: NodeId, dy: NodeId) -> NodeId {
+         // mean of squares, where the chain rule would give inf * 0 = NaN for
+         // a param whose gradients were all 0. Dividing by inf there keeps
+         // the derivatives of this rule finite too.
+-        UnaryOp::Sqrt => {
++        UnaryOp::Sqrt => {frugl_ir::probe("R13");
+             let two = e.konst_like(2.0, y);
+             let d = e.mul(y, two);
+             let zero = e.konst_like(0.0, y);
+@@ -261,7 +263,7 @@ fn unary(e: &mut Emit, u: UnaryOp, x: NodeId, y: NodeId, dy: NodeId) -> NodeId {
+             e.neg(d)
+         }
+         // d/dx tanh(x) = 1 - y^2
+-        UnaryOp::Tanh => {
++        UnaryOp::Tanh => {frugl_ir::probe("A1");
+             let one = e.konst_like(1.0, y);
+             let y2 = e.mul(y, y);
+             let s = e.sub(one, y2);
+@@ -324,7 +326,7 @@ fn binary(
+         // half to each, as in PyTorch. `y == z` also holds when only `x` is
+         // NaN. If both are, `x` gets the gradient.
+         BinaryOp::Max | BinaryOp::Min => {
+-            let tie = e.bin(BinaryOp::Eq, x, z);
++            frugl_ir::probe("R15");frugl_ir::probe("A4");let tie = e.bin(BinaryOp::Eq, x, z);
+             let took_z = e.bin(BinaryOp::Eq, y, z);
+             let zero = e.konst_like(0.0, dy);
+             let half = e.konst_like(0.5, dy);
+@@ -349,7 +351,7 @@ fn binary(
+                 let d = e.mul(dy, s);
+                 out[0] = Some(match e.g.node(z).op {
+                     Op::Const(c) if c != 0.0 => d,
+-                    _ => {
++                    _ => {frugl_ir::probe("R12");
+                         let zero = e.konst_like(0.0, z);
+                         let flat = e.bin(BinaryOp::Eq, z, zero);
+                         e.select(flat, zero, d)
+@@ -362,7 +364,7 @@ fn binary(
+                 let zero = e.konst_like(0.0, x);
+                 let l = e.un(UnaryOp::Log, x);
+                 let s = e.mul(y, l);
+-                let grows = e.bin(BinaryOp::Ge, z, zero);
++                frugl_ir::probe("R14");let grows = e.bin(BinaryOp::Ge, z, zero);
+                 let at_zero = e.select(grows, zero, s);
+                 let none = e.bin(BinaryOp::Eq, x, zero);
+                 let s = e.select(none, at_zero, s);
+@@ -523,7 +525,7 @@ fn decay_mul(
+             // what they wrote themselves.
+             let read = dot(e, dy, y);
+             let wrote = dot(e, x, dx);
+-            let own = e.sub(read, wrote);
++            frugl_ir::probe("A6");let own = e.sub(read, wrote);
+             out[3] = Some(sum_from(e, own, reverse));
+         }
+     }
+@@ -654,6 +656,7 @@ fn matmul(
+         out[0] = Some(sum_batch(e, d, &at, batch));
+     }
+     if want[1] {
++        if ta {frugl_ir::probe("A3");}
+         out[1] = Some(if bt.rank() == 2 && batch > 0 && !ta {
+             // Shared b with row-major a: fold the batch into the rows of one
+             // product instead of summing per-batch products.
+diff --git a/crates/frugl-autodiff/src/sweep.rs b/crates/frugl-autodiff/src/sweep.rs
+index 6a6f4969..7a019e9e 100644
+--- a/crates/frugl-autodiff/src/sweep.rs
++++ b/crates/frugl-autodiff/src/sweep.rs
+@@ -194,7 +194,7 @@ fn sweep(
+ fn accumulate(g: &mut Graph, origin: Origin, acc: Option<NodeId>, d: NodeId) -> NodeId {
+     match acc {
+         None => d,
+-        Some(p) => Emit { g, origin }.add(p, d),
++        Some(p) => {frugl_ir::probe("A5"); Emit { g, origin }.add(p, d) }
+     }
+ }
+ 
+diff --git a/crates/frugl-codegen-c/src/emit.rs b/crates/frugl-codegen-c/src/emit.rs
+index a44cffa1..1e5b2879 100644
+--- a/crates/frugl-codegen-c/src/emit.rs
++++ b/crates/frugl-codegen-c/src/emit.rs
+@@ -1116,7 +1116,7 @@ impl<'a> Model<'a> {
+                 args.push(format!("({q}{ty} *)({})", self.at(at, first)));
+                 continue;
+             };
+-            let j = groups.iter().position(|&g| g == start).unwrap_or_else(|| {
++            frugl_ir::probe("C3");let j = groups.iter().position(|&g| g == start).unwrap_or_else(|| {
+                 params.push(format!("uint8_t *g{}", groups.len()));
+                 args.push(self.at(at, start));
+                 groups.push(start);
+@@ -1317,6 +1317,7 @@ impl<'a> Model<'a> {
+                         "{pad}for (ptrdiff_t c{k} = 0; c{k} < {hi}; c{k} += FRUGL_CHUNK) {{"
+                     )
+                     .unwrap();
++                    frugl_ir::probe("C1");
+                     for red in &pass.reductions {
+                         writeln!(w, "{pad}    float t{}[FRUGL_CHUNK];", red.acc.0).unwrap();
+                     }
+@@ -1920,7 +1921,7 @@ fn few_rows(g: &Gemm) -> bool {
+ fn reduce(red: &Reduction, value: &str) -> String {
+     let a = red.acc.0;
+     match red.op {
+-        ReduceOp::Sum if red.wide => format!("w{a} = w{a} + (double){value};"),
++        ReduceOp::Sum if red.wide => {frugl_ir::probe("C5"); format!("w{a} = w{a} + (double){value};") }
+         ReduceOp::Sum => format!("r{a} = r{a} + {value};"),
+         ReduceOp::Max => format!("r{a} = frugl_topf(r{a}, {value});"),
+     }
+@@ -2034,7 +2035,7 @@ fn joined_outer(l: &LoopNest) -> Vec<usize> {
+ fn joined(l: &LoopNest) -> LoopNest {
+     let (n, mut l) = (joinable(l), l.clone());
+     l.outer = joined_outer(&l);
+-    let at = l.outer.len() - 1;
++    frugl_ir::probe("C2");let at = l.outer.len() - 1;
+     for a in l.passes.iter_mut().flat_map(|p| p.accesses_mut()) {
+         a.strides.drain(at..at + n - 1);
+     }
+diff --git a/crates/frugl-codegen-c/src/expr.rs b/crates/frugl-codegen-c/src/expr.rs
+index 6738061a..93c7138f 100644
+--- a/crates/frugl-codegen-c/src/expr.rs
++++ b/crates/frugl-codegen-c/src/expr.rs
+@@ -34,7 +34,7 @@ pub fn literal(v: f64, d: DType) -> String {
+         DType::F32 if f.is_nan() => "NAN".into(),
+         DType::F32 if f.is_infinite() => if f > 0.0 { "INFINITY" } else { "-INFINITY" }.into(),
+         DType::F32 => format!("{f:?}f"),
+-        DType::I32 => match v as i32 {
++        DType::I32 => match { if v as i32 != f as i32 {frugl_ir::probe("R35");} v as i32 } {
+             i32::MIN => "INT32_MIN".into(),
+             i => i.to_string(),
+         },
+@@ -168,8 +168,8 @@ pub fn inst(
+ pub fn store(d: DType, r: Reg) -> String {
+     match d {
+         DType::Bool => format!("(uint8_t)r{}", r.0),
+-        DType::BF16 => format!("frugl_bf16_store(r{})", r.0),
+-        DType::F16 => format!("frugl_f16_store(r{})", r.0),
++        DType::BF16 => {frugl_ir::probe("M1"); format!("frugl_bf16_store(r{})", r.0) }
++        DType::F16 => {frugl_ir::probe("M1"); format!("frugl_f16_store(r{})", r.0) }
+         DType::I8 => format!("frugl_i8_store(r{})", r.0),
+         _ => format!("r{}", r.0),
+     }
+diff --git a/crates/frugl-codegen-c/src/frugl_rt.h b/crates/frugl-codegen-c/src/frugl_rt.h
+index a71b036f..3bd13f82 100644
+--- a/crates/frugl-codegen-c/src/frugl_rt.h
++++ b/crates/frugl-codegen-c/src/frugl_rt.h
+@@ -74,6 +74,29 @@
+ #define FRUGL_CHUNK 1
+ #endif
+ 
++#if !defined(FRUGL_PROBE)
++#include <stdio.h>
++#include <stdlib.h>
++static __attribute__((unused, noinline, cold)) void frugl_probe(const char *id)
++{
++    const char *d = getenv("PROBE_DIR"), *b = getenv("NEXTEST_BINARY_ID"), *t = getenv("NEXTEST_TEST_NAME");
++    char path[1024], *p;
++    FILE *f;
++    int n;
++    if (!d || !b || !t)
++        return;
++    n = snprintf(path, sizeof path, "%s/%s@", d, id);
++    snprintf(path + n, sizeof path - (size_t)n, "%s@%s", b, t);
++    for (p = path + n; *p; p++)
++        if (*p == '/')
++            *p = '+';
++    f = fopen(path, "w");
++    if (f)
++        fclose(f);
++}
++#define FRUGL_PROBE(id) do { static int seen_; if (!seen_) { seen_ = 1; frugl_probe(id); } } while (0)
++#endif
++
+ #if !defined(FRUGL_NO_THREADS) && defined(__GNUC__) &&                                             \
+     (defined(__unix__) || defined(__APPLE__) || defined(__MINGW32__))
+ #define FRUGL_POOL_THREADS 1
+@@ -424,6 +447,8 @@ FRUGL_FN uint16_t frugl_bf16_store(float x)
+     uint32_t u = frugl_bits(x);
+     if (x != x)
+         return (uint16_t)((u >> 16) | 0x40);
++    if ((u + 0x7FFF + ((u >> 16) & 1)) >> 16 != (u + 0x8000) >> 16)
++        FRUGL_PROBE("M3");
+     return (uint16_t)((u + 0x7FFF + ((u >> 16) & 1)) >> 16);
+ }
+ 
+@@ -517,6 +542,7 @@ FRUGL_FN float frugl_q4_at(const uint8_t *c, const uint16_t *s, ptrdiff_t i)
+ {
+     uint8_t b = c[i / FRUGL_QBLOCK * (FRUGL_QBLOCK / 2) + i % (FRUGL_QBLOCK / 2)];
+     int q = (i % FRUGL_QBLOCK < FRUGL_QBLOCK / 2 ? b & 15 : b >> 4) - 8;
++    FRUGL_PROBE("M5");
+     return (float)q * frugl_bf16_load(s[i / FRUGL_QBLOCK]);
+ }
+ 
+@@ -1426,6 +1452,8 @@ static inline void frugl_gemm_tiles(uint8_t *args, ptrdiff_t lo, ptrdiff_t hi, i
+         j1 = j1 < g->nc ? j1 : g->nc;
+         for (; i < i1; i += step) {
+             int mc = i1 - i < step ? i1 - i : step, ir, jr;
++            if (g->k0 != 0 && g->k0 + g->kc == g->k)
++                FRUGL_PROBE("C4");
+             frugl_pack_a(g, i, mc, g->k0, g->kc, ap);
+             for (jr = j; jr < j1; jr += FRUGL_NR)
+                 for (ir = 0; ir < mc; ir += FRUGL_MR)
+@@ -3485,6 +3513,8 @@ static inline void frugl_conv2d(frugl_pool *pool, int n, int o, int c, int kh, i
+     g.parts = frugl_conv_parts(pool, n, (ptrdiff_t)g.oh * g.ow);
+     frugl_conv_run(pool, frugl_conv_y, &g, n * g.parts);
+ #endif
++    if (stride > 1)
++        FRUGL_PROBE("C6");
+ }
+ 
+ /* `room` has the size of the filters f with their channels rounded up to a
+diff --git a/crates/frugl-codegen-cuda/src/frugl_cuda.h b/crates/frugl-codegen-cuda/src/frugl_cuda.h
+index 2e324551..5cb9aa57 100644
+--- a/crates/frugl-codegen-cuda/src/frugl_cuda.h
++++ b/crates/frugl-codegen-cuda/src/frugl_cuda.h
+@@ -1696,6 +1696,8 @@ static inline void frugl_cuda_gemm_picked(frugl_cuda_model *m, int half, int q,
+     frugl_cuda_factors *f = (frugl_cuda_factors *)(at + rows);
+     unsigned na = (unsigned)(rows * (size_t)k), nc = (unsigned)cf;
+     int bad = 0, e, i, p;
++    if (taken < (size_t)batch)
++        FRUGL_PROBE("R29");
+     if (!w)
+         return;
+     picks = (int32_t *)malloc((held + rows + (size_t)bound + 1) * sizeof(int32_t));
+@@ -2044,6 +2046,8 @@ static inline frugl_cuda_model *frugl_cuda_begin(uint8_t *H, size_t bytes, int c
+     m->written.len = 0;
+     /* Another model may write params without the copies that this one has,
+      * and has its own values in their place. */
++    if (m->last && m->last != offset)
++        FRUGL_PROBE("R31");
+     if (m->last != offset) {
+         m->last = offset;
+         m->changed = 1;
+diff --git a/crates/frugl-codegen-cuda/src/kernel.rs b/crates/frugl-codegen-cuda/src/kernel.rs
+index 7c45169d..63add635 100644
+--- a/crates/frugl-codegen-cuda/src/kernel.rs
++++ b/crates/frugl-codegen-cuda/src/kernel.rs
+@@ -695,6 +695,7 @@ fn in_order(
+ ) {
+     let mut depth = 1;
+     let ind = |d: usize| "    ".repeat(d);
++    if (block > 1) != (split > 0) {frugl_ir::probe("R30");}
+     if block > 1 {
+         let threads = &l.outer[..split];
+         let sfx = thread(w, threads.iter().product(), block);
+diff --git a/crates/frugl-interp/src/lib.rs b/crates/frugl-interp/src/lib.rs
+index e13c6b0d..a9c6ada4 100644
+--- a/crates/frugl-interp/src/lib.rs
++++ b/crates/frugl-interp/src/lib.rs
+@@ -175,6 +175,7 @@ impl<F: Float> Env<F> {
+             && g.nodes.iter().enumerate().any(read)
+         {
+             (vals.iter().try_for_each(|&v| exact::<F>(v)))
++                .inspect_err(|_| frugl_ir::probe("R35"))
+                 .map_err(|e| EvalError(format!("`{name}` holds {e}")))?;
+         }
+         self.set(g, name, Tensor::from_f64(shape, vals))
+diff --git a/crates/frugl-ir/src/lib.rs b/crates/frugl-ir/src/lib.rs
+index 102f49f6..02c97f6f 100644
+--- a/crates/frugl-ir/src/lib.rs
++++ b/crates/frugl-ir/src/lib.rs
+@@ -28,3 +28,18 @@ pub use validate::{IrError, infer_type, take_shape};
+ /// the other and of the inputs that take them there. The number of the value
+ /// comes after it.
+ pub const CROSS: &str = "cross.";
++
++/// Notes that a test reached the place that the bug `id` changes.
++pub fn probe(id: &str) {
++    use std::sync::Mutex;
++    static SEEN: Mutex<Vec<String>> = Mutex::new(Vec::new());
++    let Ok(mut seen) = SEEN.lock() else { return };
++    if seen.iter().any(|s| s == id) {
++        return;
++    }
++    seen.push(id.into());
++    let get = |k: &str| std::env::var(k).ok();
++    if let (Some(d), Some(b), Some(t)) = (get("PROBE_DIR"), get("NEXTEST_BINARY_ID"), get("NEXTEST_TEST_NAME")) {
++        let _ = std::fs::write(format!("{d}/{id}@{}@{t}", b.replace('/', "+")), "");
++    }
++}
+diff --git a/crates/frugl-ir/src/round.rs b/crates/frugl-ir/src/round.rs
+index ebb74b40..598a5922 100644
+--- a/crates/frugl-ir/src/round.rs
++++ b/crates/frugl-ir/src/round.rs
+@@ -28,6 +28,7 @@ fn to_f32_odd(x: f64) -> f32 {
+     if y as f64 == x || !y.is_finite() || y.to_bits() & 1 == 1 {
+         return y;
+     }
++    crate::probe("R17");
+     // The neighbor of `y` on the side of `x` is odd.
+     let bits = y.to_bits();
+     f32::from_bits(match (y as f64).abs() < x.abs() {
+diff --git a/crates/frugl-ir/src/validate.rs b/crates/frugl-ir/src/validate.rs
+index 8935acf2..409f7ca9 100644
+--- a/crates/frugl-ir/src/validate.rs
++++ b/crates/frugl-ir/src/validate.rs
+@@ -235,6 +235,12 @@ pub fn infer_type(
+         }
+         Op::Pad { start } => {
+             let (x, t) = (args[0], need(op, declared)?);
++            if start.len() == x.rank()
++                && t.rank() == x.rank()
++                && (0..x.rank()).any(|k| start[k].checked_add(x.shape[k]).is_none())
++            {
++                crate::probe("R09");
++            }
+             let ok = x.dtype == t.dtype
+                 && start.len() == x.rank()
+                 && t.rank() == x.rank()
+diff --git a/crates/frugl-plan/src/inplace.rs b/crates/frugl-plan/src/inplace.rs
+index 9efd4351..03a0bb0d 100644
+--- a/crates/frugl-plan/src/inplace.rs
++++ b/crates/frugl-plan/src/inplace.rs
+@@ -85,7 +85,7 @@ pub fn update_in_place(p: &mut KernelProgram) -> InPlace {
+     for c in 0..p.kernels.len() {
+         let Some(copy) = copy_of(p, c) else { continue };
+         res.total += 1;
+-        if output[copy.src.index()] {
++        if output[copy.src.index()] {frugl_ir::probe("R11");
+             continue;
+         }
+         let Some(w) = writer(p, c, &copy, &writers[copy.src.index()]) else {
+@@ -243,6 +243,9 @@ fn safe(
+     let r = copy.range();
+     let overlaps = |(lo, hi): (isize, isize)| lo < r.1 && r.0 < hi;
+     let later = |k: usize| k > w && k != c && !removed[k];
++    if touched.iter().any(|&(k, s)| k == w + 1 && later(k) && overlaps(s)) {
++        frugl_ir::probe("P1");
++    }
+     if touched.iter().any(|&(k, s)| later(k) && overlaps(s)) {
+         return false;
+     }
+@@ -274,6 +277,18 @@ fn safe(
+                     && a.strides == s.access.strides
+                     && a.offset == s.access.offset + copy.shift
+             };
++            if stored {
++                frugl_ir::probe("R38");
++                frugl_ir::probe("P3");
++            }
++            if pass.stores.iter().any(|s| {
++                s.access.buf == copy.src
++                    && a.index.is_none()
++                    && a.strides != s.access.strides
++                    && a.offset == s.access.offset + copy.shift
++            }) {
++                frugl_ir::probe("P5");
++            }
+             if stored || !pass.stores.iter().any(|s| same(&s)) {
+                 return false;
+             }
+diff --git a/crates/frugl-plan/src/lower.rs b/crates/frugl-plan/src/lower.rs
+index b145c171..f35650dc 100644
+--- a/crates/frugl-plan/src/lower.rs
++++ b/crates/frugl-plan/src/lower.rs
+@@ -68,6 +68,9 @@ pub(crate) fn lower(g: &Graph, dtype: DType) -> (Graph, Vec<usize>, Vec<Option<N
+         let mut args = Vec::with_capacity(node.args.len());
+         for a in &node.args {
+             let a = a.index();
++            if fwd[i] && narrow[base[a]].is_some() {
++                frugl_ir::probe("M2");
++            }
+             args.push(match narrow[base[a]] {
+                 Some(nb) if !fwd[i] => {
+                     let v = replay(g, &mut nodes, a, base[a], nb, dtype, &node.origin);
+diff --git a/crates/frugl-plan/src/pack.rs b/crates/frugl-plan/src/pack.rs
+index cbe799ae..9d668ae0 100644
+--- a/crates/frugl-plan/src/pack.rs
++++ b/crates/frugl-plan/src/pack.rs
+@@ -234,6 +234,9 @@ impl Taken {
+ fn smallest_gap(size: u64, taken: impl Iterator<Item = (u64, u64)>) -> u64 {
+     let (mut best, mut best_gap, mut prev) = (None, u64::MAX, 0);
+     for (off, end) in taken {
++        if (off >= prev + size && off - prev < best_gap) != (off + 64 >= prev + size && off > prev && off - prev < best_gap) {
++            frugl_ir::probe("P7");
++        }
+         if off >= prev + size && off - prev < best_gap {
+             (best, best_gap) = (Some(prev), off - prev);
+             // No other gap is smaller.
+diff --git a/crates/frugl-plan/src/pieces.rs b/crates/frugl-plan/src/pieces.rs
+index 61736817..112996fb 100644
+--- a/crates/frugl-plan/src/pieces.rs
++++ b/crates/frugl-plan/src/pieces.rs
+@@ -397,7 +397,7 @@ impl Cut<'_> {
+                         false => out.push(Op::Reshape, &[all], Some(ty.clone()), origin(i))?,
+                     })
+                 }
+-                Part::Sum => joined[i].last().copied(),
++                Part::Sum => {frugl_ir::probe("P6"); joined[i].last().copied() }
+                 _ => map[i],
+             };
+         }
+diff --git a/crates/frugl-plan/src/quant.rs b/crates/frugl-plan/src/quant.rs
+index 7dc75842..1f6f4e54 100644
+--- a/crates/frugl-plan/src/quant.rs
++++ b/crates/frugl-plan/src/quant.rs
+@@ -403,6 +403,7 @@ impl Builder<'_> {
+             let r = self.un(UnaryOp::Sqrt, r);
+             let k127 = self.konst(127.0, &f, &o);
+             let k = self.bin(BinaryOp::Mul, r, k127);
++            frugl_ir::probe("M4");
+             let half = self.konst(0.5, &f, &o);
+             let k = self.bin(BinaryOp::Add, k, half);
+             let one = self.konst(1.0, &f, &o);
+diff --git a/crates/frugl-plan/src/remat.rs b/crates/frugl-plan/src/remat.rs
+index bc903c27..99fcf04f 100644
+--- a/crates/frugl-plan/src/remat.rs
++++ b/crates/frugl-plan/src/remat.rs
+@@ -227,6 +227,11 @@ impl Builder<'_> {
+         for k in order {
+             args[k] = self.value(n.args[k].index(), own);
+         }
++        if let frugl_ir::Op::Binary(_) = n.op
++            && !args.is_sorted()
++        {
++            frugl_ir::probe("P4");
++        }
+         let scope = match n.origin.scope.strip_prefix("fwd") {
+             Some(rest) if rest.is_empty() || rest.starts_with('/') => format!("recompute{rest}"),
+             _ => format!("recompute/{}", n.origin.scope),
+diff --git a/crates/frugl-sched/src/join.rs b/crates/frugl-sched/src/join.rs
+index 81c187e2..809b9851 100644
+--- a/crates/frugl-sched/src/join.rs
++++ b/crates/frugl-sched/src/join.rs
+@@ -186,6 +186,9 @@ impl Finder<'_> {
+             return None;
+         };
+         let f32s = [xty, aty, &node.ty].iter().all(|t| t.dtype == DType::F32);
++        if self.plain[down.index()] && f32s && g.trains(p) != g.updates.iter().any(|u| u.target == frugl_ir::Persistent::Param(p)) {
++            frugl_ir::probe("R27");
++        }
+         let fits = self.plain[down.index()] && g.trains(p) && f32s;
+         (fits && aty.rank() == 2 && xty.rank() >= 2).then_some(aty.shape[0])
+     }
+diff --git a/crates/frugl-sched/src/layout.rs b/crates/frugl-sched/src/layout.rs
+index 7ef83725..ceaca1b4 100644
+--- a/crates/frugl-sched/src/layout.rs
++++ b/crates/frugl-sched/src/layout.rs
+@@ -42,7 +42,9 @@ impl KernelProgram {
+     /// some of these sizes, each at most once, so no such sum overflows after
+     /// this. [`schedule`](crate::schedule) returns only programs that pass.
+     pub fn check_size(&self) -> Result<(), String> {
+-        sum_bytes(self.buffers.iter().map(|b| align(b.bytes()))).map(|_| ())
++        sum_bytes(self.buffers.iter().map(|b| align(b.bytes())))
++            .inspect_err(|_| frugl_ir::probe("R10"))
++            .map(|_| ())
+     }
+ 
+     /// Where the GPU keeps the matrices of `cache` for each table in `host`
+diff --git a/crates/frugl-sched/src/schedule.rs b/crates/frugl-sched/src/schedule.rs
+index 07d33242..470260fa 100644
+--- a/crates/frugl-sched/src/schedule.rs
++++ b/crates/frugl-sched/src/schedule.rs
+@@ -376,7 +376,7 @@ impl Lb {
+         let keep = self.bin(BinaryOp::Le, j, i);
+         let mut v = x(self);
+         let f = self.def(out, Inst::Const(fill));
+-        if let Some(w) = window {
++        if let Some(w) = window {frugl_ir::probe("S3");
+             let d = self.def(DType::I32, Inst::Binary(BinaryOp::Sub, i, j));
+             let w = self.def(DType::I32, Inst::Const(w as f64));
+             let near = self.bin(BinaryOp::Lt, d, w);
+@@ -1853,6 +1853,7 @@ impl Sched<'_> {
+             (false, Some(b)) => View::whole(b, &ty.shape),
+             (false, None) => View::whole(self.materialize(&arr, ty, src, "put"), &ty.shape),
+         };
++        frugl_ir::probe("S4");if !self.in_place[id.index()] && self.dying_temp(n.args[0], &arr) != self.whole_temp(&arr, ty.dtype) {frugl_ir::probe("S5");}
+         let vty = self.g.ty(n.args[2]);
+         let mut lb = Lb::default();
+         lb.pass(Vec::new());
+@@ -2662,7 +2663,10 @@ impl Sched<'_> {
+                 Val::Fused(_) => unreachable!("{FUSED_READERS}"),
+                 Val::Picked(_) => unreachable!("{PICKED_READERS}"),
+                 Val::View(w) => Val::View(View {
+-                    offset: w.offset
++                    offset: {
++                        if w.offset != 0 && matches!(g.node(n.args[0]).op, Op::Slice { .. }) {frugl_ir::probe("S2");}
++                        w.offset
++                    }
+                         + start
+                             .iter()
+                             .zip(&w.strides)
+@@ -3117,6 +3121,7 @@ impl Sched<'_> {
+                 (buf, 0, 1)
+             }
+         };
++        if stride != 0 {frugl_ir::probe("S6");}
+         Pick {
+             buf,
+             offset,
+@@ -3238,6 +3243,9 @@ impl Sched<'_> {
+             self.in_place[u.value.index()]
+                 && matches!(g.node(put.args[0]).op, Op::State(i) if state(i))
+         };
++        if g.updates.iter().any(|u| self.in_place[u.value.index()] && !written(u)) {
++            frugl_ir::probe("R39");
++        }
+         let updates: Vec<_> = g.updates.iter().filter(|u| !written(u)).collect();
+         let srcs: Vec<(BufferId, Src, String)> = updates
+             .iter()
+@@ -3350,6 +3358,7 @@ fn boxed(
+                         .any(|k| at[k] + shape[k] <= start[k] || end[k] <= at[k]);
+                     debug_assert!(inside != outside, "a box lies across the edge of a pad");
+                     if inside {
++                        if start.iter().any(|&s| s > 0) {frugl_ir::probe("S1");}
+                         let inner: Vec<usize> = at.iter().zip(start).map(|(a, s)| a - s).collect();
+                         boxed(&f.args[0].0, &inner, shape, done)
+                     } else {
+@@ -3523,6 +3532,9 @@ fn max_sum_exp(lb: &mut Lb, lg: &View, dtype: DType, c: usize) -> (Reg, Reg, Reg
+ /// of shape `[B, T, C]`. One larger product runs faster and each element
+ /// of `C` is still the product of the same row of `A` and column of `B`.
+ fn fold_batch(g: &mut Gemm) {
++    if g.batch > 1 && g.ta {
++        frugl_ir::probe("S7");
++    }
+     if g.batch > 1
+         && !g.ta
+         && g.pick.is_none()
+diff --git a/crates/frugl-sched/src/shared.rs b/crates/frugl-sched/src/shared.rs
+index b0dcb4be..e9729df8 100644
+--- a/crates/frugl-sched/src/shared.rs
++++ b/crates/frugl-sched/src/shared.rs
+@@ -38,6 +38,7 @@ pub(crate) fn share(p: &mut KernelProgram, g: &Graph) {
+     // then the graph gives nothing but the loss.
+     let backward = g.nodes.iter().any(|n| n.origin.phase == Phase::Backward);
+     let only_loss = g.updates.is_empty() && g.outputs.iter().all(|o| g.ty(o.node).elems() == 1);
++    if backward && only_loss {frugl_ir::probe("R32");}
+     if !backward || only_loss {
+         return;
+     }
+diff --git a/crates/frugl-train/src/grpo.rs b/crates/frugl-train/src/grpo.rs
+index 713e8e70..56734628 100644
+--- a/crates/frugl-train/src/grpo.rs
++++ b/crates/frugl-train/src/grpo.rs
+@@ -140,6 +140,7 @@ impl Trainer {
+             // Groups that all tie have no gradient, but the optimizer takes the
+             // step as in TRL. Where few replies score, its momentum is most of
+             // what a rare good one teaches.
++            if self.ties_teach_nothing() && grpo.tied.len() == self.accumulate {frugl_ir::probe("R36");}
+             let start = Instant::now();
+             let mut tokens = 0;
+             let loss = self.step_on(batches.len(), |j, micro| {
+@@ -547,8 +548,11 @@ fn advantages(rewards: &[f64]) -> Option<Vec<f64>> {
+     // of -0.09999999999999999 and a variance of 1.9e-34. Comparing that
+     // with 0 called such a group untied and trained it on advantages of
+     // about 1e-13, which is rounding noise and not a direction.
++    if rewards.is_empty() {frugl_ir::probe("R37");}
+     let first = *rewards.first()?;
+     if rewards.iter().all(|r| *r == first) {
++        let mean = rewards.iter().sum::<f64>() / rewards.len() as f64;
++        if mean != first {frugl_ir::probe("R37");}
+         return None;
+     }
+     let n = rewards.len() as f64;
+diff --git a/crates/frugl-train/src/kv.rs b/crates/frugl-train/src/kv.rs
+index bcc18430..2da9145c 100644
+--- a/crates/frugl-train/src/kv.rs
++++ b/crates/frugl-train/src/kv.rs
+@@ -748,8 +748,8 @@ fn axes(g: &Graph, logits: NodeId) -> Result<Vec<Vec<Ax>>, (NodeId, String)> {
+                 Some((x, _, _)) => {
+                     // They move a window along, so it is one no more.
+                     let masked = |&x: &Ax| match x {
+-                        Ax::Key(Key::Masked(_)) => raw(x),
+-                        Ax::Key(Key::Zero(_)) => Ax::Key(Key::Zero(None)),
++                        Ax::Key(Key::Masked(_)) => {frugl_ir::probe("R25"); raw(x) }
++                        Ax::Key(Key::Zero(_)) => {frugl_ir::probe("R26"); Ax::Key(Key::Zero(None)) }
+                         x => x,
+                     };
+                     ax[x.index()].iter().map(masked).collect()
+diff --git a/crates/frugl-train/src/native.rs b/crates/frugl-train/src/native.rs
+index 2c425a02..68a79aa9 100644
+--- a/crates/frugl-train/src/native.rs
++++ b/crates/frugl-train/src/native.rs
+@@ -1233,7 +1233,7 @@ impl Trainer {
+         for (_, g) in &self.short {
+             let g = self.batch_part(g, steps)?;
+             let (p, mut plan) = planned(&g, steps, &waiting)?;
+-            if !share(step, at, &p, &mut plan.layout)? {
++            frugl_ir::probe("R31");if !share(step, at, &p, &mut plan.layout)? {
+                 return Err("internal error: the steps have other optimizer states".into());
+             }
+             short.push((p, plan));
+@@ -2504,6 +2504,7 @@ impl<'a> Decoder<'a> {
+                 }
+             }
+         }
++        if matches!(device, Device::Cpu) && t.grams()?.is_some() {frugl_ir::probe("R41");}
+         let caches = match device {
+             Device::Cpu if t.grams()?.is_none() => kv.caches(),
+             _ => Vec::new(),
+@@ -3575,6 +3576,7 @@ fn share(
+         layout.place[b.index()] = (Region::Persistent, end);
+         end += buf.bytes();
+     }
++    if all {frugl_ir::probe("R31");}
+     if !all {
+         layout.persistent_bytes = end;
+     }
+@@ -5318,6 +5320,8 @@ impl Input<'_> {
+     /// another type.
+     fn start(self, dtype: DType, n: usize) -> Option<*const c_void> {
+         match self {
++            Input::F32(v) if dtype == DType::F32 && v.len() < n => {frugl_ir::probe("R08"); None }
++            Input::I32(v) if dtype == DType::I32 && v.len() < n => {frugl_ir::probe("R08"); None }
+             Input::F32(v) if dtype == DType::F32 && v.len() >= n => Some(v.as_ptr().cast()),
+             Input::I32(v) if dtype == DType::I32 && v.len() >= n => Some(v.as_ptr().cast()),
+             _ => None,

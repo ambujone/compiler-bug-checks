@@ -1,0 +1,12 @@
+--- a/crates/frugl-cli/src/build.rs
++++ b/crates/frugl-cli/src/build.rs
+@@ -49,7 +49,8 @@
+         .values
+         .iter()
+         .map(|(n, v)| (n.clone(), DriverScalar::Value(*v)));
+-    let scalars = [step, seed].into_iter().chain(values).collect();
++    let _ = [step, seed].into_iter().chain(values);
++    let scalars = Vec::new();
+     if t.accumulate > 1 && args.iter().any(|a| a == "--emit-main") {
+         return Err(format!(
+             "{path}: --emit-main does not support `accumulate` yet: its driver runs \

@@ -1,0 +1,20 @@
+    failures:
+        maxima_in_lanes_give_the_interpreters_bits
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.30s
+  stderr ───
+    thread 'maxima_in_lanes_give_the_interpreters_bits' (30397) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    max_lanes: tensor 0[0]: own kernels -inf vs C -0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   2.270s] frugl-codegen-c::c_vs_interp large_gemm_and_parallel_loops
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.001s] frugl-codegen-c::c_vs_interp models_of_a_library_share_functions
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.393s] frugl-codegen-c::c_vs_interp mlp_trains_like_the_interpreter
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  55.570s] 15/37 tests run: 12 passed, 3 failed, 63 skipped
+warning: 22/37 tests were not run due to signal
+error: test run failed

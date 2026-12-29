@@ -1,0 +1,20 @@
+  stderr ───
+    thread 'conv2d_trains_like_the_interpreter' (17983) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    conv2d: tensor 2[6]: own kernels 2.473604917526245 vs C 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   9.750s] frugl-codegen-c::c_vs_interp conv2d_in_blocks_has_the_interpreters_bits
+  stdout ───
+    running 1 test
+  stderr ───
+    thread '<unnamed>' (14387) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    conv3: tensor 2[0]: own kernels 76.94599914550781 vs C 45.20869827270508
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread '<unnamed>' (14388) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    conv4: tensor 2[0]: own kernels 9.921817779541016 vs C 0
+    thread '<unnamed>' (14390) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    conv6: tensor 2[0]: own kernels 93559.4296875 vs C 90079.8515625
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   9.766s] 3 tests run: 0 passed, 3 failed, 88 skipped
+error: test run failed

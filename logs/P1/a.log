@@ -1,0 +1,10 @@
+running 1 test
+1 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+14 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+22 plan stopped 0.000e0 0.000e0 k36 `reduce_sum f32[1]` reads other values than in the schedule
+29 plan stopped 0.000e0 0.000e0 k12 `mul f32[6,1,6]` reads other values than in the schedule
+31 plan stopped 0.000e0 0.000e0 k15 `mul+add f32[5,4,8]` reads other values than in the schedule
+54 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+measured 60 of 60 programs from seed 0, 6 differences, 3 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 2.89s

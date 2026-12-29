@@ -1,0 +1,20 @@
+    failures:
+        a_loss_read_twice_in_pieces_is_exact
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 4.49s
+  stderr ───
+    thread 'a_loss_read_twice_in_pieces_is_exact' (23542) panicked at crates/frugl-train/tests/pieces.rs:150:9:
+    assertion `left == right` failed: twice, interpreter
+      left: [Log { step: 1, loss: 9.912375450134277, tokens: 512, val: None, sample: None, grpo: None }, Log { step: 2, loss: 9.911012649536
+     right: [Log { step: 1, loss: 9.912375450134277, tokens: 512, val: None, sample: None, grpo: None }, Log { step: 2, loss: 9.910597801208
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.547s] frugl-train::pieces a_step_for_short_rows_rounds_as_the_programs_step
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.007s] frugl-train::pieces a_tied_head_in_pieces_is_exact
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   4.538s] 4/9 tests run: 0 passed, 4 failed, 6 skipped
+warning: 5/9 tests were not run due to signal
+error: test run failed

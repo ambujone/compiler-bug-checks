@@ -1,0 +1,8 @@
+running 1 test
+0 bits wrong 2.544e-8 1.723e-5 accumulate.grad.p3 after step 1[0]: -2.533750608563423e-2 vs -2.533750981092453e-2
+9 bits wrong 4.824e-9 1.000e0 accumulate.grad.p2 after step 1[0]: 1.4355346911187894e-9 vs 0e0
+32 bits wrong 4.644e-6 1.675e-2 p4 after step 3[0]: 1.3105687499046326e-1 vs 1.3105688989162445e-1
+44 bits wrong 4.601e-9 1.806e-4 accumulate.grad.p8 after step 3[0]: -1.0293095372617245e-2 vs -1.0293098166584969e-2
+measured 60 of 60 programs from seed 0, 4 differences, 4 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 4.25s

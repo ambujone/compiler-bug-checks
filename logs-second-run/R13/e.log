@@ -1,0 +1,20 @@
+    Starting 3 tests across 2 binaries (5 tests and 1 binary skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.066s] ccache: scripts/test-ccache.sh
+        FAIL [   0.060s] frugl-autodiff::hvp gradient_through_the_first_adamw_step
+  stdout ───
+    running 1 test
+    test gradient_through_the_first_adamw_step ... FAILED
+    failures:
+    failures:
+        gradient_through_the_first_adamw_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.03s
+  stderr ───
+    thread 'gradient_through_the_first_adamw_step' (927) panicked at crates/frugl-autodiff/tests/hvp.rs:299:5:
+    assertion failed: meta.iter().flatten().all(|v| v.is_finite())
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   0.063s] frugl-autodiff::hvp gradient_through_an_adamw_step
+        PASS [   0.067s] frugl-autodiff::torch against_stored_values
+────────────
+     Summary [   0.134s] 3 tests run: 2 passed, 1 failed, 5 skipped
+error: test run failed

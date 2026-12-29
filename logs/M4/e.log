@@ -1,0 +1,11 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+   Compiling frugl-codegen-wgsl v0.5.15 (S/w1/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-cuda v0.5.15 (S/w1/src/crates/frugl-codegen-cuda)
+   Compiling frugl-codegen-metal v0.5.15 (S/w1/src/crates/frugl-codegen-metal)
+   Compiling frugl-train v0.5.15 (S/w1/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 21.40s
+────────────
+    Starting 1 test across 20 binaries (225 tests skipped)
+        PASS [   0.509s] frugl-train::cifar evaluation_keeps_to_the_budget_of_the_step
+────────────
+     Summary [   0.527s] 1 test run: 1 passed, 225 skipped

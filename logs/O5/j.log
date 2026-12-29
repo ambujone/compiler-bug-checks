@@ -1,0 +1,20 @@
+    this computer takes 1 of the 2 batches of each step and the other one 1. One computer gives the same model with --parts 1,1
+    this computer takes 1 of the 2 batches of each step and the other one 1. One computer gives the same model with --parts 1,1
+    note: the other computer left: the link ended. This one goes on alone from step 2, with the same result
+    thread 'native::pair::tests::a_computer_that_stops_does_not_hold_the_other' (25639) panicked at crates/frugl-train/src/native/pair.rs:87
+    assertion failed: other.unwrap() == one
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   3.679s] frugl-train grpo::tests::replies_drawn_a_few_at_a_time_train_the_same
+  stdout ───
+    running 1 test
+  stderr ───
+    checking the reward for up to 12 s with at most 16 replies: an empty one and filler. No right answer is in the data as `answer`, `soluti
+    the reward is not checked: its command answers 4 scores also for a group of 2 replies
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.003s] frugl-train native::pair::tests::another_version_says_what_to_install
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   3.692s] 7/56 tests run: 3 passed, 4 failed, 496 skipped
+warning: 49/56 tests were not run due to signal
+error: test run failed

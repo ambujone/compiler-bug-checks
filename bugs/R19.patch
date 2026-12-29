@@ -1,0 +1,42 @@
+--- a/crates/frugl-codegen-c/src/frugl_rt.h
++++ b/crates/frugl-codegen-c/src/frugl_rt.h
+@@ -306,12 +306,6 @@
+  * that no compiler puts a square root in its place. */
+ FRUGL_FN float frugl_powf(float x, float y)
+ {
+-    if (y == 2.0f)
+-        return x * x;
+-    if (y == 1.0f)
+-        return x;
+-    if (y == -1.0f)
+-        return 1.0f / x;
+ #if defined(FRUGL_CHIP)
+     return NAN; /* frugl build refuses every other power */
+ #else
+--- a/crates/frugl-interp/src/float.rs
++++ b/crates/frugl-interp/src/float.rs
+@@ -78,12 +78,7 @@
+             }
+             #[inline]
+             fn powf(self, e: Self) -> Self {
+-                match e {
+-                    2.0 => self * self,
+-                    1.0 => self,
+-                    -1.0 => 1.0 / self,
+-                    _ => <$t>::powf(self, e),
+-                }
++                <$t>::powf(self, e)
+             }
+             fn max(self, o: Self) -> Self {
+                 match self == o {
+--- a/crates/frugl-codegen-c/src/lib.rs
++++ b/crates/frugl-codegen-c/src/lib.rs
+@@ -49,7 +49,7 @@
+ /// which can differ from the C library's `powf` in the last bit. So `powf`
+ /// stays a call of the library, which the interpreter calls too.
+ /// `frugl_powf` of the runtime computes a square itself.
+-pub const LOOP_FLAGS: [&str; 3] = ["-fno-math-errno", "-fno-trapping-math", "-fno-builtin-powf"];
++pub const LOOP_FLAGS: [&str; 2] = ["-fno-math-errno", "-fno-trapping-math"];
+ 
+ /// The flag for a step on x86-64 Linux, where `frugl_expf` is code and not
+ /// a call: a loop computes 64 values before it adds them to a sum in the

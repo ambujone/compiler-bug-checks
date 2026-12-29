@@ -1,0 +1,12 @@
+running 1 test
+7 bits wrong 8.597e-1 1.972e0 output loss of step 1[0]: 1.0187487602233887e0 vs 1.0584237575531006e0
+10 bits wrong 7.226e-1 8.750e-1 output loss of step 1[0]: 5.924902558326721e-1 vs 4.7415242195129395e0
+22 bits wrong 8.685e-1 1.971e0 output loss of step 1[0]: -2.755047678947449e-1 vs 4.511094570159912e0
+35 bits wrong 6.119e-1 7.645e-1 output loss of step 1[0]: 1e0 vs 3.558201789855957e0
+44 bits wrong 1.180e0 1.927e0 s0 after step 1[0]: 9.595956802368164e-1 vs 2.0279040336608887e0
+48 bits wrong 5.892e-1 1.954e0 output loss of step 1[0]: 9.051262736320496e-1 vs 3.3605895042419434e0
+57 bits wrong 9.472e-1 1.000e0 output o0 of step 1[0]: 0e0 vs 4.8534417152404785e0
+test measure has been running for over 60 seconds
+measured 60 of 60 programs from seed 0, 7 differences, 61 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 61.40s

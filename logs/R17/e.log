@@ -1,0 +1,16 @@
+   Compiling frugl-sched v0.5.15 (S/w3/src/crates/frugl-sched)
+   Compiling frugl-codegen-c v0.5.15 (S/w3/src/crates/frugl-codegen-c)
+   Compiling frugl-codegen-cuda v0.5.15 (S/w3/src/crates/frugl-codegen-cuda)
+   Compiling frugl-codegen-wgsl v0.5.15 (S/w3/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-metal v0.5.15 (S/w3/src/crates/frugl-codegen-metal)
+   Compiling frugl-kernels v0.5.15 (S/w3/src/crates/frugl-kernels)
+   Compiling frugl-plan v0.5.15 (S/w3/src/crates/frugl-plan)
+   Compiling frugl-train v0.5.15 (S/w3/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 7.17s
+────────────
+    Starting 3 tests across 4 binaries (21 tests skipped)
+        PASS [   4.496s] frugl-train::to_torch every_builtin_agrees_with_pytorch
+        PASS [   5.080s] frugl-train::autoresearch trains_like_autoresearch
+        PASS [  28.272s] frugl-train::to_torch examples_agree_with_pytorch
+────────────
+     Summary [  32.781s] 3 tests run: 3 passed, 21 skipped

@@ -1,0 +1,20 @@
+   Compiling frugl-codegen-metal v0.5.15 (/w/src/crates/frugl-codegen-metal)
+   Compiling frugl-codegen-wgsl v0.5.15 (/w/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 17.50s
+────────────
+ Nextest run ID 206a4b4b-6850-4317-b28e-20a15ba3c393 with nextest profile: ci
+    Starting 1 test across 1 binary (1 test and 4 binaries skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.051s] ccache: scripts/test-ccache.sh
+        PASS [   5.511s] frugl-codegen-cuda::example/cuda_times tests::a_mixture_of_experts_runs_without_data
+────────────
+     Summary [   5.562s] 1 test run: 1 passed, 1 skipped
+info: experimental features enabled: setup-scripts
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 2.17s
+────────────
+ Nextest run ID fe34714a-89e6-423f-84cb-45222141a386 with nextest profile: ci
+    Starting 0 tests across 3 binaries (15 tests skipped)
+────────────
+     Summary [   0.000s] 0 tests run: 0 passed, 15 skipped

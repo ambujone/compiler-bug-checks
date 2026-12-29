@@ -1,0 +1,10 @@
+info: experimental features enabled: setup-scripts
+   Compiling frugl-ir v0.5.15 (/w/src/crates/frugl-ir)
+    Finished `test` profile [unoptimized] target(s) in 0.19s
+────────────
+ Nextest run ID 6179429a-8ad6-4188-872c-2ae7f2765b78 with nextest profile: ci
+    Starting 0 tests across 1 binary (11 tests skipped)
+────────────
+     Summary [   0.000s] 0 tests run: 0 passed, 11 skipped
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.

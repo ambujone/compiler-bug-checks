@@ -1,0 +1,22 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	missed	
+j	missed	
+b	caught	1 programs, bits+own, first seed 1000094
+c-b-1e-5	caught	1 programs, bits+own, first seed 1000094
+r-b-1e-5	caught	1 programs, bits+own, first seed 1000094
+c-b-1e-3	caught	1 programs, bits+own, first seed 1000094
+r-b-1e-3	caught	1 programs, bits+own, first seed 1000094
+h	missed	
+g	missed	

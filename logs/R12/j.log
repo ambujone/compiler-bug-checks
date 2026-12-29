@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized] target(s) in 0.01s
+────────────
+    Starting 1 test across 1 binary (90 tests skipped)
+        PASS [   1.030s] frugl-codegen-c::c_vs_interp powers_have_the_interpreters_bits
+────────────
+     Summary [   1.053s] 1 test run: 1 passed, 90 skipped
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+    Starting 1 test across 1 binary
+        PASS [   1.852s] frugl-train::joins joined_features_keep_their_gradients_and_bits
+────────────
+     Summary [   1.883s] 1 test run: 1 passed, 0 skipped

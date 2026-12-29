@@ -1,0 +1,17 @@
+────────────
+    Starting 1 test across 1 binary (4 tests and 3 binaries skipped)
+        FAIL [   0.005s] frugl-autodiff::hvp adamw_at_a_zero_gradient
+  stdout ───
+    running 1 test
+    test adamw_at_a_zero_gradient ... FAILED
+    failures:
+    failures:
+        adamw_at_a_zero_gradient
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+  stderr ───
+    thread 'adamw_at_a_zero_gradient' (15784) panicked at crates/frugl-autodiff/tests/hvp.rs:130:5:
+    at 0: -100 and not -1000000, off by 9.999e5
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.019s] 1 test run: 0 passed, 1 failed, 4 skipped
+error: test run failed

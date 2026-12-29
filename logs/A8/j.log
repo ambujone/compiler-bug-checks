@@ -1,0 +1,18 @@
+        FAIL [   0.007s] frugl-autodiff::rules fused_ops
+  stdout ───
+    running 1 test
+    test fused_ops ... FAILED
+    failures:
+    failures:
+        fused_ops
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+  stderr ───
+    gradcheck softmax: max rel err 9.6e-9
+    gradcheck causal_mask: max rel err 1.0e-9
+    thread 'fused_ops' (3136) panicked at crates/frugl-autodiff/tests/rules.rs:109:9:
+    causal_mask with a window wrt x: GradCheck { max_rel_err: 1.0, worst: 6, passed: false }
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.024s] 1 test run: 0 passed, 1 failed, 21 skipped
+ended at the first wrong number
+error: test run failed

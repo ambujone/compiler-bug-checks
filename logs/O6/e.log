@@ -1,0 +1,20 @@
+    f64: 0.14374282503619112
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        FAIL [   0.018s] frugl-train::clip accumulated_gradients_are_clipped_after_averaging
+ended at the first wrong number
+  stdout ───
+    running 1 test
+    `clip_grad_norm 0.05; accumulate 2;`: off by 2.3930219091028437e-8 in f64, 9.925178157121906e-8 in f32
+    test accumulated_gradients_are_clipped_after_averaging ... FAILED
+    failures:
+    failures:
+        accumulated_gradients_are_clipped_after_averaging
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.01s
+  stderr ───
+    thread 'accumulated_gradients_are_clipped_after_averaging' (12539) panicked at crates/frugl-train/tests/clip.rs:235:5:
+    f64: 0.000000023930219091028437
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal
+────────────
+     Summary [   0.036s] 2 tests run: 0 passed, 2 failed, 568 skipped
+error: test run failed

@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID 21c70df3-3a99-4573-af0a-5671c1d8a06d with nextest profile: ci
+    Starting 1 test across 1 binary (1 test and 4 binaries skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.062s] ccache: scripts/test-ccache.sh
+        PASS [  12.382s] frugl-codegen-cuda::example/cuda_times tests::a_budget_holds_for_the_memory_outside_the_arena
+────────────
+     Summary [  12.445s] 1 test run: 1 passed, 1 skipped
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+ Nextest run ID ee2da0c0-9e9b-482e-bf08-ddf31643d5f5 with nextest profile: ci
+    Starting 3 tests across 2 binaries (61 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.055s] ccache: scripts/test-ccache.sh
+        PASS [   0.319s] frugl-train::pieces a_cuda_budget_counts_the_memory_outside_the_arena
+        PASS [   0.465s] frugl-train::pieces a_step_for_short_rows_keeps_to_the_cuda_budget
+        PASS [   2.789s] frugl-train::pieces a_cuda_step_in_pieces_stays_close
+────────────
+     Summary [   2.845s] 3 tests run: 3 passed, 61 skipped

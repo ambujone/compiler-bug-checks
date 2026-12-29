@@ -1,0 +1,11 @@
+--- a/crates/frugl-plan/src/inplace.rs
++++ b/crates/frugl-plan/src/inplace.rs
+@@ -242,7 +242,7 @@
+ ) -> bool {
+     let r = copy.range();
+     let overlaps = |(lo, hi): (isize, isize)| lo < r.1 && r.0 < hi;
+-    let later = |k: usize| k > w && k != c && !removed[k];
++    let later = |k: usize| k > w + 1 && k != c && !removed[k];
+     if touched.iter().any(|&(k, s)| later(k) && overlaps(s)) {
+         return false;
+     }

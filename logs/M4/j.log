@@ -1,0 +1,20 @@
+        PASS [   0.500s] frugl-plan::fit the_smallest_plan_is_reported
+        FAIL [   0.025s] frugl-plan::int8 codes_match_the_step
+  stdout ───
+    running 1 test
+    test codes_match_the_step ... FAILED
+    failures:
+    failures:
+        codes_match_the_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+  stderr ───
+    thread 'codes_match_the_step' (5060) panicked at crates/frugl-plan/tests/int8.rs:77:9:
+    assertion `left == right` failed
+      left: [0, -1, 1, 19, -20, 50, 8, 0, -1, 1, 7, -2, 34, 1, 0, -84, 1, 44, -74, 1, 1, 0, -1, 29, 1, -1, 81, 1, 0, -2, 26, 42, -18, 1, 1, 
+     right: [0, -1, 1, 20, -21, 50, 8, 0, -1, 1, 7, -3, 34, 2, 0, -84, 1, 44, -75, 1, 1, 0, -2, 30, 1, -1, 81, 1, 0, -2, 26, 43, -18, 1, 1, 
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [  16.535s] frugl-plan::fit no_plan_is_smaller_than_its_lower_bound
+ended at the first wrong number
+────────────
+     Summary [  28.203s] 22 tests run: 21 passed, 1 failed, 20 skipped
+error: test run failed

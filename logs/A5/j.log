@@ -1,0 +1,20 @@
+    test gqa_gradients_match_central_differences ... FAILED
+    failures:
+    failures:
+        gqa_gradients_match_central_differences
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.03s
+  stderr ───
+    thread 'gqa_gradients_match_central_differences' (20596) panicked at crates/frugl-autodiff/tests/llama.rs:122:9:
+    wte: GradCheck { max_rel_err: 1.3197062803443727, worst: 1, passed: false }
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.004s] frugl-autodiff::llama smollm2_gradients_match_central_differences
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.010s] frugl-autodiff::llama llama_gradients_match_central_differences
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.052s] 4/21 tests run: 0 passed, 4 failed, 18 skipped
+warning: 17/21 tests were not run due to signal
+error: test run failed

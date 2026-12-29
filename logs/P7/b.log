@@ -1,0 +1,20 @@
+1001792 plan stopped 0.000e0 0.000e0 b7 `x2` at [384, 456) overlaps b34 `n92.state` at [320, 416) in k24
+1001793 plan stopped 0.000e0 0.000e0 b36 `n67` at [1600, 1744) overlaps b37 `n68` at [1536, 1608) in k14
+1001797 plan stopped 0.000e0 0.000e0 b36 `x1` at [960, 1056) overlaps b139 `n330` at [896, 962), which k108 writes before k135 uses b36 `x1`
+1001833 plan stopped 0.000e0 0.000e0 b35 `n81` at [384, 456) overlaps b40 `n105` at [320, 392), which k8 writes before k24 uses b35 `n81`
+1001834 plan stopped 0.000e0 0.000e0 b22 `n26` at [192, 312) overlaps b24 `n31` at [128, 248), which k7 writes before k49 uses b22 `n26`
+1001830 plan stopped 0.000e0 0.000e0 b23 `n25` at [192, 282) overlaps b39 `n82` at [128, 248), which k20 writes before k34 uses b23 `n25`
+1001843 plan stopped 0.000e0 0.000e0 b26 `x6` at [7360, 7600) overlaps b69 `n140.state` at [7232, 7376), which k38 writes before k39 uses b2
+1001847 plan stopped 0.000e0 0.000e0 b37 `x6` at [1280, 1520) overlaps b69 `n248` at [1152, 1296), which k26 writes before k30 uses b37 `x6`
+1001855 plan stopped 0.000e0 0.000e0 b104 `n132` at [1024, 1624) overlaps b106 `n133` at [576, 1056) in k72
+1001872 plan stopped 0.000e0 0.000e0 b64 `n145` at [384, 484) overlaps b65 `n147` at [320, 420), which k44 writes before k56 uses b64 `n145`
+1001882 plan stopped 0.000e0 0.000e0 b66 `n106` at [832, 928) overlaps b77 `n199` at [768, 888), which k53 writes before k58 uses b66 `n106`
+1001861 plan stopped 0.000e0 0.000e0 b14 `x5` at [1280, 2336) overlaps b23 `n42` at [1088, 1286), which k6 writes before k10 uses b14 `x5`
+1001921 plan stopped 0.000e0 0.000e0 b21 `n46` at [448, 544) overlaps b40 `n105` at [384, 480), which k29 writes before k30 uses b21 `n46`
+1001883 plan stopped 0.000e0 0.000e0 b24 `x3` at [192, 288) overlaps b63 `n178` at [128, 224), which k33 writes before k35 uses b24 `x3`
+1001930 plan stopped 0.000e0 0.000e0 b38 `n121` at [512, 632) overlaps b51 `n155` at [448, 568), which k18 writes before k67 uses b38 `n121`
+1001961 plan stopped 0.000e0 0.000e0 b86 `n292` at [832, 952) overlaps b91 `n312` at [768, 888) in k18
+1001965 plan stopped 0.000e0 0.000e0 b11 `x1` at [23616, 23752) overlaps b25 `n36` at [23488, 23624), which k3 writes before k5 uses b11 `x1
+1001928 plan stopped 0.000e0 0.000e0 b71 `n191` at [384, 480) overlaps b74 `copy.matmul` at [320, 416), which k40 writes before k57 uses b71
+1001995 plan stopped 0.000e0 0.000e0 b8 `x0` at [2304, 2712) overlaps b22 `n42` at [2112, 2316) in k10
+230 of 2000 seeds reach the changed code (reach.tsv)

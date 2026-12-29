@@ -1,0 +1,20 @@
+    autodiff built an ill-typed matmul: matmul contracting dims differ: K=64 in f32[64,12], K=12 in f32[12,12]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        FAIL [   1.906s] frugl-codegen-cuda::cuda_vs_interp random_programs
+  stdout ───
+    running 1 test
+    test random_programs ... FAILED
+    failures:
+    failures:
+        random_programs
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 1.90s
+  stderr ───
+    thread '<unnamed>' (15161) panicked at crates/frugl-autodiff/src/emit.rs:17:33:
+    autodiff built an ill-typed matmul: matmul contracting dims differ: K=13 in f32[4,5,13,5], K=5 in f32[4,5,5,3]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread 'random_programs' (15149) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:3803:46:
+    called `Result::unwrap()` on an `Err` value: Any { .. }
+────────────
+     Summary [   1.936s] 2 tests run: 0 passed, 2 failed, 86 skipped
+error: test run failed
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.

@@ -1,0 +1,31 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	missed	
+show	shown	show_r20.sh
+j	missed	
+b	not run	no time left: 2000 programs compile again for this bug
+c-b-1e-5	not run	no time left: 2000 programs compile again for this bug
+r-b-1e-5	not run	no time left: 2000 programs compile again for this bug
+c-b-1e-3	not run	no time left: 2000 programs compile again for this bug
+r-b-1e-3	not run	no time left: 2000 programs compile again for this bug
+d	missed	
+d-a	missed	
+d-b	missed	
+e	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+g	missed	
+h	missed	
+i	missed	
+j	missed	

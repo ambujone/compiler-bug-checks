@@ -1,0 +1,20 @@
+        PASS [   0.006s] frugl-interp::eval dropout_is_identity_with_p_zero_and_in_eval_mode
+        PASS [   0.084s] frugl-interp::eval dropout_keeps_one_minus_p
+        PASS [   0.006s] frugl-interp::eval dropout_masks_by_seed_and_step
+        PASS [   0.005s] frugl-interp::eval every_op_evaluates_in_f32_and_f64
+        PASS [   0.005s] frugl-interp::eval gather_and_scatter_add
+        PASS [   0.007s] frugl-interp::eval long_softmax_rows_keep_their_small_terms
+        PASS [   0.005s] frugl-interp::eval matmul_flags_and_batching
+        PASS [   0.005s] frugl-interp::eval mlp_forward_and_update_f32
+        PASS [   0.004s] frugl-interp::eval mlp_forward_and_update_f64
+        PASS [   0.005s] frugl-interp::eval mlp_hand_written_gradients_pass_gradcheck
+        PASS [   0.004s] frugl-interp::eval put_along_axis
+        PASS [   0.004s] frugl-interp::eval softmax_and_cross_entropy
+        PASS [   0.005s] frugl-interp::eval split_params_read_and_write_the_parent
+        PASS [   0.004s] frugl-interp::eval unbound_input_is_an_error
+        PASS [   0.004s] frugl-interp::eval values_that_cannot_be_allocated_are_an_error
+        PASS [   0.004s] frugl-interp::eval views
+        PASS [  12.508s] frugl-codegen-c::differential mixed_sums
+────────────
+     Summary [  88.706s] 136 tests run: 134 passed, 2 failed, 9 skipped
+error: test run failed

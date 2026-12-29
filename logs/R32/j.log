@@ -1,0 +1,13 @@
+    Finished `test` profile [unoptimized] target(s) in 2.38s
+────────────
+    Starting 1 test across 1 binary (8 tests and 5 binaries skipped)
+        PASS [   0.020s] frugl-plan bound::tests::a_sum_in_place_counts_until_it_is_read
+────────────
+     Summary [   0.043s] 1 test run: 1 passed, 8 skipped
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+    Starting 2 tests across 1 binary (13 tests and 1 binary skipped)
+        PASS [   1.050s] frugl-train::pieces no_weights_wait_to_make_room_for_whole_logits
+        PASS [   1.237s] frugl-train::pieces a_step_for_short_rows_rounds_as_the_programs_step
+────────────
+     Summary [   1.258s] 2 tests run: 2 passed, 13 skipped

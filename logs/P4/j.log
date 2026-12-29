@@ -1,0 +1,20 @@
+    failures:
+    failures:
+        recomputed_dropout_gives_the_same_bits
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+  stderr ───
+    thread 'recomputed_dropout_gives_the_same_bits' (29627) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:1891:5:
+    assertion `left == right` failed
+      left: [1115492206, 0, 0, 0, 1056911169, 3207511920, 0, 0, 3220007728, 1068858038, 3217245028, 1071616496, 1070862967, 3203674286, 3217
+     right: [1115492206, 0, 0, 0, 1056911169, 3207511920, 0, 0, 3220007728, 1068858038, 3217245028, 1071616496, 1070862967, 3203674286, 3217
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   0.426s] frugl-codegen-c::differential a_loss_that_accumulate_refuses_trains_on_one_batch
+ended at the first wrong number
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   0.441s] frugl-codegen-c::c_vs_interp values_computed_where_they_are_read_give_the_same_bits
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.452s] 3 tests run: 1 passed, 2 failed, 95 skipped
+error: test run failed

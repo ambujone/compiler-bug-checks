@@ -1,0 +1,20 @@
+    test bad_indices_fail_a_step_on_own_kernels ... FAILED
+    failures:
+    failures:
+        bad_indices_fail_a_step_on_own_kernels
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 6.24s
+  stderr ───
+    thread 'bad_indices_fail_a_step_on_own_kernels' (16725) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:1189:17:
+    assertion `left == right` failed: 5
+      left: false
+     right: true
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   5.189s] frugl-codegen-c::c_vs_interp matmuls_pick_their_b_from_a_table
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   6.280s] 3/5 tests run: 0 passed, 3 failed, 118 skipped
+warning: 2/5 tests were not run due to signal
+error: test run failed

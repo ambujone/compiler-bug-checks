@@ -1,0 +1,11 @@
+--- a/crates/frugl-ir/src/round.rs
++++ b/crates/frugl-ir/src/round.rs
+@@ -25,7 +25,7 @@
+ /// does, while the nearest f32 can be the middle of two shorter values.
+ fn to_f32_odd(x: f64) -> f32 {
+     let y = x as f32;
+-    if y as f64 == x || !y.is_finite() || y.to_bits() & 1 == 1 {
++    if y as f64 == y as f64 || !y.is_finite() || y.to_bits() & 1 == 1 {
+         return y;
+     }
+     // The neighbor of `y` on the side of `x` is odd.

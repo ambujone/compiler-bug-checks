@@ -1,0 +1,22 @@
+a	caught	1 programs, bits, first seed 18
+c-a-1e-5	caught	1 programs, bits, first seed 18
+r-a-1e-5	caught	1 programs, bits, first seed 18
+c-a-1e-3	caught	1 programs, bits, first seed 18
+r-a-1e-3	caught	1 programs, bits, first seed 18
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	caught	2 tests: cuda_vs_interp a_cache_does_not_change_how_experts_multiply, cuda_vs_interp batches_that_share_an_index_multiply_one_matrix
+j	caught	1 tests: c_vs_interp a_bf16_product_with_long_rows_runs_in_wide_blocks
+h	missed	
+g	missed	
+b	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)

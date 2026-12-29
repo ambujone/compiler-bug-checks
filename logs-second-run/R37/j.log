@@ -1,0 +1,11 @@
+The code of this check is the same as on the clean main.
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.03s
+────────────
+ Nextest run ID ed9cecd2-a8cf-471a-af86-7dc14e8413d6 with nextest profile: ci
+    Starting 1 test across 1 binary (428 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.068s] ccache: scripts/test-ccache.sh
+        PASS [   0.021s] frugl-train grpo::tests::advantages_are_standard_scores_and_ties_teach_nothing
+────────────
+     Summary [   0.091s] 1 test run: 1 passed, 428 skipped

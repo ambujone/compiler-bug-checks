@@ -1,0 +1,8 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+ Nextest run ID 84731682-d565-46cb-bbcc-0f6031c09f85 with nextest profile: ci
+    Starting 0 tests across 2 binaries (34 tests skipped)
+────────────
+     Summary [   0.000s] 0 tests run: 0 passed, 34 skipped

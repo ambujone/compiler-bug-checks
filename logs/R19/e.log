@@ -1,0 +1,20 @@
+        PASS [   6.726s] frugl-train::qwen3_5 prompts_are_sampled_one_after_another
+        PASS [  18.377s] frugl-train::qwen3_5 cuda_joins_the_lora_products_of_layers_that_share_an_input
+        PASS [   0.174s] frugl-train::qwen3_moe a_shared_expert_matches_transformers
+        PASS [   0.173s] frugl-train::qwen3_moe a_sigmoid_gate_matches_transformers
+        PASS [   0.177s] frugl-train::qwen3_moe joined_experts_match_transformers
+        PASS [   0.023s] frugl-train::qwen4_moe a_longer_context_is_refused
+        PASS [   9.641s] frugl-train::qwen3_5_images a_lora_learns_from_pictures
+        PASS [   5.845s] frugl-train::qwen4_moe loss_and_gradients_match_transformers
+        PASS [  20.131s] frugl-train::qwen4_moe few_experts_on_the_gpu_give_the_logits_of_c
+        PASS [   0.016s] frugl-train::qwen4_moe quantized_files_have_the_same_program
+        PASS [   8.351s] frugl-train::qwen4_moe prompts_are_sampled_one_after_another
+        PASS [  10.639s] frugl-train::to_torch every_builtin_agrees_with_pytorch
+        PASS [   8.172s] frugl-train::to_torch new_programs_agree_with_pytorch
+        PASS [   1.512s] frugl-train::wine trains_like_pytorch
+        PASS [   2.873s] frugl-train::zaya loss_and_gradients_match_transformers
+        PASS [   0.094s] frugl-train::zaya q4_leaves_the_router_alone
+        PASS [   0.030s] frugl-train::zaya the_config_gives_the_choices_of_frugl_new
+        PASS [  39.767s] frugl-train::to_torch examples_agree_with_pytorch
+────────────
+     Summary [ 275.520s] 81 tests run: 81 passed, 878 skipped

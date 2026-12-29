@@ -1,0 +1,17 @@
+    Starting 1 test across 1 binary (90 tests skipped)
+        FAIL [   0.270s] frugl-codegen-c::c_vs_interp bf16_f16_and_i8_round_trip_exactly
+  stdout ───
+    running 1 test
+    test bf16_f16_and_i8_round_trip_exactly ... FAILED
+    failures:
+    failures:
+        bf16_f16_and_i8_round_trip_exactly
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.27s
+  stderr ───
+    thread 'bf16_f16_and_i8_round_trip_exactly' (10358) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    round_trip: tensor 0[4]: own kernels 1.015625 vs C 1.0078125
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.282s] 1 test run: 0 passed, 1 failed, 90 skipped
+ended at the first wrong number
+error: test run failed

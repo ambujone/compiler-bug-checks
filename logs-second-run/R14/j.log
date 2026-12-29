@@ -1,0 +1,20 @@
+   Compiling frugl-codegen-c v0.5.15 (/w/src/crates/frugl-codegen-c)
+    Finished `test` profile [unoptimized] target(s) in 1.51s
+────────────
+ Nextest run ID 4e8ea10e-7d73-4d89-b346-e4ce68203f5d with nextest profile: ci
+    Starting 1 test across 1 binary (90 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.053s] ccache: scripts/test-ccache.sh
+        PASS [   1.252s] frugl-codegen-c::c_vs_interp powers_have_the_interpreters_bits
+────────────
+     Summary [   1.306s] 1 test run: 1 passed, 90 skipped
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+ Nextest run ID 371bd2aa-d913-4a57-b6fc-c4adc0de9334 with nextest profile: ci
+    Starting 1 test across 1 binary
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.050s] ccache: scripts/test-ccache.sh
+        PASS [   3.257s] frugl-train::joins joined_features_keep_their_gradients_and_bits
+────────────
+     Summary [   3.308s] 1 test run: 1 passed, 0 skipped

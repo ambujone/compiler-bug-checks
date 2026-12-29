@@ -1,0 +1,20 @@
+    }
+    test joined_features_keep_their_gradients_and_bits ... FAILED
+    failures:
+    failures:
+        joined_features_keep_their_gradients_and_bits
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+  stderr ───
+    thread '<unnamed>' (17553) panicked at crates/frugl-train/tests/joins.rs:145:16:
+    Err(Internal("b21 `n52` at [2816, 3200) overlaps b83 `n177` at [2560, 2848), which k61 writes before k81 uses b21 `n52`"))
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread '<unnamed>' (17555) panicked at crates/frugl-train/tests/joins.rs:145:16:
+    Err(Internal("b36 `n92` at [5376, 5472) overlaps b55 `n134` at [5312, 5408), which k38 writes before k81 uses b36 `n92`"))
+    thread '<unnamed>' (17552) panicked at crates/frugl-train/tests/joins.rs:145:16:
+    Err(Internal("b67 `n177` at [1856, 2240) overlaps b70 `n188` at [1536, 1920), which k51 writes before k52 uses b67 `n177`"))
+    thread 'joined_features_keep_their_gradients_and_bits' (17551) panicked at crates/frugl-train/tests/joins.rs:181:5:
+    a scoped thread panicked
+────────────
+     Summary [   8.979s] 10/27 tests run: 3 passed, 7 failed, 552 skipped
+warning: 17/27 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+error: test run failed

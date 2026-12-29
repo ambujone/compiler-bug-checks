@@ -1,0 +1,37 @@
+--- a/crates/frugl-autodiff/src/gather.rs
++++ b/crates/frugl-autodiff/src/gather.rs
+@@ -496,7 +496,7 @@
+                     _ if factor && batch(a) && is_whole(g, a) => {}
+                     Some(t) => found.push(t),
+                     // Such as numbers of the batch scaled by their largest.
+-                    None if factor && !columns => todo.push((a, true)),
++                    None if factor && !(columns && adds_up(g, d)) => todo.push((a, true)),
+                     None if columns => {
+                         return Err(AdError::new(
+                             None,
+@@ -565,6 +565,25 @@
+     }
+     let least = found.iter().fold(0.0, |x: f64, t| x.max(t.least));
+     Ok(Some(Targets { least, ..first }))
++}
++
++/// Whether `x` is a sum, also where a constant is added to it, or a mean.
++fn adds_up(g: &Graph, x: NodeId) -> bool {
++    let node = g.node(x);
++    let is_const = |x: NodeId| matches!(g.node(x).op, Op::Const(_));
++    match (&node.op, &node.args[..]) {
++        (
++            Op::Reduce {
++                op: ReduceOp::Sum, ..
++            },
++            _,
++        ) => true,
++        (Op::Reshape | Op::Broadcast | Op::Cast, &[a]) => adds_up(g, a),
++        (Op::Binary(BinaryOp::Div | BinaryOp::Mul | BinaryOp::Add | BinaryOp::Max), &[a, b]) => {
++            is_const(b) && adds_up(g, a) || is_const(a) && adds_up(g, b)
++        }
++        _ => false,
++    }
+ }
+ 
+ /// Whether `x` is one number for the whole batch, also where it is broadcast.

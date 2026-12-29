@@ -1,0 +1,20 @@
+    thread 'a_prompt_reads_shared_heads_and_windows_in_one_kernel' (16791) panicked at crates/frugl-autodiff/src/emit.rs:17:33:
+    autodiff built an ill-typed matmul: matmul batch dims differ: [1, 2, 256] vs [1, 2, 2]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to test failure: 1 test still running
+        FAIL [   0.049s] frugl-train::cuda experts_and_recurrent_layers_read_host_memory
+  stdout ───
+    running 1 test
+    test experts_and_recurrent_layers_read_host_memory ... FAILED
+    failures:
+    failures:
+        experts_and_recurrent_layers_read_host_memory
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 48 filtered out; finished in 0.03s
+  stderr ───
+    thread 'experts_and_recurrent_layers_read_host_memory' (16794) panicked at crates/frugl-autodiff/src/emit.rs:17:33:
+    autodiff built an ill-typed decay_mul: decay_mul needs a and b [..N, T, K], x [..N, T, V] and g [..N, T], got f32[1,2,16,2,8], f32[1,2,2
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.145s] 7/11 tests run: 0 passed, 7 failed, 745 skipped
+warning: 4/11 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+error: test run failed

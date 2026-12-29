@@ -1,0 +1,13 @@
+────────────
+    Starting 1 test across 1 binary (1 test and 4 binaries skipped)
+        PASS [  24.419s] frugl-codegen-cuda::example/cuda_times tests::a_budget_holds_for_the_memory_outside_the_arena
+────────────
+     Summary [  24.445s] 1 test run: 1 passed, 1 skipped
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+    Starting 3 tests across 2 binaries (61 tests skipped)
+        PASS [   0.636s] frugl-train::pieces a_cuda_budget_counts_the_memory_outside_the_arena
+        PASS [   1.409s] frugl-train::pieces a_cuda_step_in_pieces_stays_close
+        PASS [   1.162s] frugl-train::pieces a_step_for_short_rows_keeps_to_the_cuda_budget
+────────────
+     Summary [   1.814s] 3 tests run: 3 passed, 61 skipped

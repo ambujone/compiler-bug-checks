@@ -1,0 +1,22 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	2 tests: finetune accumulated_chats_train_as_in_transformers, tests::groups_train_as_in_trl
+i	caught	1 tests: cuda f16_matmuls_on_two_devices_train_as_on_one
+j	caught	2 tests: pair::tests::a_computer_that_leaves_changes_nothing, pair::tests::a_computer_that_stops_does_not_hold_the_other
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+h	missed	
+g	missed	

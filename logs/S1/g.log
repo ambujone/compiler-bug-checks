@@ -1,0 +1,20 @@
+  stdout ───
+    running 1 test
+    test every_example_has_a_plan_that_verifies ... FAILED
+    failures:
+    failures:
+        every_example_has_a_plan_that_verifies
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 40 filtered out; finished in 51.78s
+  stderr ───
+    thread '<unnamed>' (27415) panicked at crates/frugl-sched/src/schedule.rs:3351:21:
+    a box lies across the edge of a pad
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread '<unnamed>' (27418) panicked at crates/frugl-sched/src/schedule.rs:3351:21:
+    a box lies across the edge of a pad
+    thread '<unnamed>' (27417) panicked at crates/frugl-sched/src/schedule.rs:3351:21:
+    a box lies across the edge of a pad
+    thread 'every_example_has_a_plan_that_verifies' (27328) panicked at crates/frugl-plan/tests/fit.rs:1294:5:
+    a scoped thread panicked
+────────────
+     Summary [  51.828s] 1 test run: 0 passed, 1 failed, 82 skipped
+error: test run failed

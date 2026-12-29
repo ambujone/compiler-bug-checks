@@ -1,0 +1,20 @@
+        PASS [  13.282s] frugl-train::cuda queued_draws_give_the_text_of_waited_draws
+        PASS [  15.197s] frugl-train::cuda masked_targets_train_as_in_c
+        PASS [   3.893s] frugl-train::cuda resuming_continues_the_run_exactly
+        PASS [   5.395s] frugl-train::cuda sampling_during_training_leaves_the_run_unchanged
+        PASS [  10.341s] frugl-train::cuda tiny_is_close_to_the_interpreter_and_c
+        PASS [  12.178s] frugl-train::devices an_f16_overflow_on_several_cuda_devices_says_why
+        PASS [  25.088s] frugl-train::cuda the_models_that_write_text_fit_beside_each_step
+        PASS [   5.964s] frugl-train::devices checkpoints_of_several_devices_are_those_of_one
+        PASS [   5.232s] frugl-train::devices nine_cuda_devices_train_as_one
+        PASS [  10.399s] frugl-train::devices several_devices_train_as_one
+        PASS [  21.583s] frugl-train::devices cuda_on_several_devices_trains_as_on_one
+        PASS [   0.228s] frugl-train::moe_lora cuda_steps_count_memory_outside_the_arena
+        PASS [   0.525s] frugl-train::pieces a_cuda_budget_counts_the_memory_outside_the_arena
+        PASS [   7.086s] frugl-train::pieces a_cuda_step_in_pieces_stays_close
+        PASS [   1.664s] frugl-train::pieces a_step_for_short_rows_keeps_to_the_cuda_budget
+        PASS [   2.056s] frugl-train::qwen3_5 cuda_joins_the_lora_products_of_layers_that_share_an_input
+        PASS [  19.024s] frugl-train::devices weights_in_host_memory_train_on_several_devices
+        PASS [  21.950s] frugl-train::short shorter_steps_keep_to_the_plan_of_two_devices
+────────────
+     Summary [ 295.758s] 41 tests run: 41 passed, 918 skipped

@@ -1,0 +1,20 @@
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.049s] ccache: scripts/test-ccache.sh
+        FAIL [   0.469s] frugl-train::grpo the_shortest_step_counts_its_tokens
+  stdout ───
+    running 1 test
+    test the_shortest_step_counts_its_tokens ... FAILED
+    failures:
+    failures:
+        the_shortest_step_counts_its_tokens
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.45s
+  stderr ───
+    checking the reward for up to 12 s with at most 16 replies: an empty one and filler. No right answer is in the data as `answer`, `solution`, `ground_truth`, `label`
+    the reward is not checked: its command answers 4 scores also for a group of 2 replies
+    thread 'the_shortest_step_counts_its_tokens' (16327) panicked at crates/frugl-train/tests/grpo.rs:196:5:
+    [Log { step: 1, loss: 0.016679704189300537, tokens: 128, val: None, sample: None, grpo: Some(GrpoLog { reward: 0.5, tied: [], range: (0.0, 1.0), length: 4.0 }) }, Log { step: 2, loss: -0.010004937648773193, tokens: 96, val: None, sample: None, grpo: Some(GrpoLog { reward: 1.25, tied: [], range: (0.0, 2.0), length: 4.0 }) }, Log { step: 3, loss: -0.009674161672592163, tokens: 256, val: None, sa
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.519s] 1 test run: 0 passed, 1 failed, 7 skipped
+ended at the first wrong number
+error: test run failed

@@ -1,0 +1,20 @@
+    test touches::every_graph_touches_what_its_kernels_say ... FAILED
+    failures:
+    failures:
+        touches::every_graph_touches_what_its_kernels_say
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 6.71s
+  stderr ───
+    thread '<unnamed>' (15950) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:45:9:
+    element 18446744073709551612 of `kc`
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread '<unnamed>' (15947) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:45:9:
+    element 18446744073709551612 of `n3`
+    thread '<unnamed>' (15948) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:45:9:
+    element 18446744073709551316 of `copy.put`
+    thread '<unnamed>' (15949) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:45:9:
+    element 18446744073709551613 of `copy.put`
+    thread 'touches::every_graph_touches_what_its_kernels_say' (15927) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:344:
+    a scoped thread panicked
+────────────
+     Summary [   6.726s] 1 test run: 0 passed, 1 failed, 6 skipped
+error: test run failed

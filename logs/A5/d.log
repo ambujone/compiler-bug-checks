@@ -1,0 +1,20 @@
+1001968 gradient wrong 0.000e0 0.000e0 d loss / d p0[1]: 1.5099620819091797e-1 vs 3.019924163849552e-1 by differences (bound 1.4e-3)
+1001967 gradient wrong 0.000e0 0.000e0 d loss / d p2[0]: -2.605680227279663e-1 vs -4.13666653487077e-2 by differences (bound 6.8e-8)
+1001969 gradient wrong 0.000e0 0.000e0 d loss / d p2[1]: 2.0743894577026367e-1 vs 4.148778915413764e-1 by differences (bound 2.1e-6)
+1001970 gradient wrong 0.000e0 0.000e0 d loss / d p2[0]: 2.2599948536265982e-1 vs 4.519989707407745e-1 by differences (bound 2.4e-6)
+1001972 gradient wrong 0.000e0 0.000e0 d loss / d p1[14]: 3.125e-2 vs 6.2499999997633886e-2 by differences (bound 4.2e-7)
+1001974 gradient wrong 0.000e0 0.000e0 d loss / d p5[3]: -1.9270319546668438e-1 vs -3.8540639097917045e-1 by differences (bound 1.4e-3)
+1001977 gradient wrong 0.000e0 0.000e0 d loss / d p7[108]: 7.775126478989506e-3 vs 7.797078700744197e-3 by differences (bound 3.3e-8)
+1001978 gradient wrong 0.000e0 0.000e0 d loss / d p4[2]: 0e0 vs -2.401206481872364e-1 by differences (bound 1.4e-3)
+1001980 gradient wrong 0.000e0 0.000e0 d loss / d p3[1]: 3.8587084680559386e-1 vs 5.073451191961453e0 by differences (bound 1.4e-5)
+1001983 gradient wrong 0.000e0 0.000e0 d loss / d p1[1]: 5.234775336281848e-1 vs 5.469251712852952e-1 by differences (bound 5.6e-6)
+1001987 gradient wrong 0.000e0 0.000e0 d loss / d p5[14]: 0e0 vs -2.885072556191304e-1 by differences (bound 3.6e-7)
+1001990 gradient wrong 0.000e0 0.000e0 d loss / d p5[0]: 3.333333333333333e-1 vs 6.666666666710341e-1 by differences (bound 6.8e-7)
+1001993 gradient wrong 0.000e0 0.000e0 d loss / d p0[75]: 0e0 vs -2.47082859727854e-2 by differences (bound 1.3e-6)
+1001994 gradient wrong 0.000e0 0.000e0 d loss / d p2[0]: 0e0 vs -9.999999974752426e-1 by differences (bound 1.4e-6)
+1001992 gradient wrong 0.000e0 0.000e0 d loss / d p3[0]: -3.409420014166503e-1 vs 1.318115997195335e0 by differences (bound 1.1e-5)
+1001998 gradient wrong 0.000e0 0.000e0 d loss / d p0[0]: 1.5350267577805164e-3 vs -1.9593777085269434e-1 by differences (bound 1.4e-3)
+1001999 gradient wrong 0.000e0 0.000e0 d loss / d p5[1]: 2.0544229849233667e-1 vs 2.1763913879424554e-1 by differences (bound 6.0e-7)
+measured 2000 of 2000 programs from seed 1000000, 1282 differences, 2 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 1.90s

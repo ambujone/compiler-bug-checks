@@ -1,0 +1,15 @@
+--- a/crates/frugl-ir/src/validate.rs
++++ b/crates/frugl-ir/src/validate.rs
+@@ -238,11 +238,7 @@
+             let ok = x.dtype == t.dtype
+                 && start.len() == x.rank()
+                 && t.rank() == x.rank()
+-                && (0..x.rank()).all(|k| {
+-                    start[k]
+-                        .checked_add(x.shape[k])
+-                        .is_some_and(|end| end <= t.shape[k])
+-                });
++                && (0..x.rank()).all(|k| start[k] + x.shape[k] <= t.shape[k]);
+             if !ok {
+                 return Err(format!("cannot pad {x} at {start:?} into {t}"));
+             }

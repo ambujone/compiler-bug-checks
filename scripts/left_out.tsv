@@ -1,0 +1,40 @@
+# id, tests left out, kinds of stored PyTorch cases left out, why. Bugs without a line have no such test.
+R01	softmax_xent_long_rows|long_softmax_rows_keep_their_small_terms		came with the fix (xent_long.fgir too)
+R02	bad_index_fails_the_step		the fix added its cases to this test
+R03	build_of_a_program_emits_its_training_step		the fix rewrote this test of frugl-cli
+R04	max_and_min_of_nan_zeros_and_infinities		came with the fix, in C and later in CUDA
+R05	bad_index_fails_the_step		the fix let malloc fill memory in the CUDA tests: without/R05.patch takes that off
+R08	a_step_never_reads_or_writes_past_what_it_was_given|an_arena_knows_which_tensors_lie_in_it		came with the fix
+R09	huge_shapes_get_an_error_with_the_line|a_built_graph_with_a_huge_shape_is_invalid|a_changed_token_never_panics		came with the fix
+R10	sizes_add_up_to_what_a_computer_can_address|buffers_that_no_computer_can_address_are_an_error|a_step_that_no_computer_can_address_is_an_error|a_gradient_too_large_for_a_tensor_is_an_error|flops_that_do_not_fit_in_64_bits_are_the_most_that_do|a_matmul_of_2_pow_66_multiply_adds_is_emitted		came with the fix or for the same overflow on the same day
+R11	an_updated_param_is_an_output_too		came with the fix
+R12	pow_of_zero_to_the_zero_is_flat		came with the fix
+R13	sqrt_at_zero|adamw_at_a_zero_gradient		came with the fix, the second a day later for the same slope
+R14	pow_in_its_exponent	pow	came with the fix, the stored cases of pow too
+R15	binary_ops|max_and_min_of_a_constant	max|min	the fix changed the expected ties in them and in the stored cases of max and min
+R16	reductions|reduce_max_shares_the_gradient_of_a_tie|a_tie_of_many_bf16_values_is_counted_exactly	reduce_max	the fix changed the expected ties in them and in the stored cases of reduce_max
+R17	f64_rounds_once		came with the fix
+R18	both_branches_of_a_where_add_up		came with the fix
+R19	powers_have_the_interpreters_bits|pow_has_the_interpreters_bits_with_the_flags_of_a_step		came with the fix and with its follow-up
+R21	a_term_without_a_divisor_is_weighed_too|only_the_sum_of_a_mask_weighs_a_batch|every_target_weighs_the_same|other_losses_are_averaged_over_the_batches		came with the fix or were changed by it
+R22	accumulated_batches_divide_by_a_constant_or_a_count		the fix added its case to it
+R23	accumulated_batches_divide_by_a_constant_or_a_count		the fix added its case to it
+R24	only_a_sum_over_targets_lets_rows_change_their_batch		the fix added its case to it
+R25	the_proof_refuses_rows_in_the_place_of_classes|programs_need_their_mask|the_proof_passes_only_models_that_see_no_target|the_proof_refuses_what_a_run_misses|a_sealed_run_changes_every_place|a_gate_that_opens_after_the_last_step_is_refused|an_infinite_value_shows_no_later_letter		came with the fix or were changed by it
+R26	a_cache_stays_whole_without_a_proof_of_the_window		the fix added its case to it
+R27	a_batch_runs_the_gemms_of_the_step		came with the fix
+R29	batches_that_share_an_index_multiply_one_matrix		came with the fix
+R30	a_scalar_in_two_passes_is_updated_once		came with the fix
+R31	steps_of_each_length_read_the_trained_weights_in_f16		came with the fix, the one of grpo.rs a day later
+R32	a_budget_does_not_change_the_held_out_loss_of_a_lora		came with the fix
+R35	a_large_i32_is_exact|an_i32_that_f32_would_round_is_an_error|a_program_tells_large_numbers_apart|whole_numbers_that_f32_rounds_are_refused		came with the fix or a day later for the same numbers
+R36	train_with_a_reward_runs_grpo		the fix rewrote this test of frugl-cli
+R37			the assertions of the fix in src/grpo.rs come off with the code
+R38	a_pad_of_nothing_keeps_its_param		came with the fix
+R39	two_states_take_the_value_of_one_put		came with the fix
+C3-old	buffers_that_share_memory_are_not_restrict		the test of 24 December
+S7-old			without/S7.patch takes the cases of 24 December out of matmul.fgir and views.fgir
+S2-old			without/S2.patch takes the cases of 24 December out of matmul.fgir and views.fgir
+C5-old			without/C5.patch gives the test graphs back their tolerance of 1e-5
+C1-old			MEASURE_OLD=flags runs the random programs with the flags before 24 December
+M2-old			MEASURE_OLD=narrow leaves out the comparison of 24 December

@@ -1,0 +1,17 @@
+────────────
+    Starting 1 test across 5 binaries (111 tests skipped)
+        FAIL [   0.008s] frugl-codegen-c::c_vs_interp an_updated_param_is_an_output_too
+  stdout ───
+    running 1 test
+    test an_updated_param_is_an_output_too ... FAILED
+    failures:
+    failures:
+        an_updated_param_is_an_output_too
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+  stderr ───
+    thread 'an_updated_param_is_an_output_too' (23154) panicked at crates/frugl-plan/src/inplace.rs:424:9:
+    b2 is still used
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.039s] 1 test run: 0 passed, 1 failed, 111 skipped
+error: test run failed

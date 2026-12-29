@@ -1,0 +1,12 @@
+--- a/crates/frugl-plan/src/remat.rs
++++ b/crates/frugl-plan/src/remat.rs
+@@ -227,6 +227,9 @@
+         for k in order {
+             args[k] = self.value(n.args[k].index(), own);
+         }
++        if let frugl_ir::Op::Binary(_) = n.op {
++            args.sort();
++        }
+         let scope = match n.origin.scope.strip_prefix("fwd") {
+             Some(rest) if rest.is_empty() || rest.starts_with('/') => format!("recompute{rest}"),
+             _ => format!("recompute/{}", n.origin.scope),

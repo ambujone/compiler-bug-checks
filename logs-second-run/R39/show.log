@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID b2f5684c-1980-4ffd-b924-b4d7849ff893 with nextest profile: ci
+    Starting 1 test across 1 binary (90 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.038s] ccache: scripts/test-ccache.sh
+        FAIL [   0.453s] frugl-codegen-c::c_vs_interp two_states_take_the_value_of_one_put
+  stdout ───
+    running 1 test
+    test two_states_take_the_value_of_one_put ... FAILED
+    failures:
+    failures:
+        two_states_take_the_value_of_one_put
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.44s
+  stderr ───
+    thread 'two_states_take_the_value_of_one_put' (45496) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:176:9:
+    put_twice (Portable) step 1 b[2]: C 0 vs interpreter -0.8662376403808594 (relative error 1e0, to tensor max 1e0)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.493s] 1 test run: 0 passed, 1 failed, 90 skipped
+error: test run failed

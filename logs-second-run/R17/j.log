@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID 1016c547-9c9e-4086-90e8-e6ac6525d47d with nextest profile: ci
+    Starting 2 tests across 2 binaries (31 tests and 6 binaries skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.052s] ccache: scripts/test-ccache.sh
+        PASS [   0.015s] frugl-interp::eval casts_round_to_storage
+        PASS [   0.017s] frugl-interp::eval every_op_evaluates_in_f32_and_f64
+────────────
+     Summary [   0.070s] 2 tests run: 2 passed, 31 skipped
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.03s
+────────────
+ Nextest run ID 50838926-54f5-4379-888f-2b8e7562037a with nextest profile: ci
+    Starting 2 tests across 2 binaries (14 tests and 2 binaries skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.050s] ccache: scripts/test-ccache.sh
+        PASS [   0.566s] frugl-train::selfcheck a_large_loss_raises_no_alarm
+        PASS [   2.444s] frugl-train::pairs dpo_learns_the_chosen_replies
+────────────
+     Summary [   2.495s] 2 tests run: 2 passed, 14 skipped

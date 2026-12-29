@@ -1,0 +1,35 @@
+diff --git a/crates/frugl-autodiff/src/gather.rs b/crates/frugl-autodiff/src/gather.rs
+index b403874f..e9f05ff8 100644
+--- a/crates/frugl-autodiff/src/gather.rs
++++ b/crates/frugl-autodiff/src/gather.rs
+@@ -496,7 +496,7 @@ fn divisor(g: &Graph, loss: NodeId) -> Result<Option<Targets>, AdError> {
+                     _ if factor && batch(a) && is_whole(g, a) => {}
+                     Some(t) => found.push(t),
+                     // Such as numbers of the batch scaled by their largest.
+-                    None if factor && !columns => todo.push((a, true)),
++                    None if factor && !(columns && adds_up(g, d)) => todo.push((a, true)),
+                     None if columns => {
+                         return Err(AdError::new(
+                             None,
+@@ -567,6 +567,21 @@ fn divisor(g: &Graph, loss: NodeId) -> Result<Option<Targets>, AdError> {
+     Ok(Some(Targets { least, ..first }))
+ }
+ 
++/// Whether `x` is a sum or computed from one, such as a mean or the root of a
++/// sum of squares.
++fn adds_up(g: &Graph, x: NodeId) -> bool {
++    let node = g.node(x);
++    match node.op {
++        Op::Reduce {
++            op: ReduceOp::Sum, ..
++        } => true,
++        Op::Reshape | Op::Broadcast | Op::Cast | Op::Unary(_) | Op::Binary(_) | Op::Where => {
++            node.args.iter().any(|&a| adds_up(g, a))
++        }
++        _ => false,
++    }
++}
++
+ /// Whether `x` is one number for the whole batch, also where it is broadcast.
+ /// The sum of each row is not, even if the batch has one row.
+ fn is_whole(g: &Graph, x: NodeId) -> bool {

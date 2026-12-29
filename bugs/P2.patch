@@ -1,0 +1,11 @@
+--- a/crates/frugl-plan/src/live.rs
++++ b/crates/frugl-plan/src/live.rs
+@@ -59,7 +59,7 @@
+         touch(b, 0);
+     }
+     for (i, k) in p.kernels.iter().enumerate() {
+-        k.each_read(|b| touch(b, i + 1));
++        k.each_read(|b| touch(b, i));
+         k.each_write(|b| touch(b, i + 1));
+     }
+     for (_, b) in &p.outputs {

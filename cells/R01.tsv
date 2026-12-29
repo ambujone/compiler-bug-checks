@@ -1,0 +1,31 @@
+show	shown	softmax_xent_long_rows|long_softmax_rows_keep_their_small_terms: caught
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	missed	
+i	caught	1 tests: cuda_vs_interp the_gradient_of_sure_logits_keeps_its_values_in_f16
+j	caught	1 tests: chat short_held_out_rows_take_a_shorter_evaluation
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+d	missed	
+d-a	missed	
+d-b	missed	
+e	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+g	missed	
+h	missed	
+i	caught	1 tests: cuda_vs_interp the_gradient_of_sure_logits_keeps_its_values_in_f16
+j	caught	1 tests: chat short_held_out_rows_take_a_shorter_evaluation

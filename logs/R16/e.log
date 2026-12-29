@@ -1,0 +1,20 @@
+    %y = reduce_max(%x, axes=[0,2]) : f32[3,1]
+    output y = %y
+    set x 0.0 0.5 -0.5 0.5 0.5 -0.0 -0.5 0.0 -0.0
+    set v.x 0.5 -0.5 0.5 0.0 0.0 -0.0 -0.5 0.5 -0.5
+    set dy 0.5 -0.0 1.0
+    set v.dy -0.004526169263593765 -0.34114455250109543 -0.0044190258815689385
+    d.x[0] is -1.0, in PyTorch -0.5
+    case reduce_max 6
+    input x: f32[3,2,1]
+    %x = input(x) : f32[3,2,1]
+    %y = reduce_max(%x, axes=[0,2], keep) : f32[1,2,1]
+    output y = %y
+    set x 0.0 0.0 0.0 0.5 -0.5 -0.5
+    set v.x 0.5616673512623978 -0.623723177673404 0.7424146316413653 -0.24378395058455982 0.00044015774691175125 0.02332049459080232
+    set dy -1.0 0.0
+    set v.dy 0.8962851385103503 -0.16548385481816785
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.110s] 1 test run: 0 passed, 1 failed, 2 skipped
+error: test run failed

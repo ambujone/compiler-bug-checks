@@ -1,0 +1,11 @@
+--- a/crates/frugl-plan/src/quant.rs
++++ b/crates/frugl-plan/src/quant.rs
+@@ -403,8 +403,6 @@
+             let r = self.un(UnaryOp::Sqrt, r);
+             let k127 = self.konst(127.0, &f, &o);
+             let k = self.bin(BinaryOp::Mul, r, k127);
+-            let half = self.konst(0.5, &f, &o);
+-            let k = self.bin(BinaryOp::Add, k, half);
+             let one = self.konst(1.0, &f, &o);
+             let k = self.bin(BinaryOp::Max, k, one);
+             let v = self.copy_as(u.index(), x.shape);

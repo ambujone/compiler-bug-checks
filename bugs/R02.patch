@@ -1,0 +1,21 @@
+--- a/crates/frugl-codegen-c/src/emit.rs
++++ b/crates/frugl-codegen-c/src/emit.rs
+@@ -1761,7 +1761,7 @@
+         if table {
+             // This stops where the calls below do, or before.
+             i = calls.len();
+-            writeln!(w, "    for (int i = 0; i < {i}; i++) {{\n        step_[i].run(A_, at_ + step_[i].at);\n        if (*(int *)A_ != FRUGL_OK)\n            return NAN;\n    }}").unwrap();
++            writeln!(w, "    for (int i = 0; i < {i}; i++) {{\n        step_[i].run(A_, at_ + step_[i].at);\n    }}").unwrap();
+         }
+         while i < self.p.kernels.len() {
+             cross(w, i);
+@@ -1780,9 +1780,6 @@
+             }
+             .unwrap();
+             // Stop before any later kernel writes params or state.
+-            if matches!(&self.p.kernels[i].body, KernelBody::Loop(l) if indexed(l)) {
+-                writeln!(w, "    if (*(int *)A_ != FRUGL_OK)\n        return NAN;").unwrap();
+-            }
+             if self.watched {
+                 writeln!(w, "    watch_(on_, {});", i + 1).unwrap();
+             }

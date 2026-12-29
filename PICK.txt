@@ -1,0 +1,11 @@
+# from 701 cells
+C2 h
+R11 h
+R15 e
+R15 j
+R23 j
+R24 g
+R25 j
+R27 i
+S1 f
+S4 e

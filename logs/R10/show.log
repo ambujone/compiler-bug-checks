@@ -1,0 +1,17 @@
+────────────
+    Starting 2 tests across 6 binaries (60 tests skipped)
+        FAIL [   0.006s] frugl-sched::schedule buffers_that_no_computer_can_address_are_an_error
+  stdout ───
+    running 1 test
+    test buffers_that_no_computer_can_address_are_an_error ... FAILED
+    failures:
+    failures:
+        buffers_that_no_computer_can_address_are_an_error
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 41 filtered out; finished in 0.00s
+  stderr ───
+    thread 'buffers_that_no_computer_can_address_are_an_error' (20747) panicked at crates/frugl-sched/tests/schedule.rs:1339:53:
+    called `Result::unwrap_err()` on an `Ok` value: KernelProgram { buffers: [Buffer { name: "a", dtype: F32, elems: 1152921504606846976, ki
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.025s] 2 tests run: 1 passed, 1 failed, 60 skipped
+error: test run failed

@@ -1,0 +1,20 @@
+    Finished `test` profile [unoptimized] target(s) in 0.63s
+────────────
+ Nextest run ID 4d3ee9de-13a7-4375-a357-e0dce8ef27dd with nextest profile: ci
+    Starting 1 test across 1 binary (8 tests and 5 binaries skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.063s] ccache: scripts/test-ccache.sh
+        PASS [   0.022s] frugl-plan bound::tests::a_sum_in_place_counts_until_it_is_read
+────────────
+     Summary [   0.086s] 1 test run: 1 passed, 8 skipped
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.03s
+────────────
+ Nextest run ID d0f5fe36-1a9b-46b9-8e1e-a48874d7e591 with nextest profile: ci
+    Starting 2 tests across 1 binary (13 tests and 1 binary skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.067s] ccache: scripts/test-ccache.sh
+        PASS [   0.465s] frugl-train::pieces no_weights_wait_to_make_room_for_whole_logits
+        PASS [   3.625s] frugl-train::pieces a_step_for_short_rows_rounds_as_the_programs_step
+────────────
+     Summary [   3.692s] 2 tests run: 2 passed, 13 skipped

@@ -1,0 +1,11 @@
+--- a/crates/frugl-codegen-c/src/frugl_rt.h
++++ b/crates/frugl-codegen-c/src/frugl_rt.h
+@@ -1429,7 +1429,7 @@
+             frugl_pack_a(g, i, mc, g->k0, g->kc, ap);
+             for (jr = j; jr < j1; jr += FRUGL_NR)
+                 for (ir = 0; ir < mc; ir += FRUGL_MR)
+-                    frugl_gemm_block(g, g->k0 == 0, g->kc, ap + (ptrdiff_t)ir * g->kc,
++                    frugl_gemm_block(g, g->k0 == 0 || g->k0 + g->kc == g->k, g->kc, ap + (ptrdiff_t)ir * g->kc,
+                                      g->bp + (ptrdiff_t)jr * g->kc,
+                                      g->c + (ptrdiff_t)(i + ir) * g->ldc + g->j0 + jr,
+                                      mc - ir < FRUGL_MR ? mc - ir : FRUGL_MR,

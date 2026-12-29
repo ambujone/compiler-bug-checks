@@ -1,0 +1,20 @@
+    thread 'smollm2_gradients_match_central_differences' (16847) panicked at crates/frugl-autodiff/src/emit.rs:17:33:
+    autodiff built an ill-typed matmul: matmul batch dims differ: [2, 3, 6] vs [2, 3, 3]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        FAIL [   0.017s] frugl-autodiff::rules views
+  stdout ───
+    running 1 test
+    test views ... FAILED
+    failures:
+    failures:
+        views
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.01s
+  stderr ───
+    gradcheck reshape: max rel err 7.8e-10
+    thread 'views' (16848) panicked at crates/frugl-autodiff/tests/rules.rs:99:13:
+    permute: %3 again wrt Input(1): GradCheck { max_rel_err: 1.9885043374661853, worst: 15, passed: false }
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.055s] 3 tests run: 0 passed, 3 failed, 23 skipped
+ended at the first wrong number
+error: test run failed

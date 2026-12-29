@@ -1,0 +1,20 @@
+        a_prompt_multiplies_narrow_weights_without_the_library
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 1.52s
+  stderr ───
+    thread 'a_prompt_multiplies_narrow_weights_without_the_library' (20652) panicked at crates/frugl-codegen-c/tests/support/mod.rs:218:5:
+    FRUGL_THREADS="3" "/tmp/frugl-c-prompt-20644-3/prompt" failed with exit status: 1
+    kind 2, 12 by 67 of 37: C[0][0] is 0.506491, not -0.20695
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   2.345s] frugl-codegen-c::c_vs_interp bad_pick_fails_the_step
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.002s] frugl-codegen-c::c_vs_interp dot_products_have_the_same_bits_with_avx2
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   3.876s] frugl-codegen-c::c_vs_interp a_split_product_with_narrow_weights_runs_in_runs_of_rows
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   3.894s] 4/9 tests run: 1 passed, 3 failed, 82 skipped
+warning: 5/9 tests were not run due to signal
+error: test run failed

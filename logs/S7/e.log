@@ -1,0 +1,20 @@
+  stderr ───
+    thread 'loss_and_gradients_match_transformers' (743) panicked at crates/frugl-train/tests/common/small.rs:499:13:
+    assertion `left == right` failed
+      left: [-0.00063965865, 0.00016935187, 6.3543645e-5, -0.0007098012, -0.00044976964, 0.0001948808, -0.000109919885, -0.00015634076, -0.0
+     right: [-0.000710323, 0.00017454347, 9.104709e-5, -0.000729508, -0.00044259615, 0.00022717987, -0.00012983917, -0.00017748291, -0.00136
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [   4.250s] frugl-train::muse_glimmer lora_trains_as_planned
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   6.064s] frugl-train::muse_glimmer gradients_match_central_differences
+  stdout ───
+    running 1 test
+    frozen true: 64 tensors, largest difference 4.8e-10
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.007s] frugl-train::muse_glimmer loss_and_gradients_match_transformers
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  52.220s] 32/43 tests run: 29 passed, 3 failed, 789 skipped
+warning: 11/43 tests were not run due to signal
+error: test run failed

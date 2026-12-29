@@ -1,0 +1,11 @@
+The code of this check is the same as on the clean main.
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.03s
+────────────
+ Nextest run ID f3ed566a-2f48-4c0e-8bdc-b0a68ed1827e with nextest profile: ci
+    Starting 1 test across 1 binary (3 tests and 1 binary skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.060s] ccache: scripts/test-ccache.sh
+        PASS [   1.366s] frugl-train::grams every_way_to_run_reads_the_same_rows
+────────────
+     Summary [   1.426s] 1 test run: 1 passed, 3 skipped

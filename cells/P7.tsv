@@ -1,0 +1,22 @@
+a	error	7 programs, plan, first seed 17
+c-a-1e-5	error	7 programs, plan, first seed 17
+r-a-1e-5	error	7 programs, plan, first seed 17
+c-a-1e-3	error	7 programs, plan, first seed 17
+r-a-1e-3	error	7 programs, plan, first seed 17
+d-a	missed	
+d-b	missed	
+d	missed	
+g	caught	236 programs, plan, first seed 17
+h	error	7 programs, plan, first seed 17
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: cifar evaluation_keeps_to_the_budget_of_the_step
+i	error	10 tests: cuda_vs_interp matmul_flags_batches_and_views, cuda_vs_interp copies_back_to_host_memory_land_in_time, cuda_vs_interp random_programs
+j	error	17 tests: fit a_swiglu_layer_keeps_only_the_gate_and_its_tanh, fit plans_with_joined_gradients_give_the_same_results, fit updates_wait_for_gradients_that_are_joined_for_cuda
+b	error	229 programs, plan, first seed 1000004
+c-b-1e-5	error	229 programs, plan, first seed 1000004
+r-b-1e-5	error	229 programs, plan, first seed 1000004
+c-b-1e-3	error	229 programs, plan, first seed 1000004
+r-b-1e-3	error	229 programs, plan, first seed 1000004
+h	error	1 tests: differential touches::every_graph_touches_what_its_kernels_say
+g	caught	236 programs, plan, first seed 17

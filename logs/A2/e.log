@@ -1,0 +1,20 @@
+    failures:
+        against_stored_values
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.04s
+  stderr ───
+    thread 'against_stored_values' (6052) panicked at crates/frugl-autodiff/tests/torch.rs:689:5:
+    1 cases differ:
+    d.x[1] is 0.8780303539845842, in PyTorch -0.47949674501
+    case permute 4
+    input x: f32[1,2,2,2]
+    %x = input(x) : f32[1,2,2,2]
+    %y = permute(%x, perm=[1,2,3,0]) : f32[2,2,2,1]
+    output y = %y
+    set x -1.0 -1.0 1.0 -2.0 1.0 -0.0 -0.5 -0.0
+    set v.x -0.14394606000034238 -0.6924753546779989 -0.6158939564595505 -0.7243401073141076 -0.8535998739424835 0.4747512841830228 0.125688
+    set dy -0.7500090850498315 -0.47949674501219675 -0.30469994501247855 -0.42556053624846535 0.8780303539845842 -0.7178913255724593 0.90497
+    set v.dy 0.0 0.5 0.5 -0.5 0.5 0.0 -0.0 -0.0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.072s] 1 test run: 0 passed, 1 failed, 2 skipped
+error: test run failed

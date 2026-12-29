@@ -1,0 +1,20 @@
+    thread 'f16_matmuls_on_two_devices_train_as_on_one' (13662) panicked at crates/frugl-train/tests/cuda.rs:159:5:
+    assertion `left == right` failed
+      left: [Some(Tensor { shape: [32, 256], data: [0.00031775385, -0.006500615, 0.004028555, -0.0083014, 0.010233996, -0.019567782, -0.0226
+     right: [Some(Tensor { shape: [32, 256], data: [4.4548622e-5, -0.0065512895, 0.004060053, -0.008291668, 0.009541079, -0.020286009, -0.02
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        PASS [  19.009s] frugl-train::cuda the_models_that_write_text_fit_beside_each_step
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   1.964s] frugl-train::devices an_f16_overflow_on_several_cuda_devices_says_why
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.170s] frugl-train::devices checkpoints_of_several_devices_are_those_of_one
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  31.454s] 7/12 tests run: 4 passed, 3 failed, 605 skipped
+warning: 5/12 tests were not run due to signal
+error: test run failed

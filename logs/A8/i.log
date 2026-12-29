@@ -1,0 +1,13 @@
+    Finished `test` profile [unoptimized] target(s) in 3.66s
+────────────
+    Starting 1 test across 1 binary (87 tests skipped)
+        PASS [   5.000s] frugl-codegen-cuda::cuda_vs_interp attention_runs_its_softmax_as_one_kernel_each_way
+────────────
+     Summary [   5.024s] 1 test run: 1 passed, 87 skipped
+   Compiling frugl-train v0.5.15 (S/w3/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 4.93s
+────────────
+    Starting 1 test across 12 binaries (161 tests skipped)
+        PASS [   1.699s] frugl-train::cuda a_prompt_reads_shared_heads_and_windows_in_one_kernel
+────────────
+     Summary [   1.717s] 1 test run: 1 passed, 161 skipped

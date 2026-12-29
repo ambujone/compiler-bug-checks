@@ -1,0 +1,17 @@
+   Compiling frugl-train v0.5.15 (S/w4/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 6.04s
+     Running tests/grams.rs (S/w4/target/debug/build/frugl-train/98f7fba3794dd875/out/grams-98f7fba3794dd875)
+running 1 test
+bytes of a copy: 3200
+bytes of a copy: 3200
+thread 'conversations_take_turns' (16163) panicked at crates/frugl-train/tests/grams.rs:391:9:
+assertion `left == right` failed: conversation 0 gets other numbers than alone
+  left: [[13832079507273547776, 13822649560830312448, 4607775612302524416, 13832156102109691904, 13825942688349814784, 4606466858994892800, 
+ right: [[13832079507273547776, 13822649560830312448, 4607775612302524416, 13832156102109691904, 13825942688349814784, 4606466858994892800, 
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conversations_take_turns ... FAILED
+failures:
+failures:
+    conversations_take_turns
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.59s
+error: test failed, to rerun pass `-p frugl-train --test grams`

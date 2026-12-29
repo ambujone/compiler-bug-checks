@@ -1,0 +1,20 @@
+crates/frugl-sched/src/attention.rs: only_writer is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove
+crates/frugl-sched/src/attention.rs: sum is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. I
+crates/frugl-sched/src/layout.rs: cache_bytes is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove th
+crates/frugl-sched/src/layout.rs: cache_places is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove t
+crates/frugl-sched/src/layout.rs: slots_bytes is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove th
+crates/frugl-sched/src/kir.rs: each_read is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. I
+crates/frugl-sched/src/kir.rs: each_write is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. 
+crates/frugl-sched/src/kir.rs: kernel_mut is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. 
+crates/frugl-sched/src/kir.rs: picks_at_once is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove tha
+crates/frugl-sched/src/kir.rs: table is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If no
+crates/frugl-sched/src/iota.rs: of is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If not,
+crates/frugl-sched/src/iota.rs: walks is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. If n
+crates/frugl-sched/src/schedule.rs: align is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. 
+crates/frugl-sched/src/schedule.rs: nodes is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that. 
+crates/frugl-sched/src/schedule.rs: values is new. If it changes a graph or a loop, name it under a rule of proofs/rules.txt and prove that.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    every_rewrite_has_its_proof
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+error: test failed, to rerun pass `-p frugl-ir --test proofs`

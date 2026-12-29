@@ -1,0 +1,13 @@
+diff --git a/crates/frugl-codegen-c/tests/c_vs_interp.rs b/crates/frugl-codegen-c/tests/c_vs_interp.rs
+index 128360db..44643b84 100644
+--- a/crates/frugl-codegen-c/tests/c_vs_interp.rs
++++ b/crates/frugl-codegen-c/tests/c_vs_interp.rs
+@@ -170,7 +170,7 @@ fn run_c(
+     // error relative to the tensor's magnitude.
+     errors(&got, expect, |what, i, cv, rv, e| {
+         let (bound, tol) = match gemm {
+-            GemmImpl::Portable => (e.elem, 0.0),
++            GemmImpl::Portable => (e.elem, TOL),
+             GemmImpl::Accelerate | GemmImpl::Cblas => (e.norm, library),
+         };
+         assert!(

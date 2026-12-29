@@ -1,0 +1,20 @@
+    called `Result::unwrap()` on an `Err` value: Internal("b204 `n769` at [62656, 62848) overlaps b217 `n801` at [62592, 62720), which k157 
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        FAIL [   0.148s] frugl-train::qwen3_5 cuda_joins_the_lora_products_of_layers_that_share_an_input
+  stdout ───
+    running 1 test
+    test cuda_joins_the_lora_products_of_layers_that_share_an_input ... FAILED
+    failures:
+    failures:
+        cuda_joins_the_lora_products_of_layers_that_share_an_input
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.14s
+  stderr ───
+    thread 'cuda_joins_the_lora_products_of_layers_that_share_an_input' (13009) panicked at crates/frugl-train/tests/qwen3_5.rs:300:40:
+    called `Result::unwrap()` on an `Err` value: Internal("b236 `n1230` at [196608, 198144) overlaps b681 `n2979` at [196544, 196672), which
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to test failure: 1 test still running
+        PASS [   4.233s] frugl-train::cuda queued_draws_give_the_text_of_waited_draws
+────────────
+     Summary [   5.546s] 7/8 tests run: 1 passed, 6 failed, 700 skipped
+warning: 1/8 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+error: test run failed

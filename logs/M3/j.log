@@ -1,0 +1,20 @@
+    failures:
+    failures:
+        matmuls_pick_their_b_from_a_table
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 9.17s
+  stderr ───
+    thread 'matmuls_pick_their_b_from_a_table' (19749) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:176:9:
+    picked (Portable) step 0 w8[2269440]: C -0.418701171875 vs interpreter -0.4169921875 (relative error 4.098360655737705e-3, to tensor max
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [  18.924s] frugl-codegen-c::c_vs_interp a_split_product_with_narrow_weights_runs_in_runs_of_rows
+  stdout ───
+    running 1 test
+  stderr ───
+    narrow_runs: right calls and values with ["-DFRUGL_NO_AMX", "-mno-fma"]
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   0.002s] frugl-codegen-c::c_vs_interp portable_gemm_with_alpha_and_beta
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  28.722s] 8 tests run: 4 passed, 4 failed, 83 skipped
+error: test run failed

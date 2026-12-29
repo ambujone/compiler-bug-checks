@@ -1,0 +1,17 @@
+    Starting 1 test across 1 binary (21 tests and 1 binary skipped)
+        FAIL [   0.007s] frugl-autodiff::rules dropout
+  stdout ───
+    running 1 test
+    test dropout ... FAILED
+    failures:
+    failures:
+        dropout
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+  stderr ───
+    thread 'dropout' (9064) panicked at crates/frugl-autodiff/tests/rules.rs:99:13:
+    dropout: %5 again wrt Input(1): GradCheck { max_rel_err: 1.0, worst: 5, passed: false }
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.024s] 1 test run: 0 passed, 1 failed, 21 skipped
+ended at the first wrong number
+error: test run failed

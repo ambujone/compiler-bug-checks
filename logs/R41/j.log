@@ -1,0 +1,7 @@
+The code of this check is the same as on the clean main.
+    Finished `test` profile [unoptimized] target(s) in 0.01s
+────────────
+    Starting 1 test across 1 binary (3 tests and 1 binary skipped)
+        PASS [   0.127s] frugl-train::grams every_way_to_run_reads_the_same_rows
+────────────
+     Summary [   0.144s] 1 test run: 1 passed, 3 skipped

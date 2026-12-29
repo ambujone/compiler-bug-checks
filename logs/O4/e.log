@@ -1,0 +1,20 @@
+ended at the first wrong number
+  stdout ───
+    running 1 test
+    `clip_grad_norm 0.05;`: off by 1.1216852051213928e0 in f64, 1.1216851244029244e0 in f32
+    test a_large_gradient_is_scaled_to_the_norm_like_clip_grad_norm ... FAILED
+    failures:
+    failures:
+        a_large_gradient_is_scaled_to_the_norm_like_clip_grad_norm
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.01s
+  stderr ───
+    thread 'a_large_gradient_is_scaled_to_the_norm_like_clip_grad_norm' (9261) panicked at crates/frugl-train/tests/clip.rs:235:5:
+    f64: 1.1216852051213928
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   0.004s] frugl-train::clip accumulated_gradients_are_clipped_after_averaging
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.037s] 3/4 tests run: 0 passed, 3 failed, 551 skipped
+warning: 1/4 tests were not run due to signal
+error: test run failed

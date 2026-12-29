@@ -1,0 +1,20 @@
+ended at the first wrong number
+  stdout ───
+    running 1 test
+    test params_of_a_group_use_its_step ... FAILED
+    failures:
+    failures:
+        params_of_a_group_use_its_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.24s
+  stderr ───
+    thread 'params_of_a_group_use_its_step' (14282) panicked at crates/frugl-autodiff/tests/template.rs:142:13:
+    attn_w: -0.01067547999867797 vs -0.010677815327721647
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   0.255s] frugl-autodiff::template program_adamw_matches_the_built_in_adamw
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   0.285s] 3 tests run: 0 passed, 3 failed, 9 skipped
+error: test run failed

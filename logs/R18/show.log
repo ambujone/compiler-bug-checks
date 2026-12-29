@@ -1,0 +1,17 @@
+────────────
+    Starting 1 test across 5 binaries (111 tests skipped)
+        FAIL [   1.132s] frugl-codegen-c::c_vs_interp both_branches_of_a_where_add_up
+  stdout ───
+    running 1 test
+    test both_branches_of_a_where_add_up ... FAILED
+    failures:
+    failures:
+        both_branches_of_a_where_add_up
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 1.13s
+  stderr ───
+    thread 'both_branches_of_a_where_add_up' (29365) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    where: tensor 0[0]: own kernels -0.8172550201416016 vs C 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   1.161s] 1 test run: 0 passed, 1 failed, 111 skipped
+error: test run failed

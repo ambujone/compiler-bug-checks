@@ -1,0 +1,15 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+   Compiling frugl-sched v0.5.15 (S/w3/src/crates/frugl-sched)
+   Compiling frugl-interp v0.5.15 (S/w3/src/crates/frugl-interp)
+   Compiling frugl-codegen-c v0.5.15 (S/w3/src/crates/frugl-codegen-c)
+   Compiling frugl-codegen-wgsl v0.5.15 (S/w3/src/crates/frugl-codegen-wgsl)
+   Compiling frugl-codegen-metal v0.5.15 (S/w3/src/crates/frugl-codegen-metal)
+   Compiling frugl-codegen-cuda v0.5.15 (S/w3/src/crates/frugl-codegen-cuda)
+   Compiling frugl-kernels v0.5.15 (S/w3/src/crates/frugl-kernels)
+   Compiling frugl-plan v0.5.15 (S/w3/src/crates/frugl-plan)
+   Compiling frugl-train v0.5.15 (S/w3/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 11.39s
+────────────
+    Starting 0 tests across 1 binary (16 tests skipped)
+────────────
+     Summary [   0.000s] 0 tests run: 0 passed, 16 skipped

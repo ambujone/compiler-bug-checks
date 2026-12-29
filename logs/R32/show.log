@@ -1,0 +1,18 @@
+    Starting 1 test across 78 binaries (958 tests skipped)
+        FAIL [   9.560s] frugl-train::cuda a_budget_does_not_change_the_held_out_loss_of_a_lora
+  stdout ───
+    running 1 test
+    test a_budget_does_not_change_the_held_out_loss_of_a_lora ... FAILED
+    failures:
+    failures:
+        a_budget_does_not_change_the_held_out_loss_of_a_lora
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 48 filtered out; finished in 9.55s
+  stderr ───
+    thread 'a_budget_does_not_change_the_held_out_loss_of_a_lora' (9036) panicked at crates/frugl-train/tests/cuda.rs:158:5:
+    assertion `left == right` failed
+      left: [Log { step: 1, loss: 3.408787488937378, tokens: 512, val: Some(3.4155004024505615), sample: None, grpo: None }]
+     right: [Log { step: 1, loss: 3.408787488937378, tokens: 512, val: Some(3.4154999256134033), sample: None, grpo: None }]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   9.585s] 1 test run: 0 passed, 1 failed, 958 skipped
+error: test run failed

@@ -1,0 +1,22 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	2 tests: adapter an_adapter_of_some_layers_runs_as_in_peft, adapter adapters_of_other_families_run_as_in_peft
+i	caught	2 tests: cuda a_lora_trains_on_small_and_large_activations, cuda a_prompt_reads_shared_heads_and_windows_in_one_kernel
+j	caught	1 tests: c_vs_interp maxima_in_lanes_give_the_interpreters_bits
+h	missed	
+g	missed	
+b	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)

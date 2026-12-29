@@ -1,0 +1,26 @@
+--- a/crates/frugl-train/src/grpo.rs
++++ b/crates/frugl-train/src/grpo.rs
+@@ -140,16 +140,21 @@
+             // Groups that all tie have no gradient, but the optimizer takes the
+             // step as in TRL. Where few replies score, its momentum is most of
+             // what a rare good one teaches.
++            let skip = self.ties_teach_nothing() && grpo.tied.len() == self.accumulate;
+             let start = Instant::now();
+             let mut tokens = 0;
+-            let loss = self.step_on(batches.len(), |j, micro| {
++            let loss = if skip {
++                0.0
++            } else {
++                self.step_on(batches.len(), |j, micro| {
+                 let batch = &batches[j - 1];
+                 tokens += match batch {
+                     Inputs::Tokens(b, _) if self.only_counts(b, micro) => 0,
+                     _ => self.read_by(batch),
+                 };
+                 engine.step(k, j, micro, batch)
+-            })?;
++            })?
++            };
+             let time = start.elapsed();
+             times.push(time);
+             losses.push(loss);

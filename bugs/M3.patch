@@ -1,0 +1,11 @@
+--- a/crates/frugl-codegen-c/src/frugl_rt.h
++++ b/crates/frugl-codegen-c/src/frugl_rt.h
+@@ -424,7 +424,7 @@
+     uint32_t u = frugl_bits(x);
+     if (x != x)
+         return (uint16_t)((u >> 16) | 0x40);
+-    return (uint16_t)((u + 0x7FFF + ((u >> 16) & 1)) >> 16);
++    return (uint16_t)((u + 0x8000) >> 16);
+ }
+ 
+ FRUGL_FN float frugl_f16_load(uint16_t h)

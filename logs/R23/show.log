@@ -1,0 +1,17 @@
+────────────
+    Starting 1 test across 78 binaries (958 tests skipped)
+        FAIL [   0.028s] frugl-train::columns accumulated_batches_divide_by_a_constant_or_a_count
+  stdout ───
+    running 1 test
+    test accumulated_batches_divide_by_a_constant_or_a_count ... FAILED
+    failures:
+    failures:
+        accumulated_batches_divide_by_a_constant_or_a_count
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.02s
+  stderr ───
+    thread 'accumulated_batches_divide_by_a_constant_or_a_count' (27059) panicked at crates/frugl-train/tests/columns.rs:309:26:
+    called `Result::unwrap_err()` on an `Ok` value: ()
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.045s] 1 test run: 0 passed, 1 failed, 958 skipped
+error: test run failed

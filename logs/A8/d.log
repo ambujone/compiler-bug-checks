@@ -1,0 +1,11 @@
+running 1 test
+measured 60 of 60 programs from seed 0, 0 differences, 0 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.12s
+running 1 test
+1001097 gradient wrong 0.000e0 0.000e0 d loss / d p13[14]: 2.0833333333333332e-2 vs 0e0 by differences (bound 1.3e-7)
+1001453 gradient wrong 0.000e0 0.000e0 d loss / d p7[0]: 7.41405859923244e-1 vs 5.070308599974815e-1 by differences (bound 1.4e-3)
+1001877 gradient wrong 0.000e0 0.000e0 d loss / d p2[3]: 1e0 vs 2.4999999999053554e-1 by differences (bound 2.9e-7)
+measured 2000 of 2000 programs from seed 1000000, 3 differences, 2 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 2.24s

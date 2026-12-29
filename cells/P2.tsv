@@ -1,0 +1,20 @@
+a	error	43 programs, plan, first seed 1
+c-a-1e-5	error	43 programs, plan, first seed 1
+r-a-1e-5	error	43 programs, plan, first seed 1
+c-a-1e-3	error	43 programs, plan, first seed 1
+r-a-1e-3	error	43 programs, plan, first seed 1
+d-a	missed	
+d-b	missed	
+d	missed	
+g	caught	1548 programs, plan, first seed 1
+h	error	1 tests: differential touches::every_graph_touches_what_its_kernels_say
+f	missed	
+f-guard	changed	only says that proved code changed
+e	error	7 tests: tests::groups_train_as_in_trl, adapter adapters_of_other_families_run_as_in_peft, adapter an_adapter_needs_its_program_and_model
+i	caught	1 tests: cuda_vs_interp bf16_f16_and_i8_round_trip_exactly
+j	caught	1 tests: fit a_llama_step_keeps_its_plans
+b	error	1505 programs, plan, first seed 1000000
+c-b-1e-5	error	1505 programs, plan, first seed 1000000
+r-b-1e-5	error	1505 programs, plan, first seed 1000000
+c-b-1e-3	error	1505 programs, plan, first seed 1000000
+r-b-1e-3	error	1505 programs, plan, first seed 1000000

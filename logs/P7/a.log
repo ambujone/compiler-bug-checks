@@ -1,0 +1,11 @@
+running 1 test
+17 plan stopped 0.000e0 0.000e0 b18 `x1` at [640, 760) overlaps b26 `n71` at [576, 696) in k5
+18 plan stopped 0.000e0 0.000e0 b9 `x1` at [9792, 9996) overlaps b17 `n15` at [9728, 9796), which k5 writes before k12 uses b9 `x1`
+28 plan stopped 0.000e0 0.000e0 b20 `x1` at [576, 676) overlaps b31 `n132` at [512, 612), which k8 writes before k28 uses b20 `x1`
+29 plan stopped 0.000e0 0.000e0 b27 `n44` at [576, 648) overlaps b31 `n51` at [512, 584), which k10 writes before k31 uses b27 `n44`
+35 plan stopped 0.000e0 0.000e0 b35 `n52` at [768, 1344) overlaps b37 `copy.conv2d` at [640, 784), which k7 writes before k8 uses b35 `n52`
+44 plan stopped 0.000e0 0.000e0 b40 `n87` at [320, 512) overlaps b70 `n197` at [192, 384), which k47 writes before k52 uses b40 `n87`
+52 plan stopped 0.000e0 0.000e0 b77 `n299` at [384, 672) overlaps b83 `n310` at [320, 416), which k43 writes before k63 uses b77 `n299`
+measured 60 of 60 programs from seed 0, 7 differences, 3 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 2.50s

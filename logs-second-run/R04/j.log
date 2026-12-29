@@ -1,0 +1,20 @@
+    running 1 test
+  stderr ───
+    reduce_gpu: 2 steps bit-identical scheduled for a CPU and a GPU
+    gather_gpu: 3 steps bit-identical scheduled for a CPU and a GPU
+    pad_gpu: 1 steps bit-identical scheduled for a CPU and a GPU
+    concat_gpu: 1 steps bit-identical scheduled for a CPU and a GPU
+    short_sums_gpu: 1 steps bit-identical scheduled for a CPU and a GPU
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   1.462s] frugl-codegen-c::c_vs_interp matmuls_pick_their_b_from_a_table
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [  12.115s] frugl-codegen-c::c_vs_interp conv2d_in_blocks_has_the_interpreters_bits
+  stdout ───
+    running 1 test
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  19.087s] 63/136 tests run: 53 passed, 10 failed, 9 skipped
+warning: 73/136 tests were not run due to signal
+error: test run failed

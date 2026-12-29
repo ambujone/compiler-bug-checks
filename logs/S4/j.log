@@ -1,0 +1,20 @@
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.43s
+  stderr ───
+    thread 'one_row_keeps_a_put_along_its_axis_in_order' (16601) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:176:9:
+    one_row_put (Portable) step 1 output p[600]: C 0.3054618835449219 vs interpreter -0.3920707702636719 (relative error 1.7790988431488923e
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 1 test still running
+     SIGTERM [   1.324s] frugl-codegen-c::c_vs_interp gpu_schedule_gives_the_same_bits
+  stdout ───
+    running 1 test
+  stderr ───
+    reduce_gpu: 2 steps bit-identical scheduled for a CPU and a GPU
+    gather_gpu: 3 steps bit-identical scheduled for a CPU and a GPU
+    pad_gpu: 1 steps bit-identical scheduled for a CPU and a GPU
+    concat_gpu: 1 steps bit-identical scheduled for a CPU and a GPU
+    short_sums_gpu: 1 steps bit-identical scheduled for a CPU and a GPU
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [   1.337s] 3/5 tests run: 0 passed, 3 failed, 86 skipped
+warning: 2/5 tests were not run due to signal
+error: test run failed

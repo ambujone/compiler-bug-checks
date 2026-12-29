@@ -1,0 +1,22 @@
+a	caught	7 programs, bits, first seed 7
+c-a-1e-5	caught	7 programs, bits, first seed 7
+r-a-1e-5	caught	7 programs, bits, first seed 7
+c-a-1e-3	caught	7 programs, bits, first seed 7
+r-a-1e-3	caught	7 programs, bits, first seed 7
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	missed	
+f-guard	changed	only says that proved code changed
+e	caught	1 tests: cifar trains_like_pytorch
+i	missed	
+j	caught	2 tests: c_vs_interp cnn_example_trains_like_the_interpreter, c_vs_interp conv2d_trains_like_the_interpreter
+h	missed	
+g	missed	
+b	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)

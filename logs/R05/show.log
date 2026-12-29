@@ -1,0 +1,17 @@
+────────────
+    Starting 1 test across 5 binaries (102 tests skipped)
+        FAIL [   0.761s] frugl-codegen-cuda::cuda_vs_interp bad_index_fails_the_step
+  stdout ───
+    running 1 test
+    test bad_index_fails_the_step ... FAILED
+    failures:
+    failures:
+        bad_index_fails_the_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 0.75s
+  stderr ───
+    thread 'bad_index_fails_the_step' (17010) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:2196:9:
+    badgather: signal: 11 (SIGSEGV)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.787s] 1 test run: 0 passed, 1 failed, 102 skipped
+error: test run failed

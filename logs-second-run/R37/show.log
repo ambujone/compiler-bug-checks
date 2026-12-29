@@ -1,0 +1,11 @@
+thread 'grpo::shown::a_tied_group_teaches_nothing' (15982) panicked at crates/frugl-train/src/grpo.rs:1111:9:
+assertion `left == right` failed
+  left: Some([-1.387778780781253e-13, -1.387778780781253e-13, -1.387778780781253e-13, -1.387778780781253e-13, -1.387778780781253e-13, -1.387778780781253e-13, -1.387778780781253e-13, -1.387778780781253e-13])
+ right: None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test grpo::shown::a_tied_group_teaches_nothing ... FAILED
+failures:
+failures:
+    grpo::shown::a_tied_group_teaches_nothing
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 429 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p frugl-train --lib`

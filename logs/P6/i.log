@@ -1,0 +1,17 @@
+    Starting 1 test across 1 binary (14 tests skipped)
+        FAIL [   2.123s] frugl-train::pieces a_cuda_step_in_pieces_stays_close
+  stdout ───
+    running 1 test
+    test a_cuda_step_in_pieces_stays_close ... FAILED
+    failures:
+    failures:
+        a_cuda_step_in_pieces_stays_close
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 2.12s
+  stderr ───
+    thread 'a_cuda_step_in_pieces_stays_close' (22756) panicked at crates/frugl-train/tests/pieces.rs:436:9:
+    Log { step: 2, loss: 9.010101318359375, tokens: 512, val: Some(9.006135940551758), sample: None, grpo: None }, Log { step: 2, loss: 9.00
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   2.135s] 1 test run: 0 passed, 1 failed, 14 skipped
+ended at the first wrong number
+error: test run failed

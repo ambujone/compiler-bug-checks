@@ -1,0 +1,18 @@
+running 1 test
+6 panic stopped 0.000e0 0.000e0 index out of bounds: the len is 48 but the index is 48
+1 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+34 plan stopped 0.000e0 0.000e0 a result is not the one of the schedule
+measured 60 of 60 programs from seed 0, 3 differences, 4 s
+test measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 4.48s
+info: experimental features enabled: setup-scripts
+   Compiling frugl-codegen-c v0.5.15 (/w/src/crates/frugl-codegen-c)
+    Finished `test` profile [unoptimized] target(s) in 1.57s
+────────────
+ Nextest run ID bc533a1a-1691-4326-b1b6-e39546d61c4c with nextest profile: ci
+    Starting 1 test across 1 binary (6 tests and 4 binaries skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.047s] ccache: scripts/test-ccache.sh
+        PASS [   6.768s] frugl-codegen-c::differential touches::every_graph_touches_what_its_kernels_say
+────────────
+     Summary [   6.816s] 1 test run: 1 passed, 6 skipped

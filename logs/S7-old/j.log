@@ -1,0 +1,20 @@
+        PASS [   1.482s] frugl-train::short shorter_steps_run_on_gpus
+        PASS [   2.592s] frugl-train::short shorter_steps_run_with_weights_in_host_memory
+        PASS [   2.543s] frugl-train::short shorter_steps_train_like_the_long_one
+        PASS [   3.452s] frugl-train::split a_split_run_saves_on_its_way
+        PASS [   0.642s] frugl-train::split a_split_run_tells_that_its_params_are_nan
+        PASS [   5.199s] frugl-train::split a_model_too_large_for_one_card_fits_on_two
+        PASS [   1.595s] frugl-train::split a_split_says_when_it_rounds_otherwise
+        PASS [   3.209s] frugl-train::split checkpoints_of_two_cards_are_those_of_one
+        PASS [   0.356s] frugl-train::tokens c_step_matches_the_interpreter_on_token_files
+        PASS [   0.737s] frugl-train::train an_optimizer_that_ignores_the_step_number_trains
+        PASS [   0.309s] frugl-train::train c_and_interpreter_samples_match_with_the_portable_gemm
+        PASS [   0.533s] frugl-train::train c_step_with_the_default_gemm_is_close_to_the_interpreter
+        PASS [   0.370s] frugl-train::train c_step_with_the_portable_gemm_matches_the_interpreter_exactly
+        PASS [   0.274s] frugl-train::train compiled_runs_sample_in_place
+        PASS [   0.209s] frugl-train::train compiled_steps_are_kept_in_the_cache
+        PASS [   5.144s] frugl-train::split the_c_step_trains_on_two_cards_as_on_one
+        PASS [   0.512s] frugl-train::train resuming_from_a_checkpoint_continues_the_run
+        PASS [   0.454s] frugl-train::window conversations_of_a_recurrent_model_take_turns
+────────────
+     Summary [ 167.528s] 139 tests run: 139 passed, 548 skipped

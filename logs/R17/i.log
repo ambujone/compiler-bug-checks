@@ -1,0 +1,12 @@
+   Compiling frugl-codegen-cuda v0.5.15 (S/w3/src/crates/frugl-codegen-cuda)
+    Finished `test` profile [unoptimized] target(s) in 0.73s
+────────────
+    Starting 1 test across 1 binary (87 tests skipped)
+        PASS [   1.613s] frugl-codegen-cuda::cuda_vs_interp random_programs
+────────────
+     Summary [   1.644s] 1 test run: 1 passed, 87 skipped
+    Finished `test` profile [unoptimized] target(s) in 0.01s
+────────────
+    Starting 0 tests across 4 binaries (24 tests skipped)
+────────────
+     Summary [   0.003s] 0 tests run: 0 passed, 24 skipped

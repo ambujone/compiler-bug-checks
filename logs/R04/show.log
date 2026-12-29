@@ -1,0 +1,17 @@
+────────────
+    Starting 1 test across 5 binaries (111 tests skipped)
+        FAIL [   0.617s] frugl-codegen-c::c_vs_interp max_and_min_of_nan_zeros_and_infinities
+  stdout ───
+    running 1 test
+    test max_and_min_of_nan_zeros_and_infinities ... FAILED
+    failures:
+    failures:
+        max_and_min_of_nan_zeros_and_infinities
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.61s
+  stderr ───
+    thread 'max_and_min_of_nan_zeros_and_infinities' (14002) panicked at crates/frugl-codegen-c/tests/c_vs_interp.rs:149:13:
+    max_min: tensor 0[9]: own kernels 0 vs C -0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.649s] 1 test run: 0 passed, 1 failed, 111 skipped
+error: test run failed

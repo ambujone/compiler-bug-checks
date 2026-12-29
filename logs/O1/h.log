@@ -1,0 +1,16 @@
+   Compiling frugl-autodiff v0.5.15 (S/w4/src/crates/frugl-autodiff)
+warning: unused variable: `beta2`
+   --> crates/frugl-autodiff/src/optim.rs:100:17
+    |
+100 |                 beta2,
+    |                 ^^^^^ help: try ignoring the field: `beta2: _`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+warning: `frugl-autodiff` (lib) generated 1 warning (run `cargo fix --lib -p frugl-autodiff` to apply 1 suggestion)
+   Compiling frugl-codegen-c v0.5.15 (S/w4/src/crates/frugl-codegen-c)
+    Finished `test` profile [unoptimized] target(s) in 2.83s
+────────────
+    Starting 1 test across 1 binary (6 tests and 4 binaries skipped)
+        PASS [   4.266s] frugl-codegen-c::differential touches::every_graph_touches_what_its_kernels_say
+────────────
+     Summary [   4.276s] 1 test run: 1 passed, 6 skipped

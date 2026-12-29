@@ -1,0 +1,15 @@
+The code of this check is the same as on the clean main.
+info: experimental features enabled: setup-scripts
+   Compiling frugl-codegen-cuda v0.5.15 (/w/src/crates/frugl-codegen-cuda)
+   Compiling frugl-train v0.5.15 (/w/src/crates/frugl-train)
+    Finished `test` profile [unoptimized] target(s) in 6.15s
+────────────
+ Nextest run ID 3f1314f9-1851-4df4-80c7-468d218d033b with nextest profile: ci
+    Starting 3 tests across 16 binaries (607 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.048s] ccache: scripts/test-ccache.sh
+        PASS [   1.244s] frugl-train::clip a_small_gradient_is_not_scaled
+        PASS [   1.256s] frugl-train::clip a_large_gradient_is_scaled_to_the_norm_like_clip_grad_norm
+        PASS [   7.649s] frugl-train::qwen4_moe few_experts_on_the_gpu_give_the_logits_of_c
+────────────
+     Summary [   7.699s] 3 tests run: 3 passed, 607 skipped

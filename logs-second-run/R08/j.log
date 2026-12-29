@@ -1,0 +1,8 @@
+The code of this check is the same as on the clean main.
+info: experimental features enabled: setup-scripts
+    Finished `test` profile [unoptimized] target(s) in 0.02s
+────────────
+ Nextest run ID 5a970a2f-1d98-4a17-b19e-1cb8a9804ba9 with nextest profile: ci
+    Starting 0 tests across 1 binary (429 tests skipped)
+────────────
+     Summary [   0.001s] 0 tests run: 0 passed, 429 skipped

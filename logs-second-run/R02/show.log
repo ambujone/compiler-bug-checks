@@ -1,0 +1,20 @@
+────────────
+ Nextest run ID dec3d044-380a-41f1-afdf-c06823812660 with nextest profile: ci
+    Starting 1 test across 5 binaries (111 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.052s] ccache: scripts/test-ccache.sh
+        FAIL [   0.844s] frugl-codegen-c::c_vs_interp bad_index_fails_the_step
+  stdout ───
+    running 1 test
+    test bad_index_fails_the_step ... FAILED
+    failures:
+    failures:
+        bad_index_fails_the_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.83s
+  stderr ───
+    thread 'bad_index_fails_the_step' (26264) panicked at crates/frugl-codegen-c/tests/support/mod.rs:218:5:
+    "/tmp/frugl-c-26263-badidx/bad_step" failed with exit status: 1
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.898s] 1 test run: 0 passed, 1 failed, 111 skipped
+error: test run failed

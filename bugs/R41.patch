@@ -1,0 +1,11 @@
+--- a/crates/frugl-train/src/native.rs
++++ b/crates/frugl-train/src/native.rs
+@@ -2505,7 +2505,7 @@
+             }
+         }
+         let caches = match device {
+-            Device::Cpu if t.grams()?.is_none() => kv.caches(),
++            Device::Cpu => kv.caches(),
+             _ => Vec::new(),
+         };
+         let held = |c: &Cache| {

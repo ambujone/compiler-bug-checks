@@ -1,0 +1,11 @@
+--- a/crates/frugl-plan/src/lower.rs
++++ b/crates/frugl-plan/src/lower.rs
+@@ -69,7 +69,7 @@
+         for a in &node.args {
+             let a = a.index();
+             args.push(match narrow[base[a]] {
+-                Some(nb) if !fwd[i] => {
++                Some(nb) => {
+                     let v = replay(g, &mut nodes, a, base[a], nb, dtype, &node.origin);
+                     push(&mut nodes, Op::Cast, v, g.nodes[a].ty.clone(), &node.origin)
+                 }

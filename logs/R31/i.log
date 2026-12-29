@@ -1,0 +1,20 @@
+        PASS [  20.861s] frugl-train::cuda both_prefills_read_an_f16_cache
+        PASS [  20.088s] frugl-train::cuda experts_and_recurrent_layers_read_host_memory
+        PASS [  23.793s] frugl-train::cuda f16_matmuls_on_two_devices_train_as_on_one
+        PASS [   8.597s] frugl-train::cuda masked_targets_train_as_in_c
+        PASS [  18.588s] frugl-train::cuda grouped_heads_of_one_sequence_run_in_parts
+        PASS [   2.898s] frugl-train::cuda resuming_continues_the_run_exactly
+        PASS [   0.798s] frugl-train::cuda sampling_during_training_leaves_the_run_unchanged
+        PASS [  10.687s] frugl-train::cuda queued_draws_give_the_text_of_waited_draws
+        PASS [   7.663s] frugl-train::cuda tiny_is_close_to_the_interpreter_and_c
+        PASS [  11.551s] frugl-train::devices an_f16_overflow_on_several_cuda_devices_says_why
+        PASS [   0.924s] frugl-train::devices checkpoints_of_several_devices_are_those_of_one
+        PASS [  22.654s] frugl-train::cuda the_models_that_write_text_fit_beside_each_step
+        PASS [   4.665s] frugl-train::devices nine_cuda_devices_train_as_one
+        PASS [   1.251s] frugl-train::devices several_devices_train_as_one
+        PASS [  12.507s] frugl-train::devices cuda_on_several_devices_trains_as_on_one
+        PASS [   4.241s] frugl-train::pieces a_cuda_step_in_pieces_stays_close
+        PASS [  14.031s] frugl-train::devices weights_in_host_memory_train_on_several_devices
+        PASS [  16.187s] frugl-train::short shorter_steps_keep_to_the_plan_of_two_devices
+────────────
+     Summary [ 177.027s] 26 tests run: 26 passed, 584 skipped

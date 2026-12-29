@@ -1,0 +1,20 @@
+        matmuls_pick_their_b_from_a_table
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 9.32s
+  stderr ───
+    thread 'matmuls_pick_their_b_from_a_table' (19265) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:268:9:
+    picked step 1 output p[0]: CUDA -2.812817096710205 vs interpreter 2.239715337753296 (relative error 2.2558815173055873e0, to tensor max 
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.001s] frugl-codegen-cuda::cuda_vs_interp quantized_weights
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   9.613s] frugl-codegen-cuda::cuda_vs_interp copies_from_host_memory_arrive_in_time
+  stdout ───
+    running 1 test
+  stderr ───
+    wait_bf16: Counts { elementwise: 1, rows: 1, lanes: 1, threads: 0, scatters: 0, scans: 0, serial: 0, gemm: 5 }, 3 steps, two runs identi
+    wait_q8: Counts { elementwise: 1, rows: 1, lanes: 1, threads: 0, scatters: 0, scans: 0, serial: 0, gemm: 5 }, 3 steps, two runs identica
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  12.588s] 5/8 tests run: 1 passed, 4 failed, 82 skipped
+warning: 3/8 tests were not run due to signal
+error: test run failed

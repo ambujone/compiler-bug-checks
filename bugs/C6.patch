@@ -1,0 +1,12 @@
+--- a/crates/frugl-codegen-c/src/frugl_rt.h
++++ b/crates/frugl-codegen-c/src/frugl_rt.h
+@@ -3485,6 +3485,9 @@
+     g.parts = frugl_conv_parts(pool, n, (ptrdiff_t)g.oh * g.ow);
+     frugl_conv_run(pool, frugl_conv_y, &g, n * g.parts);
+ #endif
++    if (stride > 1)
++        for (ptrdiff_t i = 0; i < (ptrdiff_t)n * o * g.oh; i++)
++            y[(i + 1) * g.ow - 1] = 0.0f;
+ }
+ 
+ /* `room` has the size of the filters f with their channels rounded up to a

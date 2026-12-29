@@ -1,0 +1,16 @@
+--- a/crates/frugl-train/src/native.rs
++++ b/crates/frugl-train/src/native.rs
+@@ -5316,10 +5316,10 @@
+ impl Input<'_> {
+     /// Where `n` values of `dtype` start, or `None` if these are fewer or of
+     /// another type.
+-    fn start(self, dtype: DType, n: usize) -> Option<*const c_void> {
++    fn start(self, dtype: DType, _: usize) -> Option<*const c_void> {
+         match self {
+-            Input::F32(v) if dtype == DType::F32 && v.len() >= n => Some(v.as_ptr().cast()),
+-            Input::I32(v) if dtype == DType::I32 && v.len() >= n => Some(v.as_ptr().cast()),
++            Input::F32(v) if dtype == DType::F32 => Some(v.as_ptr().cast()),
++            Input::I32(v) if dtype == DType::I32 => Some(v.as_ptr().cast()),
+             _ => None,
+         }
+     }

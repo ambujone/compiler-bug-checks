@@ -1,0 +1,28 @@
+diff --git a/crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs b/crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs
+index 733a62e5..41b040cc 100644
+--- a/crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs
++++ b/crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs
+@@ -118,10 +118,7 @@ fn build(dir: &Path, n: &str, files: &[(String, String)], exe: &str, other: bool
+ /// model that reads an arena it did not set fails here too.
+ fn driver(dir: &Path, exe: &str) -> Command {
+     let mut prog = Command::new(dir.join(exe));
+-    prog.current_dir(dir)
+-        .env("MallocScribble", "1")
+-        .env("MallocPreScribble", "1")
+-        .env("MALLOC_PERTURB_", "165");
++    prog.current_dir(dir);
+     prog
+ }
+ 
+diff --git a/crates/frugl-codegen-cuda/tests/differential/main.rs b/crates/frugl-codegen-cuda/tests/differential/main.rs
+index 5b46f09e..c5ff993e 100644
+--- a/crates/frugl-codegen-cuda/tests/differential/main.rs
++++ b/crates/frugl-codegen-cuda/tests/differential/main.rs
+@@ -158,7 +158,6 @@ fn build_and_run(
+         .args(["-O0", "m_main.c", "m.o", "-o", "m", "-lm"]);
+     let mut run = Command::new(dir.join("m"));
+     run.current_dir(dir)
+-        .env("MALLOC_PERTURB_", "165")
+         .args(["-q", "-n", &STEPS.to_string(), "--seed", &seed.to_string()])
+         .args(["--dump", "dump.bin"]);
+     // The driver takes no empty feed.

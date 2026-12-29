@@ -1,0 +1,20 @@
+    failures:
+    failures:
+        binary_ops
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.03s
+  stderr ───
+    gradcheck add: max rel err 4.8e-10
+    gradcheck sub: max rel err 4.8e-10
+    gradcheck mul: max rel err 2.2e-9
+    gradcheck max: max rel err 6.2e-10
+    gradcheck min: max rel err 6.7e-11
+    gradcheck div: max rel err 3.0e-9
+    gradcheck pow: max rel err 1.0e-8
+    thread 'binary_ops' (25697) panicked at crates/frugl-autodiff/tests/rules.rs:217:5:
+    assertion `left == right` failed
+      left: [0.0, 1.0, 1.0, 0.0, 1.0, 0.0]
+     right: [0.0, 1.0, 0.5, 0.0, 1.0, 1.0]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.057s] 2 tests run: 0 passed, 2 failed, 46 skipped
+error: test run failed

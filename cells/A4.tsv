@@ -1,0 +1,22 @@
+a	missed	
+c-a-1e-5	missed	
+r-a-1e-5	missed	
+c-a-1e-3	missed	
+r-a-1e-3	missed	
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	caught	prove.py: error: d-max: by x: refuted: c = -1, x = 0, z = 0; error: d-max: by z: refuted: c = -1, x = 0, z = 0
+f-guard	changed	only says that proved code changed
+e	missed	
+i	missed	
+j	caught	2 tests: rules binary_ops, repaired a_repaired_call_has_the_gradient_of_the_call
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	
+h	missed	
+g	missed	

@@ -1,0 +1,22 @@
+a	caught	1 programs, bits, first seed 4
+c-a-1e-5	caught	1 programs, bits, first seed 4
+r-a-1e-5	caught	1 programs, bits, first seed 4
+c-a-1e-3	caught	1 programs, bits, first seed 4
+r-a-1e-3	caught	1 programs, bits, first seed 4
+d-a	missed	
+d-b	missed	
+d	missed	
+g	missed	
+h	missed	
+f	caught	every_f32_has_the_interpreters_bits
+f-guard	changed	only says that proved code changed
+e	missed	
+i	caught	2 tests: cuda_vs_interp a_cache_does_not_change_how_experts_multiply, cuda_vs_interp bf16_f16_and_i8_round_trip_exactly
+j	caught	2 tests: c_vs_interp bf16_f16_and_i8_round_trip_exactly, c_vs_interp matmuls_pick_their_b_from_a_table
+h	missed	
+g	missed	
+b	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
+c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)

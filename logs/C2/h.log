@@ -1,0 +1,18 @@
+        FAIL [   7.389s] frugl-codegen-c::differential touches::every_graph_touches_what_its_kernels_say
+  stdout ───
+    running 1 test
+    test touches::every_graph_touches_what_its_kernels_say ... FAILED
+    failures:
+    failures:
+        touches::every_graph_touches_what_its_kernels_say
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 7.38s
+  stderr ───
+    thread '<unnamed>' (24834) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:340:37:
+    S/w1/src/crates/frugl-codegen-c/tests/graphs/one_row_sums.fgir: touches: exit status: 3
+    touches: k0 may not load byte 614464 of the arena
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread 'touches::every_graph_touches_what_its_kernels_say' (24824) panicked at crates/frugl-codegen-c/tests/differential/touches.rs:344:
+    a scoped thread panicked
+────────────
+     Summary [   7.404s] 1 test run: 0 passed, 1 failed, 6 skipped
+error: test run failed

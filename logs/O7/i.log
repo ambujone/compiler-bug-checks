@@ -1,0 +1,11 @@
+No test of this stage reaches the changed code (reach.tsv): as on the clean main.
+    Finished `test` profile [unoptimized] target(s) in 0.01s
+────────────
+    Starting 5 tests across 12 binaries (592 tests skipped)
+        PASS [   3.810s] frugl-train::devices checkpoints_of_several_devices_are_those_of_one
+        PASS [   4.146s] frugl-train::cuda accumulation_weighs_every_target_the_same
+        PASS [   5.118s] frugl-train::devices several_devices_train_as_one
+        PASS [   8.957s] frugl-train::devices cuda_on_several_devices_trains_as_on_one
+        PASS [  16.192s] frugl-train::short shorter_steps_keep_to_the_plan_of_two_devices
+────────────
+     Summary [  25.477s] 5 tests run: 5 passed, 592 skipped

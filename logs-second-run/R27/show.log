@@ -1,0 +1,20 @@
+    Starting 1 test across 4 binaries (498 tests skipped)
+       SETUP [      1/1] ccache: scripts/test-ccache.sh
+  SETUP PASS [   0.039s] ccache: scripts/test-ccache.sh
+        FAIL [   0.057s] frugl-train::devices a_batch_runs_the_gemms_of_the_step
+  stdout ───
+    running 1 test
+    test a_batch_runs_the_gemms_of_the_step ... FAILED
+    failures:
+    failures:
+        a_batch_runs_the_gemms_of_the_step
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.04s
+  stderr ───
+    thread 'a_batch_runs_the_gemms_of_the_step' (41834) panicked at crates/frugl-train/tests/devices.rs:607:5:
+    assertion `left == right` failed
+      left: ["matmul f32[4,128,576] (1, 512, 576, 576, false, true, 1.0, 0.0) (576, 576, 576)", "matmul f32[4,128,192] (1, 512, 192, 576, false, true, 1.0, 0.0) (576, 576, 192)", "matmul f32[4,128,192] (1, 512, 192, 576, false, true, 1.0, 0.0) (576, 576, 192)", "matmul f32[4,3,3,128,128] (12, 384, 128, 32, false, true, 1.0, 0.0) (32, 32, 128)", "matmul f32[4,3,3,128,128] (12, 384, 128, 32, false, 
+     right: ["matmul f32[4,128,576] (1, 512, 576, 576, false, true, 1.0, 0.0) (576, 576, 576)", "matmul f32[4,128,384] (1, 512, 384, 576, false, true, 1.0, 0.0) (576, 576, 384)", "matmul f32[4,3,3,128,128] (12, 384, 128, 32, false, true, 1.0, 0.0) (32, 32, 128)", "matmul f32[4,3,3,128,128] (12, 384, 128, 32, false, true, 1.0, 1.0) (32, 32, 128)", "matmul f32[4,3,3,128,64] (12, 384, 64, 128, false,
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   0.099s] 1 test run: 0 passed, 1 failed, 498 skipped
+error: test run failed

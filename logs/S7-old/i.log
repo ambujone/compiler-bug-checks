@@ -1,0 +1,20 @@
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    thread 'random_programs' (22965) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:3803:46:
+    called `Result::unwrap()` on an `Err` value: Any { .. }
+        PASS [   0.442s] frugl-codegen-cuda::cuda_vs_interp tiny_gpt_sgd_step
+ended at the first wrong number
+  Cancelling due to signal: 2 tests still running
+     SIGTERM [   0.005s] frugl-codegen-cuda::cuda_vs_interp tiny_gpt_step
+    (test aborted with signal 15: SIGTERM)
+     SIGTERM [   9.410s] frugl-codegen-cuda::cuda_vs_interp matmuls_of_heads_read_f16
+  stdout ───
+    running 1 test
+  stderr ───
+    heads_small: Counts { elementwise: 9, rows: 11, lanes: 0, threads: 0, scatters: 0, scans: 0, serial: 0, gemm: 7 }, 1 steps, two runs ide
+    heads_large: Counts { elementwise: 9, rows: 11, lanes: 0, threads: 0, scatters: 0, scans: 0, serial: 0, gemm: 7 }, 1 steps, two runs ide
+    heads_again: Counts { elementwise: 10, rows: 12, lanes: 0, threads: 0, scatters: 0, scans: 0, serial: 0, gemm: 7 }, 1 steps, two runs id
+    (test aborted with signal 15: SIGTERM)
+────────────
+     Summary [  11.644s] 11/13 tests run: 8 passed, 3 failed, 77 skipped
+warning: 2/13 tests were not run due to signal
+error: test run failed

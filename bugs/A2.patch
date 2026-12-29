@@ -1,0 +1,11 @@
+--- a/crates/frugl-autodiff/src/rules.rs
++++ b/crates/frugl-autodiff/src/rules.rs
+@@ -91,7 +91,7 @@
+             for (k, &p) in perm.iter().enumerate() {
+                 inv[p] = k;
+             }
+-            out[0] = Some(e.op(Op::Permute(inv), &[dy]));
++            out[0] = Some(e.op(Op::Permute(perm.clone()), &[dy]));
+         }
+         Op::Broadcast => {
+             let xt = e.ty(a[0]);

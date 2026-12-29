@@ -1,0 +1,17 @@
+────────────
+    Starting 1 test across 5 binaries (102 tests skipped)
+        FAIL [   1.702s] frugl-codegen-cuda::cuda_vs_interp a_scalar_in_two_passes_is_updated_once
+  stdout ───
+    running 1 test
+    test a_scalar_in_two_passes_is_updated_once ... FAILED
+    failures:
+    failures:
+        a_scalar_in_two_passes_is_updated_once
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 87 filtered out; finished in 1.70s
+  stderr ───
+    thread 'a_scalar_in_two_passes_is_updated_once' (6165) panicked at crates/frugl-codegen-cuda/tests/cuda_vs_interp.rs:268:9:
+    scalar_passes step 1 output y[0]: CUDA -7.3125 vs interpreter 0.96875 (relative error 8.548387096774194e0, to tensor max 8.5483870967741
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+────────────
+     Summary [   1.733s] 1 test run: 0 passed, 1 failed, 102 skipped
+error: test run failed

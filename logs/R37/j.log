@@ -1,0 +1,7 @@
+The code of this check is the same as on the clean main.
+    Finished `test` profile [unoptimized] target(s) in 0.01s
+────────────
+    Starting 1 test across 1 binary (428 tests skipped)
+        PASS [   0.008s] frugl-train grpo::tests::advantages_are_standard_scores_and_ties_teach_nothing
+────────────
+     Summary [   0.026s] 1 test run: 1 passed, 428 skipped
