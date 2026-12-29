@@ -47,4 +47,16 @@ The small programs for R31 and R36 say "not shown" in the second run. The script
 - Check b was missing for 7 real and 14 planted bugs because of a time limit. It ran for all of them on 29 December.
 - Two first results are kept. R18 shows only with AVX-512, which its second machine did not have. R03 in j ended at `the_kill_test_grader_finds_each_shortcut`, a test that needs PyTorch in the plain `python3` and runs no frugl code.
 
+## Cite the paper
+
+```bibtex
+@misc{2612.loss-zero-wrong-model,
+  title={Loss Zero, Wrong Model: Compiler Bugs That Tests Miss},
+  author={Ambuj Anil Agrawal},
+  year={2026},
+  publisher={alphaXiv},
+  url={https://www.alphaxiv.org/abs/2612.loss-zero-wrong-model},
+}
+```
+
 The code is under the MIT license, like frugl.
