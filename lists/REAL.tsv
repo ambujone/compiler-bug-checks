@@ -9,8 +9,8 @@ R07	66763213	12-17	C backend	on Windows the index of a tensor of more than 2^31 
 R08	cd1541f8	12-22	step driver	an input shorter than the program says is read past its end	a review of unsafe code (message)
 R09	9b56c309	12-22	graph IR	a release build takes a .fgir whose pad end wraps around: writes outside the tensor	unknown
 R10	f45c201f	12-22	scheduler	sizes that add up to 2^64 bytes give C with an arena of 0 bytes	unknown
-R11	66347d32	12-22	planner	an output that is also the new value of a param reads another buffer	unknown
-R12	5fd97a6d	12-22	autodiff	the gradient of x^z at x = 0, z = 0 is NaN instead of 0	unknown
+R11	66347d32	12-22	planner	an output that is also the new value of a param reads another buffer	random programs (message of cce577736)
+R12	5fd97a6d	12-22	autodiff	the gradient of x^z at x = 0, z = 0 is NaN instead of 0	random programs (message of cce577736)
 R13	c5ba9aec	12-23	autodiff	the gradient through sqrt at 0 is NaN instead of 0	unknown
 R14	e245a7ce	12-23	autodiff	the gradient of x^z in z is 0 for x < 0 where it is NaN	unknown
 R15	abcc94f9	12-23	autodiff	at a tie of max or min the first operand gets the whole gradient, PyTorch gives half to each	unknown
