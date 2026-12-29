@@ -1,0 +1,10 @@
+state a: f32[2,3] = zeros
+state b: f32[2,3] = zeros
+input at: i32[2,1]
+input v: f32[2,1]
+%a = state(a) : f32[2,3]
+%at = input(at) : i32[2,1]
+%v = input(v) : f32[2,1]
+%n = put_along_axis(%a, %at, %v, axis=1) : f32[2,3]
+update a = %n
+update b = %n

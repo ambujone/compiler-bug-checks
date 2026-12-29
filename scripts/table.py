@@ -6,7 +6,7 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.
 CHECKS = ["a", "b", "d", "e", "f", "g", "h", "i", "j"]
 LOOSE = ["c-a-1e-5", "c-a-1e-3", "c-b-1e-5", "c-b-1e-3"]
 NAMES = {
-    "a": "60 fixed seeds, same bits", "b": "10 minutes of new seeds, same bits",
+    "a": "60 fixed seeds, same bits", "b": "2,000 new seeds, same bits",
     "c-a-1e-5": "a with 1e-5", "c-a-1e-3": "a with 1e-3", "c-b-1e-5": "b with 1e-5", "c-b-1e-3": "b with 1e-3",
     "d": "finite differences, 60 and new seeds", "e": "PyTorch, stored values and to_torch",
     "f": "Z3 proofs and all 2^32 inputs", "g": "checks of plan and schedule in each build",

@@ -33,7 +33,7 @@ R31	07285790	12-25	CUDA backend, driver	steps of two lengths share f16 copies of
 R32	bb51b1e4	12-26	scheduler	evaluation in pieces rounds to f16: loss 3.41549993 for 3.41550040	unknown
 R33	a793361c	12-22	step driver	on arm64 with pages of 64 KiB giving back a range clears the values after it	unknown
 R34	f94ad46c	12-24	C backend	on Android C and interpreter call another exp: other last bits	unknown
-R35	ca27c096	12-26	C backend, kernels	batch.customer == 16777217 also matches 16777216	work on the proofs (notes of the project)
+R35	ca27c096	12-26	C backend, kernels	batch.customer == 16777217 matches 16777216	work on the proofs (notes of the project)
 R36	c0eb9877	12-25	step driver	a GRPO step whose groups all tie skips the optimizer: AdamW keeps old momentum	training runs with 24 seeds (message)
 R37	52b29a34	12-23	step driver	GRPO trains a tied group on rounding noise of 1e-13	a training run whose log said that no group tied (message)
 R38	b50b0207	12-27	planner	a param that a pad of nothing updates becomes 0	work on the proofs (notes of the project)

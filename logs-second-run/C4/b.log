@@ -1,0 +1,6 @@
+1000216 bits wrong 2.255e-4 3.712e-4 accumulate.grad.p4 after step 1[0]: 7.923676371574402e-1 vs 7.926618456840515e-1
+1000777 bits wrong 1.160e-1 1.999e0 p4 after step 1[0]: 1e0 vs 1.0078125e0
+1000956 bits wrong 1.084e0 1.084e0 accumulate.grad.p3 after step 1[0]: -3.4e1 vs -1.19e2
+1001773 bits wrong inf inf accumulate.grad.p4.0 after step 1[0]: -7.2e1 vs -8.4e2
+1000616 bits wrong 7.984e1 1.673e0 accumulate.grad.p1.0 after step 1[2]: -3.5e1 vs 5.2e1
+5 of 2000 seeds reach the changed code (reach.tsv)

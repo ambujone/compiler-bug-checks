@@ -24,3 +24,8 @@ c-b-1e-5	not run	cut off by a limit of 25 minutes in run.py, no wrong number up 
 r-b-1e-5	not run	cut off by a limit of 25 minutes in run.py, no wrong number up to there
 c-b-1e-3	not run	cut off by a limit of 25 minutes in run.py, no wrong number up to there
 r-b-1e-3	not run	cut off by a limit of 25 minutes in run.py, no wrong number up to there
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	

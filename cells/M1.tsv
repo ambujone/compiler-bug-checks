@@ -20,3 +20,8 @@ c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
 r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
 c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
 r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+b	caught	6 programs, bits, first seed 1000005
+c-b-1e-5	caught	6 programs, bits, first seed 1000005
+r-b-1e-5	caught	6 programs, bits, first seed 1000005
+c-b-1e-3	caught	6 programs, bits, first seed 1000005
+r-b-1e-3	caught	6 programs, bits, first seed 1000005

@@ -20,3 +20,8 @@ c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
 r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
 c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
 r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	

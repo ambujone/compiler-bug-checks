@@ -29,3 +29,8 @@ g	missed
 h	missed	
 i	caught	1 tests: cuda_vs_interp a_scalar_in_two_passes_is_updated_once
 j	missed	
+b	missed	
+c-b-1e-5	missed	
+r-b-1e-5	missed	
+c-b-1e-3	missed	
+r-b-1e-3	missed	

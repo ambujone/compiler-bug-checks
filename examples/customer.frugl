@@ -1,0 +1,15 @@
+const B = 8;
+
+model Mean {
+  param w: f32 = zeros;
+}
+
+// Learn the mean of one customer.
+train one_customer {
+  model Mean;
+  data train = columns("train.safetensors"), val = columns("val.safetensors");
+  batch customer: i32[B], y: f32[B];
+  loss mean(where(batch.customer == 16777217, (model.w - batch.y) ** 2, 0.0));
+  optimizer AdamW(lr = 1e-2, wd = 0.0);
+  steps 1000;
+}

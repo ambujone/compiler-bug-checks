@@ -1,0 +1,3 @@
+1000275 bits wrong 1.583e-1 1.899e0 output loss of step 1[0]: -9.62402880191803e-1 vs -8.879752159118652e-1
+1000275 own wrong 1.583e-1 1.899e0 output loss of step 1[0]: -9.62402880191803e-1 vs -8.879752159118652e-1
+524 of 2000 seeds reach the changed code (reach.tsv)

@@ -1,0 +1,8 @@
+{
+ "hash": {
+  "c": "4ee930caeaf8db12db9c29a7f0a82eba0508649704ff8d21807287982ad37f94",
+  "cuda": "0e44ef150563bc3b2ffad9a21bac29146c77a24cb6d395bd9646bdb90643259a"
+ },
+ "c-1": "same binary as clean",
+ "cuda-1": "same binary as clean"
+}

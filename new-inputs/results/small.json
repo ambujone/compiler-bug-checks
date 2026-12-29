@@ -1,0 +1,92 @@
+{
+ "R19-c-1000169": [
+  [
+   "one text: fine"
+  ],
+  [
+   "measured 1 of 1 programs from seed 1000169, 0 differences, 1 s",
+   "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.75s"
+  ]
+ ],
+ "R30-cuda-1000079": [
+  [
+   "one text: fine"
+  ],
+  [
+   "measured 1 of 1 programs from seed 1000079, 0 failures, 1 compared, 0 exact, 2 s",
+   "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.95s"
+  ]
+ ],
+ "R30-cuda-1000097": [
+  [
+   "one text: fine"
+  ],
+  [
+   "measured 1 of 1 programs from seed 1000097, 0 failures, 1 compared, 0 exact, 4 s",
+   "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 3.68s"
+  ]
+ ],
+ "R39-c-1000066": [
+  [
+   "one text: fine"
+  ],
+  [
+   "measured 1 of 1 programs from seed 1000066, 0 differences, 0 s",
+   "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.50s"
+  ]
+ ],
+ "R39-c-1000158": [
+  [
+   "one text: fine"
+  ],
+  [
+   "measured 1 of 1 programs from seed 1000158, 0 differences, 2 s",
+   "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 2.22s"
+  ]
+ ],
+ "R39-cuda-1000066": [
+  [
+   "one text: fine"
+  ],
+  [
+   "measured 1 of 1 programs from seed 1000066, 0 failures, 1 compared, 0 exact, 2 s",
+   "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.84s"
+  ]
+ ],
+ "R39-cuda-1000158": [
+  [
+   "one text: fine"
+  ],
+  [
+   "measured 1 of 1 programs from seed 1000158, 0 failures, 1 compared, 0 exact, 3 s",
+   "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 2.99s"
+  ]
+ ],
+ "R38-c-1000014": [
+  [
+   "one text: fine"
+  ],
+  [
+   "measured 1 of 1 programs from seed 1000014, 0 differences, 1 s",
+   "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.80s"
+  ]
+ ],
+ "R38-cuda-1000014": [
+  [
+   "one text: fine"
+  ],
+  [
+   "measured 1 of 1 programs from seed 1000014, 0 failures, 1 compared, 0 exact, 2 s",
+   "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.90s"
+  ]
+ ],
+ "R29-cuda-1000113": [
+  [
+   "one text: fine"
+  ],
+  [
+   "measured 1 of 1 programs from seed 1000113, 0 failures, 1 compared, 0 exact, 3 s",
+   "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 3.34s"
+  ]
+ ]
+}

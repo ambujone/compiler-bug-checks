@@ -1,0 +1,7 @@
+1000019 bits wrong 7.889e-3 1.978e0 p2 after step 1[0]: -1.1171875e0 vs -1.125e0
+1000005 bits wrong 3.902e-3 1.302e0 output loss of step 1[0]: 1.528167724609375e-2 vs 1.5289306640625e-2
+1000015 bits wrong 1.931e-2 1.997e0 p0 after step 1[4]: -3.26171875e-1 vs -3.28125e-1
+1000010 bits wrong 3.905e-3 1.789e0 p4 after step 1[0]: -2.89306640625e-2 vs -2.9052734375e-2
+1000009 bits wrong 1.562e-2 1.996e0 p0 after step 1[4]: -3.7890625e-1 vs -3.80859375e-1
+1000012 bits wrong 7.811e-3 1.972e0 p1 after step 1[3]: 1.390625e0 vs 1.3984375e0
+813 of 2000 seeds reach the changed code (reach.tsv)

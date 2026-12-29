@@ -20,3 +20,8 @@ c-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
 r-b-1e-5	not run	stopped so that h and g could run again (CHECKS.md)
 c-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
 r-b-1e-3	not run	stopped so that h and g could run again (CHECKS.md)
+b	caught	20 programs, rewrite, first seed 1000071
+c-b-1e-5	caught	17 programs, rewrite, first seed 1000071
+r-b-1e-5	caught	20 programs, rewrite, first seed 1000071
+c-b-1e-3	missed	
+r-b-1e-3	caught	1 programs, rewrite, first seed 1001106

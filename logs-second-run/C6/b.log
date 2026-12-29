@@ -1,0 +1,9 @@
+1000052 bits wrong 4.262e-1 1.604e0 output loss of step 1[0]: -3.6121621131896973e0 vs -7.038235187530518e0
+1000038 bits wrong 2.353e-1 8.422e-1 output loss of step 1[0]: -5.22175133228302e-2 vs -3.3092451095581055e-1
+1000051 bits wrong 1.030e0 1.031e0 output loss of step 1[0]: 2e1 vs -6.4e2
+1000004 bits wrong 9.413e-1 1.346e0 output loss of step 1[0]: 3.395434617996216e-1 vs 1.034537672996521e0
+1000072 bits wrong 3.566e-1 1.199e0 output loss of step 1[0]: 2.764667272567749e-1 vs 9.783624410629272e-1
+1000030 bits wrong 4.761e-1 1.708e0 output loss of step 1[0]: 2.4880428314208984e0 vs 2.5420241355895996e0
+1000068 bits wrong 1.592e-2 1.840e-2 output loss of step 1[0]: 2.6001083374023438e1 vs 2.6135366439819336e1
+1000088 bits wrong 7.238e0 2.000e0 output loss of step 1[0]: -8e1 vs -1e1
+310 of 2000 seeds reach the changed code (reach.tsv)

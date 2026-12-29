@@ -1,0 +1,6 @@
+1000003 bits wrong 4.983e-1 9.966e-1 output o0 of step 1[0]: 5.2237190306186676e-2 vs 1e0
+1000000 bits wrong 4.013e0 8.678e-1 output loss of step 1[0]: 1.235809326171875e1 vs 1.8361680507659912e0
+1000001 run stopped 0.000e0 0.000e0 exit status: 1 | step 1 failed with error 1 | 
+1000006 run stopped 0.000e0 0.000e0 signal: 6 (SIGABRT) | munmap_chunk(): invalid pointer | 
+1000005 bits wrong 1.087e-1 1.795e0 m.p1 after step 1[0]: 5.53957698866725e-3 vs 4.999995231628418e-2
+1579 of 2000 seeds reach the changed code (reach.tsv)

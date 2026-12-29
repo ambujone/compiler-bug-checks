@@ -1,0 +1,50 @@
+diff --git a/crates/frugl-codegen-c/tests/differential/main.rs b/crates/frugl-codegen-c/tests/differential/main.rs
+index 61f26e0fa..49bc987ea 100644
+--- a/crates/frugl-codegen-c/tests/differential/main.rs
++++ b/crates/frugl-codegen-c/tests/differential/main.rs
+@@ -739,6 +739,14 @@ fn old(what: &str) -> bool {
+     std::env::var("MEASURE_OLD").is_ok_and(|v| v == what)
+ }
+ 
++/// A hash of all that a run of a program depends on.
++fn digest(parts: &[&dyn std::fmt::Debug]) -> u64 {
++    use std::hash::{DefaultHasher, Hash, Hasher};
++    let mut h = DefaultHasher::new();
++    parts.iter().for_each(|p| format!("{p:?}").hash(&mut h));
++    h.finish()
++}
++
+ /// The comparisons of [`check`] on `p`, each apart and with the size of its
+ /// difference. `what` picks `gradients`, `values` or `touches`.
+ fn measure_one(p: &Program, dir: &Path, what: &str) -> Vec<Seen> {
+@@ -849,6 +857,11 @@ fn measure_one(p: &Program, dir: &Path, what: &str) -> Vec<Seen> {
+             split: None,
+         };
+         let src = emit(&kernels, &layout, &opts).or_else(|e| fail("emit", e))?;
++        if std::env::var("DIGEST").is_ok() {
++            let d = digest(&[&src.files, &expect, &feed, &native, &sums_are_exact(p, &built)]);
++            println!("digest {} {d:016x}", p.seed);
++            return Ok(());
++        }
+         for (file, text) in &src.files {
+             std::fs::write(dir.join(file), text).unwrap();
+         }
+diff --git a/crates/frugl-codegen-cuda/tests/differential/main.rs b/crates/frugl-codegen-cuda/tests/differential/main.rs
+index 82b639751..e715924e3 100644
+--- a/crates/frugl-codegen-cuda/tests/differential/main.rs
++++ b/crates/frugl-codegen-cuda/tests/differential/main.rs
+@@ -288,6 +288,14 @@ fn check(p: &Program, dir: &Path, counts: &Counts, how: &mut String) -> Result<(
+             push_values(&mut feed, DType::F32, &[scalar(p, &built, &s.name, step)]);
+         }
+     }
++    if std::env::var("DIGEST").is_ok() {
++        use std::hash::{DefaultHasher, Hash, Hasher};
++        let mut h = DefaultHasher::new();
++        let wide = interpret_in::<f64>(p, &built)?;
++        format!("{:?}{expect:?}{feed:?}{wide:?}{}", src.files, sums_are_exact(p, &built)).hash(&mut h);
++        println!("digest {} {:016x}", p.seed, h.finish());
++        return Ok(());
++    }
+     std::fs::write(dir.join("feed.bin"), &feed).unwrap();
+     let dump = build_and_run(dir, &src.files, Way::InOrder, p.seed)?;
+     if dump.is_empty() {

@@ -1,0 +1,512 @@
+diff --git a/crates/frugl-codegen-c/tests/differential/main.rs b/crates/frugl-codegen-c/tests/differential/main.rs
+index 4bd37e6b2..61f26e0fa 100644
+--- a/crates/frugl-codegen-c/tests/differential/main.rs
++++ b/crates/frugl-codegen-c/tests/differential/main.rs
+@@ -289,7 +289,11 @@ fn run_c(dir: &Path, native: bool, gemm: &[String], seed: u64) -> Result<Vec<u8>
+         "-O2",
+     ]);
+     if native && old("flags") {
+-        cc.args(["-ffp-contract=off", "-march=native", "-mprefer-vector-width=256"]);
++        cc.args([
++            "-ffp-contract=off",
++            "-march=native",
++            "-mprefer-vector-width=256",
++        ]);
+     } else if native {
+         cc.args(step_flags());
+     }
+@@ -713,7 +717,11 @@ fn stopped(kind: &'static str, text: String) -> Seen {
+         stopped: true,
+         far: 0.0,
+         relative: 0.0,
+-        text: text.chars().take(400).collect::<String>().replace('\n', " | "),
++        text: text
++            .chars()
++            .take(400)
++            .collect::<String>()
++            .replace('\n', " | "),
+     }
+ }
+ 
+@@ -753,7 +761,10 @@ fn measure_one(p: &Program, dir: &Path, what: &str) -> Vec<Seen> {
+         return seen;
+     }
+     let text = caught(|| match text::parse(&text::print(&p.graph)) {
+-        Ok(g) if g == p.graph => p.graph.validate().or_else(|e| fail("validate", format!("{e:?}"))),
++        Ok(g) if g == p.graph => p
++            .graph
++            .validate()
++            .or_else(|e| fail("validate", format!("{e:?}"))),
+         Ok(_) => fail("text", "the printed program parses to another one"),
+         Err(e) => fail("text", e),
+     });
+@@ -844,21 +855,36 @@ fn measure_one(p: &Program, dir: &Path, what: &str) -> Vec<Seen> {
+         std::fs::write(dir.join("feed.bin"), &feed).unwrap();
+         let portable = ["-DFRUGL_GEMM_PORTABLE".to_string()];
+         let dump = run_c(dir, native, &portable, p.seed)?;
+-        seen.extend(gap("bits", &parse_dump(&kernels, &dump, STEPS), &expect, false));
++        seen.extend(gap(
++            "bits",
++            &parse_dump(&kernels, &dump, STEPS),
++            &expect,
++            false,
++        ));
+         let (own, done) =
+             own::own_dump((&kernels, &layout), &dump, &feed, STEPS, rng.of(&[1, 2, 4]));
+         done.or_else(|e| run::fail("own", format!("{e:?}")))?;
+-        seen.extend(gap("own", &parse_dump(&kernels, &own, STEPS), &expect, false));
++        seen.extend(gap(
++            "own",
++            &parse_dump(&kernels, &own, STEPS),
++            &expect,
++            false,
++        ));
+         static BLAS: OnceLock<Option<GemmLib>> = OnceLock::new();
+-        let products = (built.nodes.iter())
+-            .any(|n| matches!(n.op, Op::MatMul { .. } | Op::MatMulAdd { .. }));
++        let products =
++            (built.nodes.iter()).any(|n| matches!(n.op, Op::MatMul { .. } | Op::MatMulAdd { .. }));
+         if p.exact
+             && products
+             && let Some(lib) = BLAS.get_or_init(cblas)
+             && sums_are_exact(p, &built)
+         {
+             let dump = run_c(dir, native, &lib.flags(), p.seed)?;
+-            seen.extend(gap("blas", &parse_dump(&kernels, &dump, STEPS), &expect, true));
++            seen.extend(gap(
++                "blas",
++                &parse_dump(&kernels, &dump, STEPS),
++                &expect,
++                true,
++            ));
+         }
+         Ok(())
+     });
+@@ -926,3 +952,32 @@ fn measure() {
+         start.elapsed().as_secs_f64()
+     );
+ }
++
++/// Checks the program of `MEASURE_TEXT`, which a search cut down from the one of
++/// the seed `MEASURE_FROM`, with the values and the choices of that seed.
++#[test]
++#[ignore = "for the experiment"]
++fn one_text() {
++    let var = |name: &str| std::env::var(name).unwrap();
++    let p = generate(var("MEASURE_FROM").parse().unwrap());
++    let src = std::fs::read_to_string(var("MEASURE_TEXT")).unwrap();
++    let graph = text::parse(&src).unwrap();
++    let dir = frugl_codegen_c::new_temp_dir("frugl-one-text").unwrap();
++    match check_caught(&Program { graph, ..p }, &dir, &Counts::default()) {
++        Ok(()) => println!("one text: fine"),
++        Err(f) => println!("one text: {}: {}", f.kind, f.detail),
++    }
++    std::fs::remove_dir_all(&dir).unwrap();
++}
++
++/// Prints the programs of the seeds, to count what is in them.
++#[test]
++#[ignore = "for the experiment"]
++fn print_programs() {
++    let number = |name: &str| std::env::var(name).unwrap().parse::<u64>().unwrap();
++    let from = number("MEASURE_FROM");
++    for seed in from..from + number("MEASURE_COUNT") {
++        let p = generate(seed);
++        println!("== {seed} trains {}\n{}", p.trains, text::print(&p.graph));
++    }
++}
+diff --git a/crates/frugl-codegen-c/tests/differential/program.rs b/crates/frugl-codegen-c/tests/differential/program.rs
+index 7f943acc1..1f8b3c3c0 100644
+--- a/crates/frugl-codegen-c/tests/differential/program.rs
++++ b/crates/frugl-codegen-c/tests/differential/program.rs
+@@ -54,13 +54,35 @@ impl Rng {
+     }
+ }
+ 
++/// Whether `FRUGL_RULES=1` asks for the input rules of RULES.md. Without it each
++/// seed gives the program that it always gave.
++fn more_inputs() -> bool {
++    std::env::var("FRUGL_RULES").is_ok_and(|v| v == "1")
++}
++
++/// Whole numbers above 2^24 that f32 holds. The interpreter refuses others.
++const WHOLE: [f64; 8] = [
++    16_777_215.0,
++    16_777_216.0,
++    16_777_218.0,
++    33_554_436.0,
++    1_073_741_824.0,
++    -16_777_216.0,
++    -2_147_483_648.0,
++    2_147_483_520.0,
++];
++
+ /// The largest magnitude of a value in a program that is not wild.
+ const LARGE: f64 = 1e3;
+ 
+ pub fn generate(seed: u64) -> Program {
+     let mut rng = Rng::seeded(seed);
+     let exact = rng.one_in(6);
++    let more = more_inputs();
+     let mut b = Gen {
++        more,
++        few: more && !exact && rng.one_in(2),
++        states: Vec::new(),
+         wild: !exact && rng.one_in(10),
+         most: if rng.one_in(25) { 40_000 } else { 1_500 },
+         exact,
+@@ -84,6 +106,12 @@ pub fn generate(seed: u64) -> Program {
+ }
+ 
+ struct Gen {
++    /// Whether the rules of RULES.md are on.
++    more: bool,
++    /// Whether the leaves have values of a small set (rule 1).
++    few: bool,
++    /// The nodes that read the states of rules 4 and 5.
++    states: Vec<NodeId>,
+     seed: u64,
+     rng: Rng,
+     g: Graph,
+@@ -252,6 +280,9 @@ impl Gen {
+ 
+     /// One value of a leaf.
+     fn value(&mut self) -> f64 {
++        if self.few {
++            return self.rng.of(&[-2.0, -1.0, -0.5, -0.0, 0.0, 0.5, 1.0, 2.0]);
++        }
+         match self.exact {
+             true => self.rng.pick(7) as f64 - 3.0,
+             false => self.rng.uniform() * 1.5,
+@@ -267,7 +298,7 @@ impl Gen {
+         let init = match self.rng.pick(8) {
+             0 => Init::Ones,
+             1 if !self.exact => Init::Zeros,
+-            2..=5 if !self.exact => Init::Normal {
++            2..=5 if !self.exact && !self.few => Init::Normal {
+                 std: self.rng.of(&[0.02, 0.5, 1.0]),
+             },
+             _ => Init::Values(self.values(n)),
+@@ -404,6 +435,7 @@ impl Gen {
+             }
+             6 => {
+                 let c = match self.exact {
++                    _ if self.few => self.value(),
+                     true => self.rng.of(&[1.0, 2.0, -1.0, 0.5]),
+                     false => self.rng.of(&[0.5, 1.0, -0.7, 3.0, 0.1, 0.0]),
+                 };
+@@ -422,6 +454,9 @@ impl Gen {
+         let rank = self.rng.pick(4);
+         let shape = self.dims(rank);
+         self.input(&shape);
++        if self.more && self.rng.one_in(2) {
++            self.read_states();
++        }
+         let ops = 3 + self.rng.pick(22);
+         let layered = self.rng.one_in(3);
+         for i in 0..ops {
+@@ -433,8 +468,16 @@ impl Gen {
+             }
+         }
+         self.layer = None;
+-        self.states();
+-        let trains = !self.rng.one_in(8) && self.loss().is_some();
++        if self.more {
++            self.write_states();
++        } else {
++            self.states();
++        }
++        let no_loss = if self.more { 4 } else { 8 };
++        let trains = !self.rng.one_in(no_loss) && self.loss().is_some();
++        if self.more && !trains {
++            self.write_params();
++        }
+         for k in 0..self.rng.pick(3) + !trains as usize {
+             let x = self.rng.of(&self.pool.clone());
+             self.g.add_output(&format!("o{k}"), x);
+@@ -444,6 +487,17 @@ impl Gen {
+ 
+     /// Adds one op, or a few that belong together.
+     fn step(&mut self) -> Option<NodeId> {
++        if self.more && self.rng.one_in(6) {
++            return match self.rng.pick(if self.exact { 2 } else { 4 }) {
++                0 => {
++                    let x = self.float(1)?;
++                    self.pad_nothing(x)
++                }
++                1 => self.pick_matrices(),
++                2 => self.whole_numbers(),
++                _ => self.power(),
++            };
++        }
+         if self.exact {
+             return match self.rng.pick(15) {
+                 0 => self.arithmetic(),
+@@ -1051,6 +1105,189 @@ impl Gen {
+         self.pool.extend([a, b]);
+     }
+ 
++    /// Rule 2: a pad of width zero on every side.
++    fn pad_nothing(&mut self, x: NodeId) -> Option<NodeId> {
++        let shape = self.shape(x);
++        let start = vec![0; shape.len()];
++        self.typed(Op::Pad { start }, &[x], f32s(&shape))
++    }
++
++    /// Rule 7: each batch multiplies by one matrix of a stack. The batches
++    /// have an index each or share one.
++    fn pick_matrices(&mut self) -> Option<NodeId> {
++        let (e, b) = (1 + self.rng.pick(4), 1 + self.rng.pick(5));
++        let (m, n, k) = (self.dim(), self.dim(), self.dim());
++        let tb = self.rng.one_in(2);
++        let table = self.like(&if tb { [e, n, k] } else { [e, k, n] })?;
++        let at = match self.rng.one_in(2) {
++            true => {
++                let one = self.index(&[1], e)?;
++                self.broadcast(one, &[b])?
++            }
++            false => self.index(&[b], e)?,
++        };
++        let picked = self.op(Op::Gather { axis: 0 }, &[table, at])?;
++        let x = self.like(&[b, m, k])?;
++        self.op(Op::MatMul { ta: false, tb }, &[x, picked])
++    }
++
++    /// Rule 6: whole numbers above 2^24, compared with one of them.
++    fn whole_numbers(&mut self) -> Option<NodeId> {
++        let rank = self.rng.pick(3);
++        let shape = self.dims(rank);
++        let n: usize = shape.iter().product();
++        let i32s = TensorType::new(DType::I32, &shape[..]);
++        let vals = (0..STEPS)
++            .map(|_| (0..n).map(|_| self.rng.of(&WHOLE)).collect())
++            .collect();
++        let x = self.feed(i32s.clone(), vals)?;
++        let v = self.rng.of(&WHOLE);
++        let y = self.typed(Op::Const(v), &[], i32s)?;
++        let c = self.compare(x, y)?;
++        self.pool.push(c);
++        let (a, b) = (self.like(&shape)?, self.like(&shape)?);
++        self.op(Op::Where, &[c, a, b])
++    }
++
++    /// Rule 8: a power with a constant exponent of common use.
++    fn power(&mut self) -> Option<NodeId> {
++        let x = self.float(0)?;
++        let shape = self.shape(x);
++        let z = self
++            .rng
++            .of(&[2.0, 2.0, 3.0, 4.0, 1.0, 0.0, -1.0, -2.0, 0.5, 1.5]);
++        let z = self.konst(z, &shape)?;
++        self.bin(BinaryOp::Pow, x, z)
++    }
++
++    /// Rule 4: one to four states of any shape, scalars too, which the program
++    /// may read like any other value.
++    fn read_states(&mut self) {
++        let mut shape = Vec::new();
++        for i in 0..1 + self.rng.pick(4) {
++            if i == 0 || self.rng.one_in(2) {
++                let rank = self.rng.of(&[0, 0, 1, 2, 3]);
++                shape = self.dims(rank);
++            }
++            let n = shape.iter().product();
++            let init = Init::Values(self.values(n));
++            let s = self.g.add_state(&format!("s{i}"), f32s(&shape), init, None);
++            let x = self.op(Op::State(s), &[]).expect("the values are small");
++            self.states.push(x);
++            if self.rng.one_in(2) {
++                self.pool.push(x);
++            }
++        }
++    }
++
++    /// Rules 4 and 5: the new value of each state. Two states of one shape may
++    /// get the same value.
++    fn write_states(&mut self) {
++        let states = self.states.clone();
++        let mut done: Vec<NodeId> = Vec::new();
++        for (i, &s) in states.iter().enumerate() {
++            let shape = self.shape(s);
++            let same: Vec<NodeId> = (done.iter().copied())
++                .filter(|&v| self.shape(v) == shape)
++                .collect();
++            let v = match !same.is_empty() && self.rng.one_in(3) {
++                true => Some(self.rng.of(&same)),
++                false => self.next_value(s),
++            };
++            let Some(v) = v else { continue };
++            self.g.add_update(Persistent::State(i as u32), v);
++            done.push(v);
++            if self.rng.one_in(2) {
++                self.pool.push(v);
++            }
++        }
++        if !states.is_empty() {
++            for _ in 0..self.rng.pick(4) {
++                if let Some(x) = self.step() {
++                    self.pool.push(x);
++                }
++            }
++        }
++    }
++
++    /// Rule 3: a program without a loss gives some params a new value itself.
++    fn write_params(&mut self) {
++        let params: Vec<(u32, NodeId)> = (self.g.nodes.iter().enumerate())
++            .filter(|(_, n)| n.ty.dtype == DType::F32)
++            .filter_map(|(x, n)| match n.op {
++                Op::Param(i) => Some((i, NodeId(x as u32))),
++                _ => None,
++            })
++            .collect();
++        for (i, x) in params {
++            if self.rng.one_in(2)
++                && let Some(v) = self.next_value(x)
++            {
++                self.g.add_update(Persistent::Param(i), v);
++            }
++        }
++    }
++
++    /// A new value for the param or state that `x` reads.
++    fn next_value(&mut self, x: NodeId) -> Option<NodeId> {
++        let shape = self.shape(x);
++        match self.rng.pick(6) {
++            0 => match self.find(|t| t.dtype == DType::F32 && t.shape == shape) {
++                Some(v) => Some(v),
++                None => self.kept(x),
++            },
++            1 if shape.is_empty() => {
++                let v = self.float(1)?;
++                let axes = (0..self.shape(v).len()).collect();
++                let v = self.sum(ReduceOp::Sum, v, axes, false)?;
++                self.bin(BinaryOp::Add, x, v)
++            }
++            2 if !shape.is_empty() => {
++                // One place along an axis gets a new value.
++                let axis = self.rng.pick(shape.len());
++                let mut part = shape.clone();
++                part[axis] = 1;
++                let at = self.index(&part, shape[axis])?;
++                let v = self.input(&part)?;
++                self.op(Op::PutAlongAxis { axis }, &[x, at, v])
++            }
++            _ => {
++                let v = self.kept(x)?;
++                match self.rng.one_in(3) {
++                    true => self.kept(v),
++                    false => Some(v),
++                }
++            }
++        }
++    }
++
++    /// One op that keeps the shape of `x`.
++    fn kept(&mut self, x: NodeId) -> Option<NodeId> {
++        use BinaryOp::*;
++        let shape = self.shape(x);
++        match self.rng.pick(if self.exact { 5 } else { 7 }) {
++            0 if !shape.is_empty() => self.pad_nothing(x),
++            0 | 1 => {
++                let u = self.rng.of(&[UnaryOp::Neg, UnaryOp::Abs]);
++                self.un(u, x)
++            }
++            2..=4 => {
++                let y = self.like(&shape)?;
++                let b = self.rng.of(&[Add, Add, Sub, Mul, Max, Min]);
++                self.bin(b, x, y)
++            }
++            5 => {
++                let d = self.rng.of(&[DType::BF16, DType::F16]);
++                let y = self.cast(x, d)?;
++                self.cast(y, DType::F32)
++            }
++            _ => {
++                let c = self.rng.of(&[0.9, 0.5, 0.999]);
++                self.scale(x, c)
++            }
++        }
++    }
++
+     /// `x` moved by one along its first axis, with a zero row at the front.
+     fn shifted(&mut self, x: NodeId) -> Option<NodeId> {
+         let shape = self.shape(x);
+diff --git a/crates/frugl-codegen-cuda/tests/differential/main.rs b/crates/frugl-codegen-cuda/tests/differential/main.rs
+index 5b46f09ea..82b639751 100644
+--- a/crates/frugl-codegen-cuda/tests/differential/main.rs
++++ b/crates/frugl-codegen-cuda/tests/differential/main.rs
+@@ -429,3 +429,73 @@ fn random_programs_for_a_time() {
+     let time = Duration::from_secs(var("FRUGL_FUZZ_SECONDS", 60));
+     search(start..end, Instant::now() + time);
+ }
++
++/// As `measure` of the C backend: a line for each failure of the seeds from
++/// `MEASURE_FROM` on, not cut down. A value, an order or a race is `wrong` and
++/// anything else is `stopped`.
++#[test]
++#[ignore = "for the experiment"]
++fn measure() {
++    let number = |name: &str| std::env::var(name).unwrap().parse::<u64>().unwrap();
++    let (from, count) = (number("MEASURE_FROM"), number("MEASURE_COUNT"));
++    let (next, done) = (AtomicU64::new(from), AtomicU64::new(0));
++    let (counts, lines) = (Counts::default(), AtomicU64::new(0));
++    std::panic::set_hook(Box::new(|_| {}));
++    let start = Instant::now();
++    let work = || {
++        let dir = frugl_codegen_c::new_temp_dir("frugl-cuda-measure").unwrap();
++        loop {
++            let seed = next.fetch_add(1, Ordering::Relaxed);
++            if seed >= from + count {
++                break;
++            }
++            let failed = match catch_unwind(|| generate(seed)) {
++                Ok(p) => check_caught(&p, &dir, &counts).err(),
++                Err(_) => fail::<()>("generate", "a panic").err(),
++            };
++            done.fetch_add(1, Ordering::Relaxed);
++            if let Some(f) = failed {
++                let class = match f.kind {
++                    "exact" | "far" | "order" | "race" => "wrong",
++                    _ => "stopped",
++                };
++                let text: String = f.detail.chars().take(400).collect();
++                println!(
++                    "{seed} {} {class} 0 0 {}",
++                    f.kind,
++                    text.replace('\n', " | ")
++                );
++                lines.fetch_add(1, Ordering::Relaxed);
++            }
++        }
++        std::fs::remove_dir_all(&dir).unwrap();
++    };
++    let threads = number("MEASURE_THREADS");
++    std::thread::scope(|s| (0..threads).for_each(|_| _ = s.spawn(work)));
++    let n = |c: &AtomicU64| c.load(Ordering::Relaxed);
++    println!(
++        "measured {} of {count} programs from seed {from}, {} failures, {} compared, {} exact, {:.0} s",
++        n(&done),
++        n(&lines),
++        n(&counts.programs),
++        n(&counts.exact),
++        start.elapsed().as_secs_f64()
++    );
++}
++
++/// Checks the program of `MEASURE_TEXT`, which a search cut down from the one of
++/// the seed `MEASURE_FROM`, with the values and the choices of that seed.
++#[test]
++#[ignore = "for the experiment"]
++fn one_text() {
++    let var = |name: &str| std::env::var(name).unwrap();
++    let p = generate(var("MEASURE_FROM").parse().unwrap());
++    let src = std::fs::read_to_string(var("MEASURE_TEXT")).unwrap();
++    let graph = text::parse(&src).unwrap();
++    let dir = frugl_codegen_c::new_temp_dir("frugl-one-text").unwrap();
++    match check_caught(&Program { graph, ..p }, &dir, &Counts::default()) {
++        Ok(()) => println!("one text: fine"),
++        Err(f) => println!("one text: {}: {}", f.kind, f.detail),
++    }
++    std::fs::remove_dir_all(&dir).unwrap();
++}

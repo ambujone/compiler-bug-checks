@@ -36,10 +36,10 @@ R09	0	0	no
 R10	0	0	no
 R11	6	119	yes
 R12	4	28	yes
-R13	13	38	yes
-R14	4	25	yes
+R13	11	38	yes
+R14	4	25	no
 R15	32	168	yes
-R16	4	172	yes
+R16	4	172	no
 R17	9	771	no
 R21	2	0	yes
 R22	3	0	no

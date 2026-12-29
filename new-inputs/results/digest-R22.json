@@ -1,0 +1,24 @@
+{
+ "hash": {
+  "c": "38cdc766e2eaea5722c1b779f4e96ef2cf331a1203338f611ff0cfd61d29e9f2",
+  "cuda": "946da66e3b81a0d19737a93846e3368c2eb032c0a25646fbfb45f3ad40678795"
+ },
+ "c-1": {
+  "differ": 0,
+  "ran": 0,
+  "left out": [],
+  "rows": []
+ },
+ "cuda-1": {
+  "differ": 0,
+  "ran": 0,
+  "left out": [],
+  "rows": []
+ },
+ "cuda-0": {
+  "differ": 0,
+  "ran": 0,
+  "left out": [],
+  "rows": []
+ }
+}

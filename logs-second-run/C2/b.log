@@ -1,0 +1,9 @@
+1000394 bits wrong 7.524e-3 1.995e0 p1 after step 1[1]: -8.359375e-1 vs -8.3984375e-1
+1000952 bits wrong 1.449e-2 3.595e-1 p0 after step 1[0]: -1.666666753590107e-2 vs -1.4002776704728603e-2
+1000468 bits wrong 6.463e-1 1.998e0 output o0 of step 1[0]: 3.125e-2 vs -1.174191951751709e0
+1000711 bits wrong 8.839e-3 5.995e-1 p8 after step 2[0]: 3.15716415643692e-2 vs 3.1571660190820694e-2
+1000331 bits wrong 2.597e-1 1.994e0 p12 after step 1[1]: 1.2890625e0 vs 1.1875e0
+1000693 bits wrong 4.080e0 1.721e0 output loss of step 1[0]: 5.2083334885537624e-3 vs 1.025343656539917e0
+1000635 bits wrong 1.920e2 2.000e0 accumulate.grad.p2 after step 1[1]: -9.6e1 vs -2.88e2
+1000635 blas wrong 1.920e2 2.000e0 accumulate.grad.p2 after step 1[1]: -9.6e1 vs -2.88e2
+10 of 2000 seeds reach the changed code (reach.tsv)

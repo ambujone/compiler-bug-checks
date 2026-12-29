@@ -1,0 +1,8 @@
+{
+ "hash": {
+  "c": "063159ce0c28bbef3ee5dcc4d7533875e1d43f181a7e1e9eda910d7ac77491b0",
+  "cuda": "568e76070f8fd49b7461775355c892f3c102bc2759445bc6560af6e081b6b300"
+ },
+ "c-1": "\nrunning 1 test\ntest measure has been running for over 60 seconds\nmeasured 2000 of 2000 programs from seed 1000000, 0 differences, 265 s\ntest measure ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 264.92s\n\n\ntook 265 s\n",
+ "cuda-1": "\nrunning 1 test\ntest measure has been running for over 60 seconds\n1000389 far wrong 0 0 output loss of step 3[0]: -920.1875 vs -1202, largest 1202 (SGD with StepOptions { frozen: [], clip_grad_norm: None, accumulate: 1, rest: false }, CudaF16 { least: 30 }, F16From(30), budget Some(0)%, Allow { activations: None, optimizer: None }, prepared)\n1000930 far wrong 0 0 accumulate.grad.p1 after step 2[0]: -0.000732421875 vs 0, largest 0.01 (SGD with StepOptions { frozen: [], clip_grad_norm: None, accumulate: 2, rest: false }, CudaF16 { least: 1 }, F16From(1), budget Some(60)%, Allow { activations: None, optimizer: None })\n1001216 far wrong 0 0 p5 after step 1[15]: -0.013570870272815228 vs 0, largest 2.0399997234344482 (AdamW with StepOptions { frozen: [\"p1\", \"p0\"], clip_grad_norm: None, accumulate: 1, rest: false }, Cuda, F16, budget None%, Allow { activations: Some(BF16), optimizer: None }, prepared)\n1001278 far wrong 0 0 p0.rest after step 2[0]: 0.0020751953125 vs 0, largest 0.01 (SGD with StepOptions { frozen: [\"p3\"], clip_grad_norm: None, accumulate: 2, rest: true }, CudaF16 { least: 30 }, F16From(30), budget Some(60)%, Allow { activations: None, optimizer: None }, prepared)\n\nSTOPPED after 356 s\ntook 357 s\n"
+}
